@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>翻轉水杯的秘密｜圓錐截痕探索實驗室</title>
+  <title>圓錐截痕探索實驗室</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Three.js r128 -->
@@ -460,7 +460,14 @@
     .v10-view h3 {font-size:14px;font-weight:650;margin-bottom:6px;}
     #v10-three,#v10-canvas {width:100%;height:clamp(180px,38vw,390px);background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;display:block;}
     #v10-three {touch-action:none;overflow:hidden;cursor:grab;}
-    #v10-three canvas {display:block;}
+    #v10-three canvas {display:block;width:100%!important;height:100%!important;}
+    .v11-target {border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;color:#1e40af;}
+    .v11-target svg {width:58px;height:44px;flex-shrink:0;}
+    .v10-collect-card[data-current="true"] {border:2px solid #2563eb;background:#eff6ff;color:#1e40af;}
+    #v11-target[hidden],#v11-explain-option[hidden] {display:none!important;}
+    #v11-collect:disabled {opacity:.6;cursor:default;}
+    #v10-collection-feedback[data-result="wrong"] {color:#92400e;}
+    #v10-collection-feedback[data-result="success"] {color:#047857;}
     .v10-range {width:100%;height:30px!important;}
     .v10-small {border:1px solid #cbd5e1;border-radius:9px;padding:8px 10px;background:white;font-size:13px;min-height:40px;color:#334155;}
     .v10-collection {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
@@ -470,12 +477,24 @@
     .v10-collect-card span {text-align:center;line-height:1.3;}
     .v10-collect-card:disabled {opacity:1;cursor:default;}
     @media(max-width:767px) { .v10-surface {padding:9px;} .v10-view-grid{gap:6px;} #v10-three,#v10-canvas{height:clamp(145px,47vw,280px);} .v10-collect-card{font-size:11px;} }
+
+    /* V12: independent mission routes, responsive axis view and print report. */
+    [hidden]{display:none!important;}
+    body:not([data-part="home"]) #v12-home,body:not([data-part="2"]) #v12-part2,body:not([data-part="1"]) #stage-1,body:not([data-part="1"]) #stage-lab,body:not([data-part="1"]) #stage-3{display:none!important;}
+    body:not([data-part="1"]) #v12-header nav,body:not([data-part="1"]) #btn-open-report-mobile,body[data-part="home"] .v12-home-button{display:none!important;}
+    .v12-home-button{margin-left:12px;border:1px solid #cbd5e1;background:white;border-radius:8px;padding:7px 9px;font-size:12px;white-space:nowrap;color:#334155;flex-shrink:0;}
+    .v12-home{max-width:900px;margin:auto;padding:12px 0 28px;}.v12-hero{text-align:center;margin:12px 0 24px;}.v12-hero h2{font-size:clamp(24px,5vw,36px);font-weight:750;line-height:1.3;margin:8px 0;}.v12-hero p,.v12-muted,.v12-home-note{color:#64748b;font-size:14px;}.v12-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}.v12-entry{min-width:0;border:1px solid #dbe2ea;background:white;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;}.v12-entry h3,.v12-plane-heading h2{font-size:22px;line-height:1.4;font-weight:750;}.v12-entry p{font-size:14px;}.v12-entry small{color:#64748b;font-size:12px;text-align:center;}.v12-entry>svg,.v12-home-shapes{height:140px;width:100%;}.v12-home-shapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-content:center;}.v12-home-shapes div{background:#f1f5f9;border-radius:8px;text-align:center;padding:3px;font-size:10px;line-height:1.2;}.v12-home-shapes svg{height:35px;width:100%;}.v12-kicker{font-size:12px;letter-spacing:.07em;font-weight:700;color:#1d4ed8;}.v12-primary{display:block;width:100%;padding:12px 10px;background:#1d4ed8;color:white;font-weight:650;border-radius:10px;min-height:44px;text-align:center;}.v12-teal{background:#0f766e;}.v12-home-note{text-align:center;margin-top:18px;}
+    .v12-plane-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;}.v12-apex{display:flex;align-items:center;gap:4px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:10px;padding:6px 10px;flex-shrink:0;}.v12-apex svg{width:66px;height:58px;}.v12-apex small{display:block;font-size:11px;color:#64748b;}.v12-apex strong{display:block;font-size:25px;font-weight:750;color:#1e40af;line-height:1.2;}.v12-view-tabs{display:flex;gap:4px;margin-bottom:6px;}.v12-view-tabs button{flex:1;border:1px solid #cbd5e1;border-radius:7px;padding:5px 2px;font-size:12px;white-space:nowrap;}.v12-view-tabs button[aria-pressed="true"]{background:#1d4ed8;border-color:#1d4ed8;color:white;}.v12-view h3{line-height:1.4;}#v12-axis-canvas{width:100%;height:clamp(180px,38vw,390px);background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;display:block;}#v12-part2 .v10-view-grid{align-items:start;}#v12-part2 .v10-view:nth-child(2) h3{height:29px;display:flex;align-items:center;margin-bottom:6px;}.v12-number{display:flex;align-items:center;gap:4px;color:#1e40af;font-weight:700;}.v12-number input{width:78px;text-align:center;border:1px solid #94a3b8;border-radius:8px;padding:5px;background:white;font-size:16px;}.v12-nudges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}.v12-nudges button{min-height:36px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:white;}.v12-question{display:block;font-size:14px;}.v12-question textarea{display:block;margin-top:6px;width:100%;border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:9px;font-size:16px;resize:vertical;}.v12-question strong{font-weight:650;}
+    #v12-report{width:100%;max-width:850px;margin:auto;padding:14px;font-size:14px;line-height:1.6;}body.v12-report-open > :not(#v12-report):not(script){display:none!important;}body.v12-report-open{display:block!important;background:#f1f5f9;}#v12-report-paper{background:white;border:1px solid #dbe2ea;border-radius:12px;padding:18px;overflow-wrap:anywhere;}.v12-report-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 0;}.v12-report-stats strong{display:block;color:#0f766e;font-size:20px;}.v12-result-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;}.v12-result-table th,.v12-result-table td{border:1px solid #dbe2ea;padding:5px;text-align:center;vertical-align:middle;}.v12-result-table th{background:#f1f5f9;}.v12-result-table td img{width:100%;height:75px;object-fit:contain;display:block;}.v12-result-table td small{display:block;color:#475569;line-height:1.3;}.v12-result-table td:first-child{font-weight:600;}.v12-report-answer{white-space:pre-wrap;overflow-wrap:anywhere;}
+    @media(max-width:767px){.v12-home-grid{grid-template-columns:1fr;gap:12px;}.v12-entry{padding:15px;}.v12-hero{margin:8px 0 15px;}.v12-plane-heading{flex-wrap:wrap;gap:8px;}.v12-apex{padding:3px 8px;}.v12-apex svg{height:42px;width:48px;}.v12-apex strong{font-size:21px;}.v12-plane-heading h2{font-size:20px;}#v12-axis-canvas{height:clamp(145px,47vw,280px);}#v12-report{padding:7px;}#v12-report-paper{padding:8px;}.v12-result-table{font-size:10px;}.v12-result-table th,.v12-result-table td{padding:3px;}.v12-result-table td img{height:55px;}.v12-home-button{margin-left:5px;padding:6px;font-size:11px;}}
+    @media print{body.v12-report-open{display:block!important;background:white!important;margin:0!important;padding:0!important;overflow:visible!important;}body.v12-report-open > :not(#v12-report):not(script){display:none!important;}#v12-report{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;font-size:10pt;}#v12-report .report-tools{display:none!important;}#v12-report-paper{border:0!important;padding:0!important;}#v12-report .report-heading h1{font-size:16pt;}.v12-result-table{font-size:9pt;}.v12-result-table thead{display:table-header-group;}.v12-result-table tr{break-inside:avoid;page-break-inside:avoid;}.v12-result-table td img{height:20mm!important;}.v12-result-table th,.v12-result-table td{padding:3px;}.v12-report-stats strong{font-size:16pt;}.v12-report-answer{font-size:10pt;}.v12-report-stats{break-inside:avoid;}.v12-result-table small{font-size:8pt;}}
+
   </style>
 </head>
-<body class="min-h-screen flex flex-col" data-stage="1">
+<body class="min-h-screen flex flex-col" data-stage="1" data-part="home">
 
   <!-- Top Navigation & 3-Stage Progress Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+  <header id="v12-header" class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
       <!-- Brand Title -->
       <div class="flex items-center justify-between">
@@ -488,11 +507,12 @@
           </div>
           <div>
             <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">
-              翻轉水杯的秘密｜圓錐截痕探索實驗室
+              <span id="v12-brand">圓錐截痕探索實驗室</span>
             </h1>
             <p class="text-[11px] sm:text-xs text-slate-500">高中數學 B 互動探究單元</p>
           </div>
         </div>
+        <button class="v12-home-button" type="button" onclick="showPart('home')">← 任務首頁</button>
         <!-- Inquiry Report Button (Visible after completing inquiry) -->
         <button id="btn-open-report-mobile" onclick="openSummaryModal()" class="hidden md:hidden px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition">
           探究報告
@@ -518,7 +538,7 @@
         <!-- Advanced Mode Badge (Hidden until Stage 3 is completed) -->
         <span id="nav-adv-divider" class="hidden text-slate-300 text-xs">★</span>
         <button id="nav-step-4" onclick="trySwitchStage(4)" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">
-          <span>進階觀察模式</span>
+          <span>延伸觀察</span>
         </button>
         <button id="btn-open-report-desktop" onclick="openSummaryModal()" class="hidden px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition whitespace-nowrap">
           查看探究紀錄
@@ -535,8 +555,46 @@
   </div>
 
   <!-- Main Content Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+  <main id="v12-main" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
 
+<section id="v12-home" class="v12-home" aria-labelledby="v12-home-title">
+  <div class="v12-hero"><p>高中數學 B · 互動數學實驗室</p><h2 id="v12-home-title">圓錐截痕探索實驗室</h2><p>從發現規律，到創造數學圖形</p></div>
+  <div class="v12-home-grid">
+    <article class="v12-entry"><div class="v12-kicker">MISSION 01 · 探究任務</div>
+      <svg viewBox="0 0 320 130" aria-hidden="true"><g fill="none" stroke="#64748b" stroke-width="1.8"><g transform="translate(70 64)"><path d="M-36-44 L-19 44 H19 L36-44Z" fill="#e0f2fe"/><ellipse cy="-44" rx="36" ry="9"/><path d="M-28 0H28L19 44H-19Z" fill="#7dd3fc" stroke="none"/><ellipse cy="0" rx="28" ry="7" fill="#bae6fd" stroke="#2563eb"/></g><g transform="translate(165 64) rotate(48)"><path d="M-36-44 L-19 44 H19 L36-44Z" fill="#e0f2fe"/><ellipse cy="-44" rx="36" ry="9"/></g><g transform="translate(253 64) rotate(106)"><path d="M-36-44 L-19 44 H19 L36-44Z" fill="#e0f2fe"/><ellipse cy="-44" rx="36" ry="9"/></g></g><text x="165" y="73" text-anchor="middle" font-size="30" font-weight="bold" fill="#2563eb">?</text><text x="253" y="73" text-anchor="middle" font-size="30" font-weight="bold" fill="#2563eb">?</text></svg>
+      <h3>翻轉水杯的秘密</h3><p>水杯翻轉一整圈，截痕會經歷哪些變化？</p><p class="v12-muted">預測 → 實驗 → 修正 → 反思</p><button class="v12-primary" onclick="showPart('1')" id="v12-enter1">開始探索 →</button><small>可輸出水杯探究報告 PDF</small></article>
+    <article class="v12-entry"><div class="v12-kicker" style="color:#0f766e">MISSION 02 · 挑戰任務</div><div id="v12-home-shapes" class="v12-home-shapes"></div><h3>圓錐截痕製造所</h3><p>你能調整截平面，成功製造全部七種截痕嗎？</p><p class="v12-muted">隨機頂角 · 隨機七關 · 依序挑戰</p><button class="v12-primary v12-teal" onclick="showPart('2')" id="v12-enter2">接受挑戰 →</button><small>可輸出截痕挑戰成果報告 PDF</small></article>
+  </div><p class="v12-home-note">兩個任務可獨立進入。切換任務會保留本次網頁中的進度；重新整理或關閉頁面會清除本次紀錄，請先儲存報告。</p>
+</section>
+    <section id="v12-part2" class="space-y-3"><div id="plane-lab" class="space-y-3">
+        <div class="v10-surface space-y-3">
+          <div class="v12-plane-heading"><div><p class="v12-kicker">MISSION 02</p><h2>圓錐截痕製造所</h2><p class="text-sm text-slate-600">固定雙圓錐，調整截平面的角度及位置，依序製造七種指定截痕。</p></div><div class="v12-apex"><svg id="v12-apex-diagram" viewBox="0 0 92 76" aria-hidden="true"></svg><div><small>你的圓錐頂角</small><strong id="v12-apex-number">—</strong></div></div></div>
+          <div id="v11-target" class="v11-target" aria-live="polite"><div id="v11-target-icon"></div><div class="min-w-0 flex-1"><div id="v11-target-step" class="text-xs font-semibold">挑戰 1 / 7</div><div class="text-lg font-bold" id="v11-target-name"></div><div class="text-xs mt-1">調整下方截平面，製造指定截痕。</div></div></div>
+          <div class="v10-view-grid">
+            <div class="v10-view"><div class="v12-view-tabs" role="group" aria-label="模型視角"><button id="v12-view-3d" type="button" onclick="setPlaneView('3d')" aria-pressed="true">立體模型</button><button id="v12-view-axis" type="button" onclick="setPlaneView('axis')" aria-pressed="false">軸截面</button></div><div id="v10-three" aria-label="雙圓錐與截平面立體模型"></div><canvas id="v12-axis-canvas" hidden aria-label="通過圓錐軸且垂直於截平面與水平面交線的剖面"></canvas><button type="button" id="v12-camera-reset" class="text-xs text-blue-700 mt-1" onclick="resetPlaneView()">↺ 重設視角</button></div>
+            <div class="v10-view"><h3>截痕正投影</h3><canvas id="v10-canvas" aria-label="垂直截平面的真實截痕"></canvas></div>
+          </div>
+          <p class="text-xs text-slate-500">藍色：圓錐截痕　橘色：截平面。雙圓錐與截痕皆依顯示範圍裁切，未畫出的部分可延伸。</p>
+          <div class="flex justify-between items-center"><label for="v10-angle" class="text-sm font-semibold">截平面與水平面的夾角</label><div class="v12-number"><input id="v12-angle-input" type="number" min="0" max="90" step="0.5" value="35" aria-label="輸入截平面角度" onchange="commitPlaneNumber('angle')" onkeydown="if(event.key==='Enter'){this.blur();}">°</div></div>
+          <input id="v10-angle" class="lab-slider v10-range" type="range" min="0" max="90" step="0.5" value="35" oninput="updatePlaneLab()">
+          <div class="flex justify-between text-xs text-slate-500"><span>0°</span><span>90°</span></div><div class="v12-nudges"><button onclick="nudgePlane(-5)">−5°</button><button onclick="nudgePlane(-0.5)">−0.5°</button><button onclick="nudgePlane(0.5)">+0.5°</button><button onclick="nudgePlane(5)">+5°</button></div>
+          <div class="flex justify-between items-center"><label for="v10-offset" class="text-sm font-semibold">截平面位置（有向距離）</label><div class="v12-number"><input id="v12-offset-input" type="number" min="-3" max="3" step="0.1" value="1.5" aria-label="輸入截平面有向距離" onchange="commitPlaneNumber('offset')" onkeydown="if(event.key==='Enter'){this.blur();}"></div></div>
+          <input id="v10-offset" class="lab-slider v10-range" type="range" min="-3" max="3" step="0.1" value="1.5" oninput="updatePlaneLab()">
+          <div class="flex justify-between text-xs text-slate-500"><span>−3</span><span>0（通過頂點）</span><span>+3</span></div><p class="text-xs text-slate-500">位置是頂點到截平面的有向垂直距離；角度改變時，此距離維持不變。</p>
+          <div class="flex flex-wrap gap-2"><button class="v10-small" onclick="setPlaneParameters(null,0)">使截平面通過頂點</button><button class="v10-small" onclick="setPlaneParameters(35,1.5)">重設截平面</button></div>
+          <button id="v11-collect" type="button" class="w-full rounded-xl bg-blue-700 hover:bg-blue-800 py-3 text-white font-semibold text-sm" onclick="collectPlaneSection()"><span id="v11-collect-label">確認並收集</span>（<span id="v10-inline-progress">0 / 7</span>）</button>
+          <p id="v10-collection-feedback" role="status" aria-live="polite" class="text-sm text-slate-600 min-h-[20px]">調整到符合目前挑戰的截痕，再按下確認並收集。</p>
+          <details class="v10-tools"><summary>幾何輔助工具</summary><div class="grid grid-cols-2 gap-1 mt-2"><label><input id="v10-axis" type="checkbox" checked onchange="updatePlaneLab()">圓錐軸</label><label><input id="v10-apex" type="checkbox" checked onchange="updatePlaneLab()">圓錐頂點</label><label><input id="v10-gen" type="checkbox" onchange="updatePlaneLab()">圓錐母線</label><label id="v11-explain-option" hidden><input id="v10-explain" type="checkbox" onchange="updatePlaneLab()">顯示數學解釋</label></div></details>
+          <div id="v10-plane-detail" hidden class="p-3 rounded-lg bg-blue-50 text-sm text-blue-900"></div>
+        </div>
+        <div class="v10-surface space-y-3" id="v10-mission">
+          <div class="flex items-center justify-between gap-2"><h3 class="font-bold text-base">挑戰進度｜七種圓錐截痕</h3><strong id="v10-progress" class="text-blue-700 tabular-nums whitespace-nowrap">0 / 7</strong></div>
+          <p class="text-sm text-slate-600">七個挑戰的順序隨機排列。請依序製造指定的截痕，成功後才解鎖下一個挑戰。已收集的圖卡可點選重現。完成全部挑戰後解鎖數學解釋。</p>
+          <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div id="v10-progress-bar" class="h-full rounded-full bg-emerald-600" style="width:0%"></div></div>
+          <div class="v10-collection" id="v10-collection"></div>
+          <div id="v10-mission-success" hidden class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-emerald-800 font-semibold">任務完成！你已成功收集全部七種圓錐截痕！<p class="text-sm font-normal mt-1">接著整理你的數學發現，產生可繳交的成果報告。</p></div>
+        </div>
+      </div><section id="v12-reflect" class="v10-surface space-y-3" hidden><h3 class="font-bold text-lg">整理我的數學發現</h3><p class="text-sm text-slate-600">根據你剛才的操作經驗，回答兩道統整題及一道遷移應用題。</p><label class="v12-question" for="v12-q1"><strong>1. 圓、橢圓、拋物線與雙曲線的形成條件有什麼異同？</strong><textarea id="v12-q1" rows="3" placeholder="請寫下你的想法…"></textarea></label><label class="v12-question" for="v12-q2"><strong>2. 一點、一直線與兩相交直線的形成條件有什麼共同特徵？又是什麼因素造成三者的差異？</strong><textarea id="v12-q2" rows="3" placeholder="請寫下你的想法…"></textarea></label><label class="v12-question" for="v12-q3"><strong>3. 假設老師給你一個頂角為 100° 的直圓錐，你會如何製造拋物線與一直線？請說明你的方法與理由。</strong><textarea id="v12-q3" rows="3" placeholder="請寫下你的想法…"></textarea></label><p id="v12-reflect-error" class="text-sm text-red-700" role="alert" hidden>請先完成三道問題。</p><button class="v12-primary v12-teal" onclick="openChallengeReport()">完成挑戰，產生成果報告 →</button></section></section>
     <!-- ===================================================================== -->
     <!-- STAGE 1: 我的預測 (PREDICT)                                            -->
     <!-- ===================================================================== -->
@@ -634,47 +692,14 @@
     <section id="stage-lab" class="hidden space-y-4">
 
       <div id="advanced-panel" class="hidden rounded-2xl p-4 sm:p-5 space-y-3">
-        <h2 class="text-lg font-bold">進階幾何實驗室</h2>
-        <div class="v10-tabs" role="group" aria-label="進階探索模式">
-          <button id="v10-mode-cup" type="button" onclick="setAdvancedMode('cup')" aria-pressed="true">旋轉圓錐</button>
-          <button id="v10-mode-plane" type="button" onclick="setAdvancedMode('plane')" aria-pressed="false">移動截平面</button>
-        </div>
-        <div id="v10-cup-intro" class="text-sm text-slate-600">延續水杯實驗，觀察水平水面與完整雙圓錐的關係（紫色虛線為延伸截痕）。<button class="text-blue-700 font-semibold underline ml-1" onclick="setAdvancedMode('plane')">挑戰收集七種截痕 →</button></div>
+        <h2 class="text-lg font-bold">延伸觀察｜從水杯看見完整雙圓錐</h2>
+        <div id="v10-cup-intro" class="text-sm text-slate-600">從水杯看見完整雙圓錐，觀察水平水面與圓錐截痕的關係（紫色虛線為延伸截痕）。</div>
         <div id="v10-cup-tools">
           <details class="v10-tools"><summary>幾何輔助工具</summary><div class="grid grid-cols-2 gap-1 mt-2"><label><input type="checkbox" id="chk-full-cone" onchange="toggleAdvOption('fullCone',this.checked)" checked>完整雙圓錐</label><label><input type="checkbox" id="chk-apex" onchange="toggleAdvOption('apex',this.checked)" checked>圓錐頂點</label><label><input type="checkbox" id="chk-axis" onchange="toggleAdvOption('axis',this.checked)" checked>圓錐軸</label><label><input type="checkbox" id="chk-generators" onchange="toggleAdvOption('generators',this.checked)" >圓錐母線</label><label><input type="checkbox" id="chk-ext-plane" onchange="toggleAdvOption('extPlane',this.checked)" checked>延伸截平面</label><label><input type="checkbox" id="chk-full-conic" onchange="toggleAdvOption('fullConic',this.checked)" checked>延伸圓錐截痕</label><label><input type="checkbox" id="chk-curve-name" onchange="toggleAdvOption('curveName',this.checked)" >顯示數學解釋</label></div></details>
           <div id="adv-curve-badge" class="hidden items-center gap-2 mt-2 p-2 rounded-lg border text-sm"><span>目前截痕：</span><span id="adv-curve-name" class="font-bold"></span></div>
           <div id="adv-math-detail" class="hidden mt-2 p-2 rounded-lg border text-sm"></div>
         </div>
       </div>
-      <div id="plane-lab" hidden class="space-y-3">
-        <div class="v10-surface space-y-3">
-          <p class="text-sm text-slate-600">固定雙圓錐，自由調整截平面的傾斜角度及位置。</p>
-          <div class="v10-view-grid">
-            <div class="v10-view"><div class="flex justify-between items-center gap-1"><h3>立體模型</h3><button type="button" class="text-xs text-blue-700 mb-1" onclick="resetPlaneView()">重設視角</button></div><div id="v10-three" aria-label="雙圓錐與截平面立體模型"></div></div>
-            <div class="v10-view"><h3>截痕正投影</h3><canvas id="v10-canvas" aria-label="垂直截平面的真實截痕"></canvas></div>
-          </div>
-          <p class="text-xs text-slate-500">藍色：圓錐截痕　橘色：截平面。雙圓錐與截痕皆依顯示範圍裁切，未畫出的部分可延伸。</p>
-          <div class="flex justify-between items-center"><label for="v10-angle" class="text-sm font-semibold">截平面與水平面的夾角</label><output id="v10-angle-value" class="text-blue-700 font-bold tabular-nums">35.0°</output></div>
-          <input id="v10-angle" class="lab-slider v10-range" type="range" min="0" max="90" step="0.5" value="35" oninput="updatePlaneLab()">
-          <div class="flex justify-between text-xs text-slate-500"><span>0°</span><span>90°</span></div>
-          <div class="flex justify-between items-center"><label for="v10-offset" class="text-sm font-semibold">截平面位置（有向距離）</label><output id="v10-offset-value" class="text-blue-700 font-bold tabular-nums">1.5</output></div>
-          <input id="v10-offset" class="lab-slider v10-range" type="range" min="-3" max="3" step="0.1" value="1.5" oninput="updatePlaneLab()">
-          <div class="flex justify-between text-xs text-slate-500"><span>−3</span><span>0</span><span>+3</span></div>
-          <div class="flex flex-wrap gap-2"><button class="v10-small" onclick="setPlaneParameters(null,0)">使截平面通過頂點</button><button class="v10-small" onclick="setPlaneParameters(35,1.5)">重設截平面</button></div>
-          <button type="button" class="w-full rounded-xl bg-blue-700 hover:bg-blue-800 py-3 text-white font-semibold text-sm" onclick="collectPlaneSection()">＋ 收集目前截痕（<span id="v10-inline-progress">0 / 7</span>）</button>
-          <p id="v10-collection-feedback" role="status" aria-live="polite" class="text-sm text-slate-600 min-h-[20px]">已收集的圖卡可以點選，重現當時的截平面。</p>
-          <details class="v10-tools"><summary>幾何輔助工具</summary><div class="grid grid-cols-2 gap-1 mt-2"><label><input id="v10-axis" type="checkbox" checked onchange="updatePlaneLab()">圓錐軸</label><label><input id="v10-apex" type="checkbox" checked onchange="updatePlaneLab()">圓錐頂點</label><label><input id="v10-gen" type="checkbox" onchange="updatePlaneLab()">圓錐母線</label><label><input id="v10-explain" type="checkbox" onchange="updatePlaneLab()">顯示數學解釋</label></div></details>
-          <div id="v10-plane-detail" hidden class="p-3 rounded-lg bg-blue-50 text-sm text-blue-900"></div>
-        </div>
-        <div class="v10-surface space-y-3" id="v10-mission">
-          <div class="flex items-center justify-between gap-2"><h3 class="font-bold text-base">探索任務｜收集七種圓錐截痕</h3><strong id="v10-progress" class="text-blue-700 tabular-nums whitespace-nowrap">0 / 7</strong></div>
-          <p class="text-sm text-slate-600">調整截平面，製造下列七種截痕。找到一種，就按下「收集目前截痕」，完成你的截痕圖鑑！</p>
-          <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div id="v10-progress-bar" class="h-full rounded-full bg-emerald-600" style="width:0%"></div></div>
-          <div class="v10-collection" id="v10-collection"></div>
-          <div id="v10-mission-success" hidden class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-emerald-800 font-semibold">任務完成！你已成功收集全部七種圓錐截痕！</div>
-        </div>
-      </div>
-
       <!-- Dual Synchronous Observation Views (A: 3D View, B: 2D Cross-Section View) -->
       <div id="lab-workspace">
       <div id="lab-views" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -1058,6 +1083,7 @@
     </article>
   </section>
 
+<section id="v12-report" hidden aria-labelledby="v12-report-title"><div class="report-tools"><h2 id="v12-report-title" class="text-lg font-bold">我的截痕挑戰成果報告</h2><p class="text-sm text-slate-600">填寫姓名，列印或另存 PDF 後上傳 Google Classroom。</p><label for="v12-student">學生姓名（必填）</label><input id="v12-student" type="text" autocomplete="name" maxlength="80" oninput="syncChallengeName()" placeholder="請輸入你的姓名"><p id="v12-name-error" hidden role="alert" class="text-red-700 text-sm">請先輸入姓名。</p><div class="report-actions"><button onclick="closeChallengeReport()">← 返回挑戰</button><button class="report-print" onclick="printChallengeReport()">列印／另存 PDF</button></div><p class="report-subtitle">電腦：列印目的地選擇另存 PDF。iPhone：列印預覽中放大或分享，儲存到「檔案」。請勿在儲存前重新整理。</p></div><article id="v12-report-paper"><div class="report-heading"><h1>圓錐截痕製造所｜挑戰成果報告</h1><p class="report-subtitle">高中數學 B · 圓錐截痕探索實驗室</p><div class="report-meta"><strong>姓名：<span id="v12-report-name">（尚未填寫）</span></strong><span>日期：<span id="v12-date"></span></span></div></div><div id="v12-report-body"></div><div class="report-credit">Designed &amp; Developed by J<br>臺北市立第一女子高級中學｜數學科教師 賴韻婷（J）</div></article></section>
   <div id="beta-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="beta-title">
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 id="beta-title" style="font-weight:700;font-size:17px">手機感應實驗 · Beta</h3><button onclick="closeBetaDialog()" aria-label="關閉">關閉</button></div>
@@ -1547,7 +1573,7 @@
       document.getElementById('btn-open-report-mobile').classList.remove('hidden');
 
       switchStage(4);
-      showToast('恭喜完成探究！已解鎖「進階觀察模式」！');
+      showToast('恭喜完成探究！已解鎖延伸觀察！');
       openSummaryModal();
     }
 
@@ -2391,7 +2417,7 @@
       });
       domEl.addEventListener('wheel', (e) => {
         e.preventDefault();
-        orbitState.radius = Math.max(4.5, Math.min((STATE.currentStage===4)?40:18, orbitState.radius + e.deltaY * 0.006));
+        orbitState.radius = Math.max(orbitState.minRadius||4.5, Math.min(orbitState.maxRadius||((STATE.currentStage===4)?40:18), orbitState.radius + e.deltaY * 0.006));
         updateFn();
       }, { passive: false });
     }
@@ -2954,7 +2980,7 @@
     }
 
     function updateAllGeometry() {
-      if (STATE.currentStage === 4 && ADV10.mode === "plane") { updatePlaneLab(); return; }
+      if (APP12.part==='2') { updatePlaneLab(); return; }
       const geom = computeCrossSectionGeometry(STATE.tiltAngle);
       if(STATE.currentStage===4) { const g=planeIntersection(geom.A,geom.B,geom.C,8.2); geom.fullConicBranches2D=g.paths;geom.fullConicBranches3D=g.paths.map(path=>path.map(p=>planePoint(g,p))); }
 
@@ -3114,7 +3140,7 @@
         previewRenderer.setSize(pContainer.clientWidth, pContainer.clientHeight);
       }
 
-      if(STATE.currentStage===4 && ADV10.mode==='plane'){resizePlaneLab();return;}
+      if(APP12.part==='2'){resizePlaneLab();return;}
       const lContainer = document.getElementById('lab-3d-container');
       if (lContainer && labRenderer && labCamera && lContainer.clientWidth > 0) {
         labCamera.aspect = lContainer.clientWidth / lContainer.clientHeight;
@@ -3153,11 +3179,11 @@
         STATE.lastFrameTime = now;
       }
 
-      if (document.body.classList.contains('report-open')) return;
+      if (document.body.classList.contains('report-open')||document.body.classList.contains('v12-report-open')||APP12.part==='home') return;
+      if (APP12.part==='2') { if(ADV10.renderer&&ADV10.view==='3d')ADV10.renderer.render(ADV10.scene,ADV10.camera);return; }
       if (STATE.currentStage === 1 && previewRenderer && previewScene && previewCamera) {
         previewRenderer.render(previewScene, previewCamera);
       }
-      if (STATE.currentStage===4 && ADV10.mode==='plane') { if(ADV10.renderer)ADV10.renderer.render(ADV10.scene,ADV10.camera);return; }
       if ((STATE.currentStage === 2 || STATE.currentStage === 4) && labRenderer && labScene && labCamera) {
         labRenderer.render(labScene, labCamera);
       }
@@ -3316,11 +3342,21 @@
     }
 
     // V10: independent free-plane geometry and optional collection challenge.
-    const ADV10={mode:'cup', collected:{}, renderer:null, scene:null, camera:null, model:null, oldRadius:9.2, geometry:null, orbit:{theta:.65,phi:1.15,radius:23,isDragging:false,prevX:0,prevY:0}};
+    const ADV10={mode:'cup', apex:null, k:null, attempts:[], view:'3d', student:'', collected:{}, missionOrder:null, renderer:null, scene:null, camera:null, model:null, oldRadius:9.2, geometry:null, fitAspect:null, orbit:{theta:.65,phi:1.15,radius:32,minRadius:12,maxRadius:160,isDragging:false,prevX:0,prevY:0}};
+    function initMissionOrder(){
+      if(ADV10.missionOrder)return;
+      const order=CARD_TYPES.map(c=>c.id);
+      for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+      ADV10.missionOrder=order;
+    }
+    function currentMission(){initMissionOrder();return ADV10.missionOrder.find(id=>!ADV10.collected[id])||null;}
+    // Enclose both finite cone and all plane corners: sqrt(5.2^2+8^2+3^2) < 10.1.
+    // A sphere fits in both camera fields of view for every orbit orientation.
+    function planeFitRadius(aspect,fov=42){const half=fov*Math.PI/360;return 12.2*1.05/Math.sin(Math.min(half,Math.atan(Math.tan(half)*Math.max(.05,aspect))));}
     // Coordinates on the plane: (x,y,z)=(u,A*C+B*v,B*C-A*v), A^2+B^2=1.
     // A display window clips the infinite cone; no fictitious boundary lines are added.
-    function planeIntersection(A,B,C,L=6.5){
-      const k=CONE.K, q=k*k*B*B-A*A, tol=1e-9;
+    function planeIntersection(A,B,C,L=6.5,k=CONE.K){
+      const q=k*k*B*B-A*A, tol=1e-9;
       let type=Math.abs(C)<tol?(q<-tol?'point':q>tol?'intersecting_lines':'single_line'):
         Math.abs(B)<tol?'circle':q<-tol?'ellipse':q>tol?'hyperbola':'parabola';
       const paths=[];
@@ -3353,30 +3389,21 @@
     function enterAdvancedLab(prev){
       if(prev!==4){ADV10.oldRadius=labOrbit.radius;labOrbit.radius=32;updateLabCamera();}
       for(const [key,id] of Object.entries({fullCone:'full-cone',apex:'apex',axis:'axis',generators:'generators',extPlane:'ext-plane',fullConic:'full-conic',curveName:'curve-name'}))STATE.adv[key]=document.getElementById('chk-'+id).checked;
-      setAdvancedMode(ADV10.mode);
+      setAdvancedMode('cup');
     }
     function leaveAdvancedLab(prev){
-      document.getElementById('plane-lab').hidden=true;document.getElementById('lab-workspace').hidden=false;
+      document.getElementById('lab-workspace').hidden=false;
       if(prev===4){labOrbit.radius=ADV10.oldRadius;updateLabCamera();}
     }
-    function setAdvancedMode(mode){
-      if(STATE.currentStage!==4||!STATE.inquiryCompleted)return;
-      if(STATE.autoRotate)toggleAutoRotate();pauseSensor('已暫停感應，可返回旋轉圓錐模式。');closeBetaDialog();
-      ADV10.mode=mode;
-      const plane=mode==='plane';
-      document.getElementById('v10-mode-cup').setAttribute('aria-pressed',String(!plane));
-      document.getElementById('v10-mode-plane').setAttribute('aria-pressed',String(plane));
-      document.getElementById('v10-cup-intro').hidden=plane;document.getElementById('v10-cup-tools').hidden=plane;
-      document.getElementById('plane-lab').hidden=!plane;document.getElementById('lab-workspace').hidden=plane;
-      if(plane){initPlaneLab();renderCollection();updatePlaneLab();}
-      else {onLabResize();updateAllGeometry();}
-      scheduleMobileLayout();
+    function setAdvancedMode(){
+      ADV10.mode='cup';document.getElementById('lab-workspace').hidden=false;
+      onLabResize();updateAllGeometry();scheduleMobileLayout();
     }
     function initPlaneLab(){
       if(ADV10.renderer||ADV10.webglFailed)return;
       const div=document.getElementById('v10-three');
       try{
-        ADV10.scene=new THREE.Scene();ADV10.camera=new THREE.PerspectiveCamera(42,1,.1,100);
+        ADV10.scene=new THREE.Scene();ADV10.camera=new THREE.PerspectiveCamera(42,1,.1,500);
         ADV10.renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});ADV10.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
         div.appendChild(ADV10.renderer.domElement);ADV10.model=new THREE.Group();ADV10.scene.add(ADV10.model);
         // Independent orbit controls, no change to the water cup sensor or camera.
@@ -3384,23 +3411,25 @@
       }catch(e){ADV10.webglFailed=true;ADV10.renderer=null;div.textContent='此裝置無法開啟額外的 3D 視角，仍可使用右側截痕及收集任務。';div.style.padding='10px';}
     }
     function updatePlaneCamera(){if(!ADV10.camera)return;const {theta,phi,radius}=ADV10.orbit;ADV10.camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));ADV10.camera.lookAt(0,0,0);}
-    function resetPlaneView(){Object.assign(ADV10.orbit,{theta:.65,phi:1.15,radius:23});updatePlaneCamera();}
+    function resetPlaneView(){const aspect=ADV10.camera?ADV10.camera.aspect:1;Object.assign(ADV10.orbit,{theta:.65,phi:1.15,radius:planeFitRadius(aspect)});updatePlaneCamera();}
     function resizePlaneLab(){
-      const div=document.getElementById('v10-three');if(ADV10.renderer&&div.clientWidth&&div.clientHeight){ADV10.camera.aspect=div.clientWidth/div.clientHeight;ADV10.camera.updateProjectionMatrix();ADV10.renderer.setSize(div.clientWidth,div.clientHeight,false);}
-      if(ADV10.geometry)drawPlaneSection(ADV10.geometry);
+      const div=document.getElementById('v10-three');if(ADV10.renderer&&div.clientWidth&&div.clientHeight){const aspect=div.clientWidth/div.clientHeight;
+        ADV10.camera.aspect=aspect;ADV10.camera.updateProjectionMatrix();ADV10.renderer.setSize(div.clientWidth,div.clientHeight,false);
+        if(ADV10.fitAspect===null||Math.abs(aspect-ADV10.fitAspect)>1e-3){ADV10.fitAspect=aspect;ADV10.orbit.maxRadius=Math.max(160,planeFitRadius(aspect)*2);ADV10.orbit.radius=planeFitRadius(aspect);updatePlaneCamera();}}
+      if(ADV10.geometry){drawPlaneSection(ADV10.geometry);drawAxisView(ADV10.geometry);}
     }
     function setPlaneParameters(angle,offset){if(angle!==null)document.getElementById('v10-angle').value=angle;if(offset!==null)document.getElementById('v10-offset').value=offset;updatePlaneLab();}
     function updatePlaneLab(){
       const angle=Number(document.getElementById('v10-angle').value),C=Number(document.getElementById('v10-offset').value),t=angle*Math.PI/180;
-      const g=planeIntersection(Math.cos(t),-Math.sin(t),C);ADV10.geometry=g;
-      document.getElementById('v10-angle-value').textContent=angle.toFixed(1)+'°';document.getElementById('v10-offset-value').textContent=C.toFixed(1);
-      const detail=document.getElementById('v10-plane-detail');detail.hidden=!document.getElementById('v10-explain').checked;
+      const g=planeIntersection(Math.cos(t),-Math.sin(t),C,6.5,ADV10.k);ADV10.geometry=g;
+      document.getElementById('v12-angle-input').value=angle.toFixed(1);document.getElementById('v12-offset-input').value=C.toFixed(1);
+      const detail=document.getElementById('v10-plane-detail');detail.hidden=!!currentMission()||!document.getElementById('v10-explain').checked;
       const name=CARD_TYPES.find(c=>c.id===g.type).label;
-      const rel=90-angle;detail.textContent=`目前截痕：${name}。截平面與圓錐軸的夾角為 ${rel.toFixed(1)}°，圓錐半頂角為 30°；截平面${C===0?'通過':'不通過'}頂點。`;
+      const rel=90-angle;detail.textContent=`目前截痕：${name}。截平面與圓錐軸的夾角為 ${rel.toFixed(1)}°，圓錐半頂角為 ${ADV10.apex/2}°；截平面${C===0?'通過':'不通過'}頂點。`;
       if(ADV10.model)rebuildPlaneScene(g);resizePlaneLab();
     }
     function rebuildPlaneScene(g){
-      const group=ADV10.model,L=6.5,R=CONE.K*L;disposeDynamicChildren(group);
+      const group=ADV10.model,L=6.5,R=ADV10.k*L;disposeDynamicChildren(group);
       const vec=(x,y,z)=>new THREE.Vector3(x,y,z);
       const line=(pts,color,opacity=1)=>{if(pts.length<2)return;group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color,transparent:opacity<1,opacity})));};
       for(const sign of [-1,1]){
@@ -3411,7 +3440,7 @@
       if(document.getElementById('v10-apex').checked){const m=new THREE.Mesh(new THREE.SphereGeometry(.09,12,12),new THREE.MeshBasicMaterial({color:0x475569}));group.add(m);}
       if(document.getElementById('v10-gen').checked)for(let i=0;i<8;i++){const a=i*Math.PI/4;line([vec(-R*Math.cos(a),-L,-R*Math.sin(a)),vec(R*Math.cos(a),L,R*Math.sin(a))],0x64748b,.6);}
       const pp=p=>{const v=planePoint(g,p);return vec(v.x,v.y,v.z);};
-      const su=5.2,sv=8, corners=[pp({u:-su,v:-sv}),pp({u:su,v:-sv}),pp({u:su,v:sv}),pp({u:-su,v:sv})];
+      const su=6,sv=10, corners=[pp({u:-su,v:-sv}),pp({u:su,v:-sv}),pp({u:su,v:sv}),pp({u:-su,v:sv})];
       const plane=new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([corners[0],corners[1],corners[2],corners[0],corners[2],corners[3]]),new THREE.MeshBasicMaterial({color:0xf59e0b,transparent:true,opacity:.18,depthWrite:false,side:THREE.DoubleSide}));group.add(plane);line([...corners,corners[0]],0xd97706,.6);
       for(const path of g.paths){
         if(path.length===1){const m=new THREE.Mesh(new THREE.SphereGeometry(.16,16,16),new THREE.MeshBasicMaterial({color:0x1d4ed8,depthTest:false}));m.position.copy(pp(path[0]));m.renderOrder=4;group.add(m);continue;}
@@ -3432,19 +3461,100 @@
       if(!g.paths.length){ctx.fillStyle='#64748b';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('截痕位於視窗之外',w/2,h/2);}
     }
     function renderCollection(){
-      const count=Object.keys(ADV10.collected).length;document.getElementById('v10-progress').textContent=`${count} / 7`;document.getElementById('v10-inline-progress').textContent=`${count} / 7`;document.getElementById('v10-progress-bar').style.width=`${count/7*100}%`;
-      document.getElementById('v10-collection').innerHTML=CARD_TYPES.map(c=>{const done=!!ADV10.collected[c.id];return `<button type="button" class="v10-collect-card" data-done="${done}" ${done?`onclick="replayPlaneSection('${c.id}')" title="重現已收集截痕"`:'disabled'}>${c.svg}<span>${c.label}</span><span>${done?'✓ 已收集':'待收集'}</span></button>`;}).join('');
-      document.getElementById('v10-mission-success').hidden=count!==7;
+      initMissionOrder();
+      const count=Object.keys(ADV10.collected).length,target=currentMission();
+      document.getElementById('v10-progress').textContent=`${count} / 7`;
+      document.getElementById('v10-inline-progress').textContent=`${count} / 7`;
+      document.getElementById('v10-progress-bar').style.width=`${count/7*100}%`;
+      document.getElementById('v10-collection').innerHTML=ADV10.missionOrder.map((id,i)=>{
+        const c=CARD_TYPES.find(c=>c.id===id),done=!!ADV10.collected[id],active=id===target;
+        return `<button type="button" class="v10-collect-card" data-done="${done}" data-current="${active}" ${done?`onclick="replayPlaneSection('${id}')" title="重現已收集截痕"`:'disabled'}><span>第 ${i+1} 關</span>${c.svg}<span>${c.label}</span><span>${done?'✓ 已收集':active?'挑戰中':'待解鎖'}</span></button>`;
+      }).join('');
+      document.getElementById('v10-mission-success').hidden=!!target;document.getElementById('v12-reflect').hidden=!!target;
+      document.getElementById('v11-target').hidden=!target;
+      document.getElementById('v11-explain-option').hidden=!!target;
+      document.getElementById('v11-collect').disabled=!target;
+      if(target){const card=CARD_TYPES.find(c=>c.id===target);document.getElementById('v11-target-icon').innerHTML=card.svg;document.getElementById('v11-target-step').textContent=`挑戰 ${count+1} / 7`;document.getElementById('v11-target-name').textContent=`請製造：${card.label}`;document.getElementById('v11-collect-label').textContent=`確認並收集「${card.label}」`;}
+      else document.getElementById('v11-collect-label').textContent='七種截痕已全部收集';
     }
     function collectPlaneSection(){
-      if(STATE.currentStage!==4||ADV10.mode!=='plane')return;
-      const g=ADV10.geometry;if(!g)return;const feedback=document.getElementById('v10-collection-feedback'),name=CARD_TYPES.find(c=>c.id===g.type).label;
-      if(!g.paths.length){feedback.textContent='目前截痕在視窗之外，請移動截平面後再試。';return;}
-      if(ADV10.collected[g.type]){feedback.textContent=`「${name}」已經收集過了，試著製造其他截痕！`;return;}
-      ADV10.collected[g.type]={angle:Number(document.getElementById('v10-angle').value),offset:Number(document.getElementById('v10-offset').value)};
-      renderCollection();feedback.textContent=Object.keys(ADV10.collected).length===7?`成功收集「${name}」！任務完成：七種截痕全部收集！`:`成功收集「${name}」！`;
+      if(APP12.part!=='2')return;
+      const target=currentMission(),g=ADV10.geometry;if(!g||!target)return;
+      const feedback=document.getElementById('v10-collection-feedback'),name=CARD_TYPES.find(c=>c.id===target).label;
+      const angle=Number(document.getElementById('v10-angle').value),offset=Number(document.getElementById('v10-offset').value);
+      ADV10.attempts.push({target,angle,offset,actual:g.type,success:g.paths.length>0&&g.type===target});
+      if(!g.paths.length){feedback.dataset.result='wrong';feedback.textContent='目前截痕在視窗之外，請移動截平面後再試。';return;}
+      if(g.type!==target){feedback.dataset.result='wrong';feedback.textContent=`目前的截痕還不是「${name}」，再調整截平面試試看！`;return;}
+      ADV10.collected[target]={angle,offset,...capturePlaneEvidence(g)};
+      renderCollection();feedback.dataset.result='success';const next=currentMission();feedback.textContent=next?`成功收集「${name}」！下一關：${CARD_TYPES.find(c=>c.id===next).label}。`:`成功收集「${name}」！任務完成：七種截痕全部收集！`;
     }
-    function replayPlaneSection(id){const p=ADV10.collected[id];if(!p)return;setPlaneParameters(p.angle,p.offset);document.getElementById('v10-collection-feedback').textContent=`已重現「${CARD_TYPES.find(c=>c.id===id).label}」的截平面。`;document.getElementById('v10-angle').scrollIntoView({block:'nearest'});}
+    function replayPlaneSection(id){const p=ADV10.collected[id];if(!p)return;setPlaneParameters(p.angle,p.offset);document.getElementById('v10-collection-feedback').dataset.result='';document.getElementById('v10-collection-feedback').textContent=`已重現「${CARD_TYPES.find(c=>c.id===id).label}」的截平面。`;document.getElementById('v10-angle').scrollIntoView({block:'nearest'});}
+
+
+    const APP12={part:'home',initialized:false,reportScroll:0};
+    const V12_QUESTIONS=["圓、橢圓、拋物線與雙曲線的形成條件有什麼異同？", "一點、一直線與兩相交直線的形成條件有什麼共同特徵？又是什麼因素造成三者的差異？", "假設老師給你一個頂角為 100° 的直圓錐，你會如何製造拋物線與一直線？請說明你的方法與理由。"];
+    function initChallenge(){
+      if(ADV10.apex!==null)return;
+      ADV10.apex=40+5*Math.floor(Math.random()*9);ADV10.k=Math.tan(ADV10.apex*Math.PI/360);initMissionOrder();
+      document.getElementById('v12-apex-number').textContent=ADV10.apex+'°';
+      const h=33,w=h*ADV10.k,r=13,rad=ADV10.apex*Math.PI/360;
+      document.getElementById('v12-apex-diagram').innerHTML=`<path d="M ${46-w} 4 L ${46+w} 4 L ${46-w} 70 L ${46+w} 70 Z" fill="#dbeafe" opacity=".7"/><path d="M ${46-w} 4 L ${46+w} 70 M ${46+w} 4 L ${46-w} 70" stroke="#64748b" stroke-width="1.2"/><path d="M46 1V74" stroke="#94a3b8" stroke-dasharray="3 3"/><path d="M ${46-r*Math.sin(rad)} ${37-r*Math.cos(rad)} A ${r} ${r} 0 0 1 ${46+r*Math.sin(rad)} ${37-r*Math.cos(rad)}" stroke="#d97706" fill="none" stroke-width="2"/>`;
+      // Initial pose cannot already match the first challenge.
+      if(currentMission()==='ellipse')document.getElementById('v10-angle').value='0';
+    }
+    function showPart(part,changeUrl=true){
+      if(!['home','1','2'].includes(part))part='home';
+      if(STATE.autoRotate)toggleAutoRotate();stopSensor('目前使用手動控制。');closeBetaDialog();closeRecordsSheet();
+      APP12.part=part;document.body.dataset.part=part;
+      document.getElementById('v12-brand').textContent=part==='1'?'翻轉水杯的秘密':part==='2'?'圓錐截痕製造所':'圓錐截痕探索實驗室';
+      document.title=part==='1'?'翻轉水杯的秘密｜圓錐截痕探索實驗室':part==='2'?'圓錐截痕製造所｜圓錐截痕探索實驗室':'圓錐截痕探索實驗室';
+      if(changeUrl){try{const u=new URL(location.href);if(part==='home')u.searchParams.delete('part');else u.searchParams.set('part',part);history.replaceState(null,'',u);}catch(e){}}
+      if(part==='2'){initChallenge();initPlaneLab();renderCollection();updatePlaneLab();if(!ADV10.renderer)setPlaneView('axis');}
+      if(part==='1'){onLabResize();updateAllGeometry();scheduleMobileLayout();}
+      document.getElementById('v12-enter1').textContent=STATE.unlockedStage>1?'繼續探索 →':'開始探索 →';
+      document.getElementById('v12-enter2').textContent=ADV10.apex!==null?'繼續挑戰 →':'接受挑戰 →';
+      window.scrollTo(0,0);
+      requestAnimationFrame(()=>{if(APP12.part===part)onLabResize();});
+    }
+    function setPlaneView(view){
+      if(view==='3d'&&!ADV10.renderer)view='axis';ADV10.view=view;
+      document.getElementById('v10-three').hidden=view!=='3d';document.getElementById('v12-axis-canvas').hidden=view!=='axis';document.getElementById('v12-camera-reset').hidden=view!=='3d';
+      document.getElementById('v12-view-3d').setAttribute('aria-pressed',String(view==='3d'));document.getElementById('v12-view-axis').setAttribute('aria-pressed',String(view==='axis'));
+      if(!ADV10.renderer){document.getElementById('v12-view-3d').disabled=true;document.getElementById('v12-view-3d').title='此裝置不支援 WebGL，請使用軸截面。';}
+      resizePlaneLab();
+    }
+    function commitPlaneNumber(which){const input=document.getElementById('v12-'+which+'-input'),n=input.valueAsNumber;if(!Number.isFinite(n)){updatePlaneLab();return;}if(which==='angle')setPlaneParameters(Math.min(90,Math.max(0,Math.round(n*2)/2)),null);else setPlaneParameters(null,Math.min(3,Math.max(-3,Math.round(n*10)/10)));}
+    function nudgePlane(delta){setPlaneParameters(Math.max(0,Math.min(90,Number(document.getElementById('v10-angle').value)+delta)),null);}
+    // Axis-section coordinates are z (horizontal) and y (vertical), with u=0.
+    // The orange line is the exact trace of A*y+B*z=C, not a decorative sketch.
+    function drawAxisView(g,customCanvas=null){
+      const c=customCanvas||document.getElementById('v12-axis-canvas'),w=customCanvas?420:c.clientWidth,h=customCanvas?320:c.clientHeight;if(!w||!h)return;
+      const dpr=customCanvas?1:Math.min(2,window.devicePixelRatio||1);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const ctx=c.getContext('2d');ctx.scale(dpr,dpr);ctx.fillStyle='#f8fafc';ctx.fillRect(0,0,w,h);
+      const L=6.5,R=L*ADV10.k,sc=.83*Math.min(w/Math.max(12,2*R+2),h/15),X=z=>w/2+z*sc,Y=y=>h/2-y*sc;
+      const path=(pts,color,width=1,dash=[])=>{ctx.beginPath();pts.forEach(([z,y],i)=>i?ctx.lineTo(X(z),Y(y)):ctx.moveTo(X(z),Y(y)));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);};
+      ctx.fillStyle='#e0e7ff';for(const sign of [-1,1]){ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(-R),Y(sign*L));ctx.lineTo(X(R),Y(sign*L));ctx.closePath();ctx.fill();}
+      path([[-R,L],[R,-L]],'#64748b',1.6);path([[R,L],[-R,-L]],'#64748b',1.6);path([[0,-L-.5],[0,L+.5]],'#94a3b8',1,[4,4]);
+      const px=g.B*g.C,py=g.A*g.C;path([[px-g.A*20,py+g.B*20],[px+g.A*20,py-g.B*20]],'#d97706',2.4);
+      ctx.fillStyle='#334155';ctx.beginPath();ctx.arc(X(0),Y(0),3,0,Math.PI*2);ctx.fill();ctx.font='11px sans-serif';ctx.fillText('O',X(0)+5,Y(0)+12);
+      const rad=ADV10.apex*Math.PI/360,rr=Math.max(13,1.6*sc);ctx.beginPath();ctx.arc(X(0),Y(0),rr,-Math.PI/2-rad,-Math.PI/2+rad);ctx.strokeStyle='#64748b';ctx.lineWidth=1.2;ctx.stroke();ctx.textAlign='center';ctx.fillText(ADV10.apex+'°',X(0),Y(0)-rr-5);
+      ctx.fillStyle='#92400e';ctx.textAlign='left';ctx.fillText('截平面',8,h-9);
+      return c;
+    }
+    function capturePlaneEvidence(g){
+      const axis=drawAxisView(g,document.createElement('canvas')).toDataURL('image/png');let model='',section='';
+      try{if(ADV10.renderer){const old=ADV10.orbit.radius;ADV10.orbit.radius=planeFitRadius(ADV10.camera.aspect);updatePlaneCamera();try{ADV10.renderer.render(ADV10.scene,ADV10.camera);model=ADV10.renderer.domElement.toDataURL('image/png');}finally{ADV10.orbit.radius=old;updatePlaneCamera();}}}catch(e){}
+      try{drawPlaneSection(g);section=document.getElementById('v10-canvas').toDataURL('image/png');}catch(e){}
+      return {model,axis,section};
+    }
+    function syncChallengeName(){ADV10.student=document.getElementById('v12-student').value.trim();document.getElementById('v12-report-name').textContent=ADV10.student||'（尚未填寫）';if(ADV10.student)document.getElementById('v12-name-error').hidden=true;}
+    function openChallengeReport(){
+      if(currentMission())return;const answers=V12_QUESTIONS.map((q,i)=>document.getElementById('v12-q'+(i+1)).value.trim());const missing=answers.findIndex(a=>!a);document.getElementById('v12-reflect-error').hidden=missing<0;if(missing>=0){document.getElementById('v12-q'+(missing+1)).focus();return;}
+      const rows=ADV10.missionOrder.map((id,i)=>{const c=CARD_TYPES.find(c=>c.id===id),p=ADV10.collected[id],attempts=ADV10.attempts.filter(a=>a.target===id).length;return `<tr><td><small>第 ${i+1} 關</small>${escapeHtml(c.label)}<small>✓ 完成</small></td><td>${p.model?`<img src="${escapeHtml(p.model)}" alt="成功時的立體模型">`:`<img src="${escapeHtml(p.axis)}" alt="成功時的軸截面"><small>軸截面（3D 未擷取）</small>`}<small>角度 ${p.angle.toFixed(1)}° · 位置 ${p.offset.toFixed(1)}</small></td><td>${p.section?`<img src="${escapeHtml(p.section)}" alt="成功時的截痕正投影">`:'未擷取'}</td><td>${attempts}</td></tr>`;}).join('');
+      document.getElementById('v12-report-body').innerHTML=`<div class="v12-report-stats"><div>圓錐頂角<strong>${ADV10.apex}°</strong></div><div>任務完成度<strong>7 / 7</strong></div><div>累計嘗試<strong>${ADV10.attempts.length} 次</strong></div></div><section class="report-section"><h2>一、我的截痕收集成果</h2><table class="v12-result-table"><colgroup><col style="width:19%"><col style="width:38%"><col style="width:29%"><col style="width:14%"></colgroup><thead><tr><th>挑戰任務</th><th>立體模型／成功參數</th><th>截痕正投影</th><th>嘗試次數</th></tr></thead><tbody>${rows}</tbody></table><p class="report-subtitle">角度為截平面與水平面的夾角；位置為頂點到截平面的有向距離。嘗試次數包含成功及未成功的核對，不作為評分依據。</p></section><section class="report-section"><h2>二、我的數學發現</h2>${V12_QUESTIONS.map((q,i)=>`<div class="report-answer"><h3>${i+1}. ${escapeHtml(q)}</h3><p class="v12-report-answer">${escapeHtml(answers[i])}</p></div>`).join('')}</section>`;
+      document.getElementById('v12-student').value=ADV10.student||STATE.studentName||'';syncChallengeName();document.getElementById('v12-date').textContent=new Date().toLocaleDateString('zh-TW');document.getElementById('v12-name-error').hidden=true;APP12.reportScroll=window.scrollY;document.body.classList.add('v12-report-open');document.getElementById('v12-report').hidden=false;window.scrollTo(0,0);
+    }
+    function closeChallengeReport(){document.getElementById('v12-report').hidden=true;document.body.classList.remove('v12-report-open');document.title='圓錐截痕製造所｜圓錐截痕探索實驗室';requestAnimationFrame(()=>{resizePlaneLab();window.scrollTo(0,APP12.reportScroll);});}
+    function printChallengeReport(){syncChallengeName();if(!ADV10.student){document.getElementById('v12-name-error').hidden=false;document.getElementById('v12-student').focus();return;}document.title='圓錐截痕挑戰成果報告 - '+ADV10.student;window.print();}
 
     // Initialize everything on window load
     window.addEventListener('resize', onLabResize);
@@ -3453,11 +3563,12 @@
       renderQ2();
       showReflection(0);
       renderSequence('predict');
-      initThreeScenes();
-      onLabResize();
-      updateAllGeometry();
+      document.getElementById('v12-home-shapes').innerHTML=CARD_TYPES.map(c=>`<div>${c.svg}<span>${c.label}</span></div>`).join('');
+      APP12.part='1';document.body.dataset.part='1';
+      try{initThreeScenes();}catch(e){console.warn('Water cup 3D initialization failed',e);}
+      onLabResize();updateAllGeometry();
       requestAnimationFrame(animate);
-      scheduleMobileLayout();
+      const route=new URLSearchParams(location.search).get('part');showPart(route==='1'||route==='2'?route:'home',false);
     };
   </script>
 </body>
