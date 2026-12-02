@@ -489,6 +489,38 @@
     @media(max-width:767px){.v12-home-grid{grid-template-columns:1fr;gap:12px;}.v12-entry{padding:15px;}.v12-hero{margin:8px 0 15px;}.v12-plane-heading{flex-wrap:wrap;gap:8px;}.v12-apex{padding:3px 8px;}.v12-apex svg{height:42px;width:48px;}.v12-apex strong{font-size:21px;}.v12-plane-heading h2{font-size:20px;}#v12-axis-canvas{height:clamp(145px,47vw,280px);}#v12-report{padding:7px;}#v12-report-paper{padding:8px;}.v12-result-table{font-size:10px;}.v12-result-table th,.v12-result-table td{padding:3px;}.v12-result-table td img{height:55px;}.v12-home-button{margin-left:5px;padding:6px;font-size:11px;}}
     @media print{body.v12-report-open{display:block!important;background:white!important;margin:0!important;padding:0!important;overflow:visible!important;}body.v12-report-open > :not(#v12-report):not(script){display:none!important;}#v12-report{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;font-size:10pt;}#v12-report .report-tools{display:none!important;}#v12-report-paper{border:0!important;padding:0!important;}#v12-report .report-heading h1{font-size:16pt;}.v12-result-table{font-size:9pt;}.v12-result-table thead{display:table-header-group;}.v12-result-table tr{break-inside:avoid;page-break-inside:avoid;}.v12-result-table td img{height:20mm!important;}.v12-result-table th,.v12-result-table td{padding:3px;}.v12-report-stats strong{font-size:16pt;}.v12-report-answer{font-size:10pt;}.v12-report-stats{break-inside:avoid;}.v12-result-table small{font-size:8pt;}}
 
+
+    /* V13: compact Part 2 workbench; no changes to Part 1. */
+    .v13-workspace{display:flex;flex-direction:column;gap:12px;}.v13-intro h2{font-size:22px;font-weight:750;}.v13-status{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:stretch;}.v13-status .v12-apex{padding:5px 8px;}.v13-status .v11-target{min-width:0;padding:6px 9px;gap:7px;}.v13-target-text{min-width:0;}.v13-target-text #v11-target-step{font-size:11px;font-weight:600;}.v13-target-text #v11-target-name{font-weight:750;font-size:17px;line-height:1.35;}.v13-status #v11-collect{border:0;border-radius:9px;background:#1d4ed8;color:white;padding:6px 12px;font-weight:700;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;white-space:nowrap;font-size:14px;}.v13-progress{font-size:11px;font-weight:500;opacity:.9;margin-top:3px;}.v13-status:has(#v11-target[hidden]){grid-template-columns:auto 1fr;}.v13-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#64748b;}.v13-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}.v13-legend i{display:inline-block;width:13px;height:3px;background:#2563eb;border-radius:2px;}.v13-legend span:nth-child(2) i{background:#d97706;}.v13-legend details{font-size:11px;}.v13-legend summary,.v13-distance-help summary{cursor:pointer;color:#64748b;}.v13-legend p,.v13-distance-help p{margin:4px 0;}.v13-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.v13-control{border:1px solid #e2e8f0;border-radius:12px;padding:10px;min-width:0;display:flex;flex-direction:column;gap:7px;}.v13-control-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:13px;font-weight:650;}.v13-scale{display:flex;justify-content:space-between;font-size:11px;color:#64748b;}.v13-distance-buttons{display:grid;grid-template-columns:1fr 1fr;gap:5px;}.v13-zero{width:100%;}.v13-feedback-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}.v13-feedback-row p{font-size:13px;min-width:0;color:#475569;flex:1;margin:0;}.v13-reset{flex-shrink:0;min-height:36px;padding:4px 7px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;color:#334155;background:white;}.v13-distance-help{font-size:12px;color:#64748b;}.v13-workspace .v10-view:nth-child(2) h3{margin-top:0;}.v13-workspace #v12-camera-reset{flex:0 0 29px;color:#1d4ed8;font-size:18px;padding:0;}.v13-workspace #v12-camera-reset[hidden]{display:none!important;}.v13-workspace #v13-angle-dial{display:none;}
+    @media(max-width:767px){
+      body[data-part="2"] #v12-main{padding:8px;}.v13-workspace{padding:7px;gap:7px;}.v13-intro{display:none;}.v13-status{gap:5px;grid-template-columns:auto minmax(0,1fr) auto;}.v13-status .v12-apex{padding:4px 6px;gap:0;}.v13-status .v12-apex svg{display:none;}.v13-status .v12-apex small{font-size:10px;white-space:nowrap;}.v13-status .v12-apex strong{font-size:22px;}.v13-status .v11-target{padding:4px 6px;gap:4px;}.v13-status .v11-target svg{width:28px;height:25px;}.v13-target-text #v11-target-step{font-size:10px;}.v13-target-text #v11-target-name{font-size:14px;}.v13-status #v11-collect{font-size:12px;padding:5px 8px;min-height:44px;}.v13-progress{font-size:10px;}.v13-workspace .v10-view-grid{gap:6px;}.v13-workspace #v10-three,.v13-workspace #v10-canvas,.v13-workspace #v12-axis-canvas{height:clamp(135px,43vw,240px);}.v13-workspace .v12-view-tabs{gap:3px;}.v13-workspace .v12-view-tabs button{font-size:11px;padding:4px 1px;min-height:30px;}#v12-part2 .v13-workspace .v10-view:nth-child(2) h3{font-size:12px;height:30px;margin:0 0 6px;}.v13-workspace #v12-camera-reset{flex-basis:25px;font-size:17px;}.v13-legend{font-size:10px;gap:7px;}.v13-legend details{font-size:10px;}.v13-controls{gap:6px;}.v13-control{padding:6px;gap:4px;}.v13-control-heading{font-size:11px;flex-wrap:wrap;gap:3px;}.v13-control-heading .v12-number input{width:56px;font-size:16px;padding:3px 1px;min-height:29px;}.v13-workspace .v13-native-angle{display:none;}.v13-workspace #v13-angle-dial{display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;align-self:center;width:min(100%,132px);height:108px;}.v13-workspace #v13-angle-dial svg{width:100%;height:100%;display:block;}.v13-workspace #v13-angle-dial:focus-visible{outline:2px solid #2563eb;border-radius:8px;}.v13-workspace .v12-nudges{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;}.v13-workspace .v12-nudges button,.v13-distance-buttons button,.v13-zero{font-size:11px;min-height:32px;padding:3px;}.v13-offset-control .v13-distance-track{margin:auto 0;}.v13-offset-control .v10-range{height:24px!important;}.v13-feedback-row p{font-size:11px;}.v13-reset{font-size:10px;min-height:32px;}.v13-distance-help{font-size:11px;}.v13-workspace .v10-tools{font-size:12px;}
+    }
+
+
+    /* V14: matched angle and offset controls, compact stepper rows. */
+    .v14-controls .v13-control{display:grid;grid-template-rows:auto 108px auto auto;gap:5px;padding:8px;align-items:center;}
+    .v14-control-title{text-align:center;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap;}
+    .v14-control-visual{height:100%;min-width:0;display:flex;align-items:center;justify-content:center;}
+    .v14-control-visual .v13-native-angle,.v14-distance-track{width:100%;max-width:220px;min-width:0;}
+    .v14-distance-scale{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:11px;color:#64748b;gap:2px;}
+    .v14-distance-scale>span:last-child{text-align:right;}
+    .v14-distance-scale button{border:0;background:transparent;color:#1d4ed8;font:inherit;white-space:nowrap;min-height:30px;padding:0 3px;text-decoration:underline;text-underline-offset:3px;}
+    .v14-stepper{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:4px;align-items:center;width:100%;max-width:220px;margin:auto;}
+    .v14-stepper>button{height:34px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#334155;font-size:20px;line-height:1;padding:0;touch-action:manipulation;}
+    .v14-stepper>button:active{background:#dbeafe;color:#1d4ed8;}
+    .v14-stepper .v12-number{justify-content:center;min-width:0;gap:2px;}
+    .v14-stepper .v12-number input{width:100%;min-width:0;max-width:90px;height:34px;padding:2px 1px;font-size:17px;appearance:textfield;-moz-appearance:textfield;}
+    .v14-stepper .v12-number input::-webkit-inner-spin-button,.v14-stepper .v12-number input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+    .v14-step-note{font-size:10px;line-height:1.2;color:#64748b;text-align:center;}
+    @media(max-width:767px){
+      .v14-controls .v13-control{grid-template-rows:auto 92px auto auto;padding:5px;gap:3px;}
+      .v14-control-title{font-size:12px;}
+      .v14-controls #v13-angle-dial{height:92px;width:min(100%,112px);}
+      .v14-stepper{grid-template-columns:30px minmax(0,1fr) 30px;gap:3px;}
+      .v14-stepper>button,.v14-stepper .v12-number input{height:32px;}
+      .v14-stepper .v12-number input{font-size:16px;}
+      .v14-distance-scale{font-size:10px;}
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col" data-stage="1" data-part="home">
@@ -567,23 +599,34 @@
   </div><p class="v12-home-note">兩個任務可獨立進入。切換任務會保留本次網頁中的進度；重新整理或關閉頁面會清除本次紀錄，請先儲存報告。</p>
 </section>
     <section id="v12-part2" class="space-y-3"><div id="plane-lab" class="space-y-3">
-        <div class="v10-surface space-y-3">
-          <div class="v12-plane-heading"><div><p class="v12-kicker">MISSION 02</p><h2>圓錐截痕製造所</h2><p class="text-sm text-slate-600">固定雙圓錐，調整截平面的角度及位置，依序製造七種指定截痕。</p></div><div class="v12-apex"><svg id="v12-apex-diagram" viewBox="0 0 92 76" aria-hidden="true"></svg><div><small>你的圓錐頂角</small><strong id="v12-apex-number">—</strong></div></div></div>
-          <div id="v11-target" class="v11-target" aria-live="polite"><div id="v11-target-icon"></div><div class="min-w-0 flex-1"><div id="v11-target-step" class="text-xs font-semibold">挑戰 1 / 7</div><div class="text-lg font-bold" id="v11-target-name"></div><div class="text-xs mt-1">調整下方截平面，製造指定截痕。</div></div></div>
+        <div class="v10-surface v13-workspace">
+          <div class="v13-intro"><p class="v12-kicker">MISSION 02</p><h2>圓錐截痕製造所</h2><p class="text-sm text-slate-600">固定雙圓錐，調整截平面的角度及位置，依序製造七種指定截痕。</p></div>
+          <div class="v13-status">
+            <div class="v12-apex"><svg id="v12-apex-diagram" viewBox="0 0 92 76" aria-hidden="true"></svg><div><small>圓錐頂角</small><strong id="v12-apex-number">—</strong></div></div>
+            <div id="v11-target" class="v11-target" aria-live="polite"><div id="v11-target-icon"></div><div class="v13-target-text"><div id="v11-target-step">挑戰 1 / 7</div><div id="v11-target-name"></div></div></div>
+            <button id="v11-collect" type="button" onclick="collectPlaneSection()"><span id="v11-collect-label">確認收集</span><span class="v13-progress" id="v10-inline-progress">0 / 7</span></button>
+          </div>
           <div class="v10-view-grid">
-            <div class="v10-view"><div class="v12-view-tabs" role="group" aria-label="模型視角"><button id="v12-view-3d" type="button" onclick="setPlaneView('3d')" aria-pressed="true">立體模型</button><button id="v12-view-axis" type="button" onclick="setPlaneView('axis')" aria-pressed="false">軸截面</button></div><div id="v10-three" aria-label="雙圓錐與截平面立體模型"></div><canvas id="v12-axis-canvas" hidden aria-label="通過圓錐軸且垂直於截平面與水平面交線的剖面"></canvas><button type="button" id="v12-camera-reset" class="text-xs text-blue-700 mt-1" onclick="resetPlaneView()">↺ 重設視角</button></div>
+            <div class="v10-view"><div class="v12-view-tabs" role="group" aria-label="模型視角"><button id="v12-view-3d" type="button" onclick="setPlaneView('3d')" aria-pressed="true">立體模型</button><button id="v12-view-axis" type="button" onclick="setPlaneView('axis')" aria-pressed="false">軸截面</button><button type="button" id="v12-camera-reset" aria-label="重設視角" title="重設視角" onclick="resetPlaneView()">↺</button></div><div id="v10-three" aria-label="雙圓錐與截平面立體模型"></div><canvas id="v12-axis-canvas" hidden aria-label="通過圓錐軸且垂直於截平面與水平面交線的剖面"></canvas></div>
             <div class="v10-view"><h3>截痕正投影</h3><canvas id="v10-canvas" aria-label="垂直截平面的真實截痕"></canvas></div>
           </div>
-          <p class="text-xs text-slate-500">藍色：圓錐截痕　橘色：截平面。雙圓錐與截痕皆依顯示範圍裁切，未畫出的部分可延伸。</p>
-          <div class="flex justify-between items-center"><label for="v10-angle" class="text-sm font-semibold">截平面與水平面的夾角</label><div class="v12-number"><input id="v12-angle-input" type="number" min="0" max="90" step="0.5" value="35" aria-label="輸入截平面角度" onchange="commitPlaneNumber('angle')" onkeydown="if(event.key==='Enter'){this.blur();}">°</div></div>
-          <input id="v10-angle" class="lab-slider v10-range" type="range" min="0" max="90" step="0.5" value="35" oninput="updatePlaneLab()">
-          <div class="flex justify-between text-xs text-slate-500"><span>0°</span><span>90°</span></div><div class="v12-nudges"><button onclick="nudgePlane(-5)">−5°</button><button onclick="nudgePlane(-0.5)">−0.5°</button><button onclick="nudgePlane(0.5)">+0.5°</button><button onclick="nudgePlane(5)">+5°</button></div>
-          <div class="flex justify-between items-center"><label for="v10-offset" class="text-sm font-semibold">截平面位置（有向距離）</label><div class="v12-number"><input id="v12-offset-input" type="number" min="-3" max="3" step="0.1" value="1.5" aria-label="輸入截平面有向距離" onchange="commitPlaneNumber('offset')" onkeydown="if(event.key==='Enter'){this.blur();}"></div></div>
-          <input id="v10-offset" class="lab-slider v10-range" type="range" min="-3" max="3" step="0.1" value="1.5" oninput="updatePlaneLab()">
-          <div class="flex justify-between text-xs text-slate-500"><span>−3</span><span>0（通過頂點）</span><span>+3</span></div><p class="text-xs text-slate-500">位置是頂點到截平面的有向垂直距離；角度改變時，此距離維持不變。</p>
-          <div class="flex flex-wrap gap-2"><button class="v10-small" onclick="setPlaneParameters(null,0)">使截平面通過頂點</button><button class="v10-small" onclick="setPlaneParameters(35,1.5)">重設截平面</button></div>
-          <button id="v11-collect" type="button" class="w-full rounded-xl bg-blue-700 hover:bg-blue-800 py-3 text-white font-semibold text-sm" onclick="collectPlaneSection()"><span id="v11-collect-label">確認並收集</span>（<span id="v10-inline-progress">0 / 7</span>）</button>
-          <p id="v10-collection-feedback" role="status" aria-live="polite" class="text-sm text-slate-600 min-h-[20px]">調整到符合目前挑戰的截痕，再按下確認並收集。</p>
+          <div class="v13-legend"><span><i></i>圓錐截痕</span><span><i></i>截平面</span><details><summary>顯示說明</summary><p>雙圓錐與截痕皆依顯示範圍裁切，未畫出的部分可延伸。</p></details></div>
+          <div class="v13-controls v14-controls">
+            <div class="v13-control v13-angle-control">
+              <div class="v14-control-title"><label for="v12-angle-input">與水平面夾角</label></div>
+              <div class="v14-control-visual"><div class="v13-native-angle"><input id="v10-angle" class="lab-slider v10-range" type="range" min="0" max="90" step="0.5" value="35" aria-label="截平面與水平面夾角" oninput="updatePlaneLab()"><div class="v13-scale"><span>0°</span><span>90°</span></div></div><div id="v13-angle-dial" role="slider" tabindex="0" aria-label="截平面與水平面夾角" aria-valuemin="0" aria-valuemax="90" aria-valuenow="35" aria-valuetext="35 度"><svg viewBox="0 0 132 116" aria-hidden="true"><circle cx="63" cy="59" r="46" fill="#f8fafc" stroke="#dbe2ea" stroke-width="1.5"/><path d="M 109 59 A46 46 0 0 0 63 13" fill="none" stroke="#dbe2ea" stroke-width="5" stroke-linecap="round"/><path id="v13-dial-arc" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><path d="M 17 59 H109" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1"/><g id="v13-dial-needle"><path d="M 25 59 H109" stroke="#d97706" stroke-width="2.3" stroke-linecap="round"/><circle cx="109" cy="59" r="6.7" fill="#2563eb" stroke="white" stroke-width="2"/></g><circle cx="63" cy="59" r="3" fill="#64748b"/><text x="114" y="63" font-size="9" fill="#64748b">0°</text><text x="63" y="9" text-anchor="middle" font-size="9" fill="#64748b">90°</text></svg></div></div>
+              <div class="v14-stepper"><button type="button" onclick="nudgePlane(-0.5)" aria-label="減少 0.5 度" title="−0.5°">−</button><div class="v12-number"><input id="v12-angle-input" type="number" min="0" max="90" step="0.5" value="35" aria-label="輸入截平面角度" onchange="commitPlaneNumber('angle')" onkeydown="if(event.key==='Enter'){this.blur();}"><span>°</span></div><button type="button" onclick="nudgePlane(0.5)" aria-label="增加 0.5 度" title="+0.5°">+</button></div>
+              <div class="v14-step-note">每次 0.5°</div>
+            </div>
+            <div class="v13-control v13-offset-control">
+              <div class="v14-control-title"><label for="v12-offset-input">有向距離</label></div>
+              <div class="v14-control-visual"><div class="v14-distance-track"><input id="v10-offset" class="lab-slider v10-range" type="range" min="-3" max="3" step="0.1" value="1.5" aria-label="截平面有向距離" oninput="updatePlaneLab()"><div class="v14-distance-scale"><span>−3</span><button type="button" onclick="setPlaneParameters(null,0)" aria-label="使截平面通過頂點，距離為零" title="使截平面通過頂點">0（頂點）</button><span>+3</span></div></div></div>
+              <div class="v14-stepper"><button type="button" onclick="nudgePlaneOffset(-0.1)" aria-label="減少 0.1" title="−0.1">−</button><div class="v12-number"><input id="v12-offset-input" type="number" min="-3" max="3" step="0.1" value="1.5" aria-label="輸入截平面有向距離" onchange="commitPlaneNumber('offset')" onkeydown="if(event.key==='Enter'){this.blur();}"></div><button type="button" onclick="nudgePlaneOffset(0.1)" aria-label="增加 0.1" title="+0.1">+</button></div>
+              <div class="v14-step-note">每次 0.1</div>
+            </div>
+          </div>
+          <div class="v13-feedback-row"><p id="v10-collection-feedback" role="status" aria-live="polite">調整截平面後，確認收集。</p><button class="v13-reset" onclick="setPlaneParameters(35,1.5)">↺ 重設截平面</button></div>
+          <details class="v13-distance-help"><summary>有向距離是什麼？</summary><p>位置是頂點到截平面的有向垂直距離；角度改變時，此距離維持不變。</p></details>
           <details class="v10-tools"><summary>幾何輔助工具</summary><div class="grid grid-cols-2 gap-1 mt-2"><label><input id="v10-axis" type="checkbox" checked onchange="updatePlaneLab()">圓錐軸</label><label><input id="v10-apex" type="checkbox" checked onchange="updatePlaneLab()">圓錐頂點</label><label><input id="v10-gen" type="checkbox" onchange="updatePlaneLab()">圓錐母線</label><label id="v11-explain-option" hidden><input id="v10-explain" type="checkbox" onchange="updatePlaneLab()">顯示數學解釋</label></div></details>
           <div id="v10-plane-detail" hidden class="p-3 rounded-lg bg-blue-50 text-sm text-blue-900"></div>
         </div>
@@ -3422,7 +3465,7 @@
     function updatePlaneLab(){
       const angle=Number(document.getElementById('v10-angle').value),C=Number(document.getElementById('v10-offset').value),t=angle*Math.PI/180;
       const g=planeIntersection(Math.cos(t),-Math.sin(t),C,6.5,ADV10.k);ADV10.geometry=g;
-      document.getElementById('v12-angle-input').value=angle.toFixed(1);document.getElementById('v12-offset-input').value=C.toFixed(1);
+      document.getElementById('v12-angle-input').value=angle.toFixed(1);document.getElementById('v12-offset-input').value=C.toFixed(1);syncPlaneDial(angle);
       const detail=document.getElementById('v10-plane-detail');detail.hidden=!!currentMission()||!document.getElementById('v10-explain').checked;
       const name=CARD_TYPES.find(c=>c.id===g.type).label;
       const rel=90-angle;detail.textContent=`目前截痕：${name}。截平面與圓錐軸的夾角為 ${rel.toFixed(1)}°，圓錐半頂角為 ${ADV10.apex/2}°；截平面${C===0?'通過':'不通過'}頂點。`;
@@ -3474,8 +3517,8 @@
       document.getElementById('v11-target').hidden=!target;
       document.getElementById('v11-explain-option').hidden=!!target;
       document.getElementById('v11-collect').disabled=!target;
-      if(target){const card=CARD_TYPES.find(c=>c.id===target);document.getElementById('v11-target-icon').innerHTML=card.svg;document.getElementById('v11-target-step').textContent=`挑戰 ${count+1} / 7`;document.getElementById('v11-target-name').textContent=`請製造：${card.label}`;document.getElementById('v11-collect-label').textContent=`確認並收集「${card.label}」`;}
-      else document.getElementById('v11-collect-label').textContent='七種截痕已全部收集';
+      if(target){const card=CARD_TYPES.find(c=>c.id===target);document.getElementById('v11-target-icon').innerHTML=card.svg;document.getElementById('v11-target-step').textContent=`挑戰 ${count+1} / 7`;document.getElementById('v11-target-name').textContent=`請製造：${card.label}`;document.getElementById('v11-collect-label').textContent='確認收集';document.getElementById('v11-collect').setAttribute('aria-label',`確認並收集「${card.label}」`);}
+      else document.getElementById('v11-collect-label').textContent='已完成';
     }
     function collectPlaneSection(){
       if(APP12.part!=='2')return;
@@ -3488,7 +3531,7 @@
       ADV10.collected[target]={angle,offset,...capturePlaneEvidence(g)};
       renderCollection();feedback.dataset.result='success';const next=currentMission();feedback.textContent=next?`成功收集「${name}」！下一關：${CARD_TYPES.find(c=>c.id===next).label}。`:`成功收集「${name}」！任務完成：七種截痕全部收集！`;
     }
-    function replayPlaneSection(id){const p=ADV10.collected[id];if(!p)return;setPlaneParameters(p.angle,p.offset);document.getElementById('v10-collection-feedback').dataset.result='';document.getElementById('v10-collection-feedback').textContent=`已重現「${CARD_TYPES.find(c=>c.id===id).label}」的截平面。`;document.getElementById('v10-angle').scrollIntoView({block:'nearest'});}
+    function replayPlaneSection(id){const p=ADV10.collected[id];if(!p)return;setPlaneParameters(p.angle,p.offset);document.getElementById('v10-collection-feedback').dataset.result='';document.getElementById('v10-collection-feedback').textContent=`已重現「${CARD_TYPES.find(c=>c.id===id).label}」的截平面。`;document.querySelector('.v13-status').scrollIntoView({block:'nearest'});}
 
 
     const APP12={part:'home',initialized:false,reportScroll:0};
@@ -3524,6 +3567,23 @@
       resizePlaneLab();
     }
     function commitPlaneNumber(which){const input=document.getElementById('v12-'+which+'-input'),n=input.valueAsNumber;if(!Number.isFinite(n)){updatePlaneLab();return;}if(which==='angle')setPlaneParameters(Math.min(90,Math.max(0,Math.round(n*2)/2)),null);else setPlaneParameters(null,Math.min(3,Math.max(-3,Math.round(n*10)/10)));}
+
+    function nudgePlaneOffset(delta){setPlaneParameters(null,Math.max(-3,Math.min(3,Math.round((Number(document.getElementById('v10-offset').value)+delta)*10)/10)));}
+    function syncPlaneDial(angle){
+      const dial=document.getElementById('v13-angle-dial'),t=angle*Math.PI/180;
+      document.getElementById('v13-dial-needle').setAttribute('transform',`rotate(${-angle} 63 59)`);
+      document.getElementById('v13-dial-arc').setAttribute('d',angle===0?'':`M 109 59 A46 46 0 0 0 ${63+46*Math.cos(t)} ${59-46*Math.sin(t)}`);
+      dial.setAttribute('aria-valuenow',String(angle));dial.setAttribute('aria-valuetext',`${angle} 度`);
+    }
+    function initPlaneDial(){
+      const dial=document.getElementById('v13-angle-dial'),svg=dial.querySelector('svg');let active=null;
+      function setFromPointer(e){const m=svg.getScreenCTM();if(!m)return;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse()),x=q.x-63,y=59-q.y;if(Math.hypot(x,y)<9)return;const a=Math.round(Math.max(0,Math.min(90,Math.atan2(y,x)*180/Math.PI))*2)/2;if(a!==Number(document.getElementById('v10-angle').value))setPlaneParameters(a,null);}
+      dial.addEventListener('pointerdown',e=>{if(active!==null||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();active=e.pointerId;dial.setPointerCapture(active);setFromPointer(e);});
+      dial.addEventListener('pointermove',e=>{if(e.pointerId===active)setFromPointer(e);});
+      for(const name of ['pointerup','pointercancel','lostpointercapture'])dial.addEventListener(name,e=>{if(e.pointerId===active)active=null;});
+      dial.addEventListener('keydown',e=>{const changes={ArrowRight:.5,ArrowUp:.5,ArrowLeft:-.5,ArrowDown:-.5,PageUp:5,PageDown:-5};if(e.key in changes){e.preventDefault();nudgePlane(changes[e.key]);}else if(e.key==='Home'||e.key==='End'){e.preventDefault();setPlaneParameters(e.key==='Home'?0:90,null);}});
+    }
+    initPlaneDial();
     function nudgePlane(delta){setPlaneParameters(Math.max(0,Math.min(90,Number(document.getElementById('v10-angle').value)+delta)),null);}
     // Axis-section coordinates are z (horizontal) and y (vertical), with u=0.
     // The orange line is the exact trace of A*y+B*z=C, not a decorative sketch.
