@@ -358,6 +358,87 @@
       #lab-views,#lab-views.v6-wide {height:220px!important;}
     }
 
+
+    /* V9: tap-to-classify reflection and a standalone, printable assignment report. */
+    #reflection-grid {grid-template-columns: minmax(0,1fr) !important;}
+    @media (min-width:768px) and (min-height:501px) {
+      #q2-classifier {max-width:640px;}
+    }
+    .q2-choices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}
+    .q2-card {min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;padding:5px 2px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-size:12px;font-weight:600;line-height:1.3;text-align:center;overflow-wrap:anywhere;}
+    .q2-card svg {width:34px;height:26px;flex:none;}
+    .q2-card[aria-pressed="true"] {border:2px solid #2563eb;background:#dbeafe;color:#1e40af;}
+    .q2-targets {display:grid;gap:7px;}
+    .q2-target {border:1px solid #cbd5e1;border-radius:10px;padding:8px;background:white;}
+    .q2-target > button {display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;font-size:13px;font-weight:600;min-height:38px;border-radius:6px;color:#334155;}
+    .q2-target > button:disabled {cursor:default;}
+    .q2-target > button:not(:disabled) {background:#eff6ff;color:#1d4ed8;padding:4px 6px;}
+    .q2-assigned {display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;}
+    .q2-assigned .q2-card {flex:0 1 auto;min-width:58px;padding:5px 7px;min-height:48px;}
+    .q2-assigned .q2-card svg {width:28px;height:20px;}
+    #q2-instruction {min-height:34px;font-size:12px;color:#475569;}
+    #q2-unassign:disabled {opacity:.4;}
+    #modal-summary[hidden] {display:none!important;}
+    body.report-open > :not(#modal-summary):not(script) {display:none!important;}
+    body.report-open {display:block!important;background:#f1f5f9!important;min-height:100vh;}
+    #modal-summary {display:block;width:100%;max-width:850px;margin:0 auto;padding:14px;font-family:'Noto Sans TC',Arial,sans-serif;color:#172033;font-size:14px;line-height:1.6;}
+    .report-tools {background:white;border:1px solid #dbe2ea;border-radius:12px;padding:13px;margin-bottom:12px;}
+    .report-tools label {display:block;font-weight:700;margin-bottom:5px;}
+    .report-tools input {display:block;width:100%;box-sizing:border-box;border:1px solid #94a3b8;border-radius:8px;padding:9px 12px;font-size:16px;background:white;}
+    .report-actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+    .report-actions button {flex:1 1 150px;border:1px solid #cbd5e1;border-radius:9px;min-height:44px;font-weight:650;padding:8px 12px;background:white;color:#334155;}
+    .report-actions .report-print {background:#1d4ed8;color:white;border-color:#1d4ed8;}
+    #report-name-error {font-size:13px;color:#b91c1c;margin-top:5px;}
+    #report-paper {background:white;border:1px solid #dbe2ea;border-radius:12px;padding:20px;overflow-wrap:anywhere;}
+    .report-heading {border-bottom:2px solid #1e40af;padding-bottom:9px;margin-bottom:10px;}
+    .report-heading h1 {font-size:21px;font-weight:750;line-height:1.35;}
+    .report-subtitle {color:#475569;font-size:12px;}
+    .report-meta {display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:7px;}
+    .report-section {margin:14px 0 0;}
+    .report-section h2 {font-size:15px;font-weight:750;color:#1e3a8a;border-bottom:1px solid #cbd5e1;padding-bottom:3px;margin-bottom:6px;}
+    .report-sequence {line-height:1.65;white-space:normal;}
+    .report-sequence span {display:inline-block;white-space:nowrap;}
+    .report-attempt,.report-final {margin:5px 0;padding:7px 9px;border:1px solid #dbe2ea;border-radius:6px;}
+    .report-attempt-title {font-weight:700;font-size:12px;margin-bottom:2px;}
+    .report-outcome {margin-left:7px;color:#475569;font-weight:500;}
+    .report-outcome.correct {color:#047857;}
+    .report-outcome.half {color:#1d4ed8;}
+    .report-outcome.incorrect {color:#92400e;}
+    .report-record-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px;align-items:stretch;}
+    .report-record {border:1px solid #dbe2ea;border-radius:6px;padding:5px;text-align:center;min-width:0;}
+    .report-record img {display:block;width:100%;height:70px;object-fit:contain;margin:0 auto 2px;}
+    .report-record strong {font-size:13px;font-weight:700;color:#1e40af;}
+    .report-record p {font-size:12px;white-space:pre-wrap;text-align:left;line-height:1.45;}
+    .report-answer {margin:8px 0;}
+    .report-answer h3 {font-weight:700;font-size:13px;margin-bottom:3px;}
+    .report-answer p {white-space:pre-wrap;}
+    .report-category {margin:3px 0;padding:3px 0;border-bottom:1px solid #e2e8f0;}
+    .report-credit {margin-top:14px;border-top:1px solid #cbd5e1;padding-top:7px;text-align:center;font-size:11px;color:#475569;}
+    @media (max-width:480px) {
+      #modal-summary {padding:8px;}
+      #report-paper {padding:12px;}
+      .report-heading h1 {font-size:19px;}
+      .report-record-row {grid-template-columns:repeat(2,minmax(0,1fr));}
+      .report-record img {height:64px;}
+    }
+    @page {size:A4;margin:12mm 13mm;}
+    @media print {
+      html,body.report-open {display:block!important;width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;background:white!important;margin:0!important;padding:0!important;}
+      body.report-open > :not(#modal-summary):not(script) {display:none!important;}
+      #modal-summary {display:block!important;position:static!important;max-width:none!important;width:auto!important;margin:0!important;padding:0!important;font-size:10pt;line-height:1.45;overflow:visible!important;color:#172033;}
+      #modal-summary .report-tools {display:none!important;}
+      #report-paper {display:block!important;border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important;}
+      .report-heading h1 {font-size:17pt;}
+      .report-heading,.report-attempt,.report-final,.report-record,.report-record-row,.report-category,.report-credit {break-inside:avoid;page-break-inside:avoid;}
+      .report-section h2,.report-answer h3 {break-after:avoid;page-break-after:avoid;}
+      .report-section {margin-top:10px;}
+      .report-section h2 {font-size:12pt;}
+      .report-record-row {grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px;}
+      .report-record img {height:18mm!important;max-width:100%;}
+      .report-record p,.report-subtitle,.report-attempt-title {font-size:9pt;}
+      .report-credit {font-size:8pt;}
+      * {-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col" data-stage="1">
@@ -824,6 +905,7 @@
             <button type="button" onclick="checkRevisedSequence()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition">核對答案</button>
             <button type="button" id="btn-reveal-answer" onclick="revealRevisedAnswer()" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition">查看參考答案</button>
           </div>
+          <p id="check-attempt-count" class="text-xs text-slate-500" aria-live="polite">每次核對的序列皆會保存在探究報告中（已核對 0 次）。</p>
           <div id="revised-check-feedback" class="hidden rounded-xl border p-3 text-sm">
             <p id="revised-check-message" role="status" aria-live="polite"></p>
             <button type="button" id="btn-return-lab-feedback" onclick="trySwitchStage(2)" class="hidden mt-3 px-4 py-2 rounded-xl border border-amber-400 bg-white hover:bg-amber-100 text-amber-900 text-sm font-semibold transition">← 返回實驗室補充觀察</button>
@@ -846,10 +928,18 @@
               <textarea id="reflect-q1" rows="4" placeholder="請根據你的實驗觀察，寫下你的想法。" class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
             </div>
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <label for="reflect-q2" class="block text-sm font-bold text-slate-800">
-                2. 哪些形狀會持續出現在一段旋轉角度中？哪些只會在特定角度出現？
-              </label>
-              <textarea id="reflect-q2" rows="4" placeholder="請根據你的實驗觀察，寫下你的想法。" class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+              <h4 id="reflect-q2-label" class="block text-sm font-bold text-slate-800">2. 哪些形狀會持續出現在一段旋轉角度中？哪些只會在特定角度出現？</h4>
+              <p class="text-xs text-slate-600">先點選形狀，再點選分類的位置。若實驗中未出現，也請放入相對應的位置。每種形狀只能放在一類。</p>
+              <div id="q2-classifier" role="group" aria-labelledby="reflect-q2-label">
+                <div class="flex items-center justify-between gap-2 mb-2"><span class="text-xs font-semibold text-slate-600">待分類圖卡</span><span id="q2-count" class="text-xs text-slate-500">0 / 7</span></div>
+                <div id="q2-palette" class="q2-choices"></div>
+                <p id="q2-instruction" role="status" aria-live="polite" class="mt-2"></p>
+                <div class="q2-targets" id="q2-targets"></div>
+                <div class="flex items-center justify-between gap-2 mt-2">
+                  <button type="button" id="q2-unassign" class="v6-btn" onclick="unassignQ2()" disabled>移回待分類</button>
+                  <button type="button" class="v6-btn" onclick="resetQ2()">重新分類</button>
+                </div>
+              </div>
             </div>
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
               <label for="reflect-q3" class="block text-sm font-bold text-slate-800">
@@ -867,7 +957,7 @@
             完成探究後，將解鎖「進階觀察模式」！
           </p>
           <button onclick="completeInquiry()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2">
-            <span>完成探究</span>
+            <span>完成探究，產生報告</span>
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
@@ -925,20 +1015,29 @@
   <!-- ===================================================================== -->
   <!-- MODAL 2: INQUIRY REPORT SUMMARY (探究成果總覽)                         -->
   <!-- ===================================================================== -->
-  <div id="modal-summary" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-        <h3 class="text-lg font-bold text-slate-900">我的圓錐截痕探究報告</h3>
-        <button onclick="closeSummaryModal()" class="text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg">✕</button>
+  <section id="modal-summary" hidden aria-labelledby="report-title">
+    <div class="report-tools">
+      <h2 id="report-title" style="font-size:19px;font-weight:750;margin-bottom:5px;">我的探究報告</h2>
+      <p style="color:#475569;font-size:13px;margin-bottom:12px;">完成姓名後，將報告列印或另存為 PDF，再自行上傳至 Google Classroom。所有資料均在此裝置處理。</p>
+      <label for="report-student-name">學生姓名（必填）</label>
+      <input id="report-student-name" type="text" autocomplete="name" maxlength="80" placeholder="請輸入你的姓名" oninput="updateReportName()" />
+      <p id="report-name-error" role="alert" hidden>請先輸入姓名。</p>
+      <div class="report-actions">
+        <button type="button" onclick="closeSummaryModal()">← 返回探究</button>
+        <button type="button" class="report-print" onclick="printInquiryReport()">列印／另存 PDF</button>
       </div>
-      <div id="summary-modal-body" class="p-5 overflow-y-auto space-y-5 text-sm">
-        <!-- Populated dynamically -->
-      </div>
-      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end">
-        <button onclick="closeSummaryModal()" class="px-5 py-2 rounded-xl bg-slate-800 text-white font-semibold text-sm">關閉</button>
-      </div>
+      <p style="font-size:12px;color:#64748b;margin-top:8px;">電腦：列印目的地選擇「另存為 PDF」。iPhone：在列印預覽中放大或使用分享，選擇儲存到「檔案」。請先儲存報告再關閉或重新整理網頁。</p>
     </div>
-  </div>
+    <article id="report-paper">
+      <div class="report-heading">
+        <h1>翻轉水杯的秘密｜圓錐截痕探究報告</h1>
+        <p class="report-subtitle">高中數學 B · 圓錐截痕探索實驗室</p>
+        <div class="report-meta"><strong>姓名：<span id="report-name-display">（尚未填寫）</span></strong><span>日期：<span id="report-date"></span></span></div>
+      </div>
+      <div id="summary-modal-body"></div>
+      <div class="report-credit">Designed &amp; Developed by J<br>臺北市立第一女子高級中學｜數學科教師 賴韻婷（J）</div>
+    </article>
+  </section>
 
   <div id="beta-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="beta-title">
     <div>
@@ -969,6 +1068,10 @@
       predictSeq: [],          // Editable in Stage 1, locked after submission
       originalPrediction: [],  // Immutable copy saved upon Stage 1 submission
       revisedSeq: [],          // Editable in Stage 3
+      checkAttempts: [],       // Immutable sequence snapshot for every check
+      referenceViewed: false,  // Record whether reference answer has been opened
+      q2Groups: {},            // typeId -> interval / instant / absent
+      studentName: '',
 
       // Stage 2 Experiment State
       tiltAngle: 0.0,          // 0° to 360°
@@ -1136,6 +1239,8 @@
       resetRevisedFeedback();
       const actual = STATE.revisedSeq.map(card => card.typeId);
       if (!actual.length) {
+        STATE.checkAttempts.push({types: [], result: 'empty', referenceViewed: STATE.referenceViewed});
+        updateAttemptCount();
         showToast('請先建立修正後的預測序列，再核對答案。');
         return;
       }
@@ -1143,6 +1248,8 @@
         actual.every((type, index) => type === REVISED_ANSWER[index]);
       const halfAnswer = REVISED_ANSWER.slice(0, 9);
       const halfCorrect = actual.length === halfAnswer.length && actual.every((type,index) => type === halfAnswer[index]);
+      STATE.checkAttempts.push({types: [...actual], result: correct ? 'correct' : halfCorrect ? 'half' : 'incorrect', referenceViewed: STATE.referenceViewed});
+      updateAttemptCount();
       const feedback = document.getElementById('revised-check-feedback');
       feedback.dataset.result = correct ? 'correct' : halfCorrect ? 'half' : 'incorrect';
       feedback.className = 'rounded-xl border p-3 text-sm font-medium ' +
@@ -1157,6 +1264,7 @@
 
     function revealRevisedAnswer() {
       if (document.getElementById('btn-reveal-answer').classList.contains('hidden')) return;
+      STATE.referenceViewed = true;
       const container = document.getElementById('revised-answer-cards');
       container.innerHTML = '';
       REVISED_ANSWER.forEach((type, index) => {
@@ -1376,7 +1484,7 @@
         return;
       }
       // Save immutable copy of original prediction
-      STATE.originalPrediction = STATE.predictSeq.map(item => ({ ...item }));
+      if (!STATE.originalPrediction.length) STATE.originalPrediction = STATE.predictSeq.map(item => ({ ...item }));
       STATE.unlockedStage = Math.max(STATE.unlockedStage, 2);
       switchStage(2);
       showToast('已保存你的原始預測！歡迎進入探索實驗室。');
@@ -1394,7 +1502,7 @@
 
     function completeInquiry() {
       const q1 = document.getElementById('reflect-q1').value.trim();
-      const q2 = document.getElementById('reflect-q2').value.trim();
+      const q2 = CARD_TYPES.every(c => Q2_CATEGORIES.some(g => g.id === STATE.q2Groups[c.id])) ? {...STATE.q2Groups} : null;
       const q3 = document.getElementById('reflect-q3').value.trim();
 
       if (STATE.revisedSeq.length === 0) {
@@ -1404,7 +1512,7 @@
       if (!q1 || !q2 || !q3) {
         showReflection(!q1 ? 0 : !q2 ? 1 : 2);
         document.getElementById('reflection-section').scrollIntoView({block:'start'});
-        showToast('請完整填寫三個探究反思問題再完成探究！');
+        showToast(!q1 || !q3 ? '請完整回答三個探究反思問題。' : '請完成第二題的七種圖卡分類。');
         return;
       }
 
@@ -1421,6 +1529,7 @@
 
       switchStage(4);
       showToast('恭喜完成探究！已解鎖「進階觀察模式」！');
+      openSummaryModal();
     }
 
     function trySwitchStage(target) {
@@ -1545,62 +1654,92 @@
       renderSequence('revised');
     }
 
-    function openSummaryModal() {
-      const body = document.getElementById('summary-modal-body');
-      const origNames = STATE.originalPrediction.map(c => c.label).join(' → ');
-      const revNames = STATE.revisedSeq.map(c => c.label).join(' → ');
-      const sorted = [...STATE.records].sort((a, b) => a.angle - b.angle);
-
-      body.innerHTML = `
-        <div class="space-y-4">
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="text-xs font-bold text-slate-500 mb-1">原始預測序列</div>
-            <div class="font-semibold text-slate-800">${origNames || '無'}</div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
-            <div class="text-xs font-bold text-emerald-700 mb-1">修正後預測序列</div>
-            <div class="font-semibold text-emerald-950">${revNames || '無'}</div>
-          </div>
-          <div>
-            <div class="text-xs font-bold text-slate-500 mb-2">實驗紀錄（按角度排序，共 ${sorted.length} 筆）</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${sorted.map(r => `
-                <div class="flex items-center gap-2.5 p-2 rounded-xl border border-slate-200 bg-white">
-                  <img src="${r.imageDataUrl}" class="w-14 h-14 object-contain border rounded-lg p-0.5 bg-slate-50" />
-                  <div>
-                    <div class="font-mono-num font-bold text-blue-700 text-xs">${r.angle.toFixed(1)}°</div>
-                    <div class="text-xs text-slate-800">${escapeHtml(r.note)}</div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-          <div class="space-y-2.5 pt-2 border-t border-slate-100">
-            <div class="text-xs font-bold text-slate-500">反思回答</div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="font-bold text-slate-700 text-xs mb-1">1. 實驗結果與你原本的預測有哪些不同？</div>
-              <div class="text-slate-800">${escapeHtml(STATE.reflections.q1)}</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="font-bold text-slate-700 text-xs mb-1">2. 哪些形狀會持續出現在一段旋轉角度中？哪些只會在特定角度出現？</div>
-              <div class="text-slate-800">${escapeHtml(STATE.reflections.q2)}</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="font-bold text-slate-700 text-xs mb-1">3. 你認為決定截痕形狀的關鍵是什麼？</div>
-              <div class="text-slate-800">${escapeHtml(STATE.reflections.q3)}</div>
-            </div>
-          </div>
-        </div>
-      `;
-      const modal = document.getElementById('modal-summary');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    const Q2_CATEGORIES = [
+      {id:'interval', label:'一段旋轉角度內持續出現'},
+      {id:'instant', label:'只在特定角度出現'},
+      {id:'absent', label:'本實驗中未出現'}
+    ];
+    let q2Selected = null;
+    function q2Card(card) {
+      return `<button type="button" class="q2-card" data-shape="${card.id}" aria-pressed="${q2Selected===card.id}" onclick="selectQ2('${card.id}')">${card.svg}<span>${card.label}</span></button>`;
     }
-
+    function renderQ2() {
+      const count=CARD_TYPES.filter(c=>STATE.q2Groups[c.id]).length;
+      document.getElementById('q2-count').textContent=`${count} / ${CARD_TYPES.length}`;
+      const remaining=CARD_TYPES.filter(c=>!STATE.q2Groups[c.id]);
+      document.getElementById('q2-palette').innerHTML=remaining.length?remaining.map(q2Card).join(''):'<span style="grid-column:1/-1;font-size:12px;color:#64748b;">所有圖卡已分類，可再點選已分類的圖卡修改。</span>';
+      document.getElementById('q2-targets').innerHTML=Q2_CATEGORIES.map(g=>{
+        const cards=CARD_TYPES.filter(c=>STATE.q2Groups[c.id]===g.id);
+        return `<div class="q2-target"><button type="button" onclick="assignQ2('${g.id}')" ${q2Selected?'':'disabled'}><span>${g.label}</span><span aria-hidden="true">${q2Selected?'＋':''}</span></button><div class="q2-assigned">${cards.length?cards.map(q2Card).join(''):'<span style="font-size:12px;color:#94a3b8;">尚無圖卡</span>'}</div></div>`;
+      }).join('');
+      const selected=CARD_TYPES.find(c=>c.id===q2Selected);
+      document.getElementById('q2-instruction').textContent=selected?`已選取「${selected.label}」，請點選要放入的分類。`:count===CARD_TYPES.length?'已完成分類。若要修改，請再點選圖卡。':'請先點選一張形狀圖卡。';
+      document.getElementById('q2-unassign').disabled=!(selected&&STATE.q2Groups[selected.id]);
+    }
+    function selectQ2(id) {if(!CARD_TYPES.some(c=>c.id===id))return;q2Selected=q2Selected===id?null:id;renderQ2();}
+    function assignQ2(group) {if(!q2Selected||!Q2_CATEGORIES.some(g=>g.id===group))return;STATE.q2Groups[q2Selected]=group;q2Selected=null;renderQ2();}
+    function unassignQ2(){if(q2Selected)delete STATE.q2Groups[q2Selected];q2Selected=null;renderQ2();}
+    function resetQ2(){STATE.q2Groups={};q2Selected=null;renderQ2();}
+    function updateAttemptCount(){document.getElementById('check-attempt-count').textContent=`每次核對的序列皆會保存在探究報告中（已核對 ${STATE.checkAttempts.length} 次）。`;}
+    const REPORT_OUTCOME = {correct:'完整正確',half:'半圈正確',incorrect:'尚未完全正確',empty:'未建立序列'};
+    function reportSequence(types){
+      if(!types.length)return '（無）';
+      return types.map(type=>`<span>${escapeHtml(CARD_TYPES.find(c=>c.id===type)?.label||'未知圖卡')}</span>`).join(' → ');
+    }
+    let reportPreviousScroll=0;
+    function openSummaryModal() {
+      if(!STATE.inquiryCompleted)return;
+      if(STATE.autoRotate)toggleAutoRotate();
+      pauseSensor('已暫停感應，可返回實驗室後重新啟動。');
+      reportPreviousScroll=window.scrollY;
+      const orig=STATE.originalPrediction.map(c=>c.typeId);
+      const revised=STATE.revisedSeq.map(c=>c.typeId);
+      const sorted=[...STATE.records].sort((a,b)=>a.angle-b.angle);
+      const last=STATE.checkAttempts[STATE.checkAttempts.length-1];
+      const finalCheck=last&&last.types.length===revised.length&&last.types.every((id,i)=>id===revised[i])?REPORT_OUTCOME[last.result]:'目前序列未再次核對';
+      let rows='';
+      for(let i=0;i<sorted.length;i+=4){
+        rows+=`<div class="report-record-row">${sorted.slice(i,i+4).map(r=>`<div class="report-record"><img src="${escapeHtml(r.imageDataUrl)}" alt="${r.angle.toFixed(1)}° 截痕"><strong>${r.angle.toFixed(1)}°</strong><p>${escapeHtml(r.note||'（未填寫描述）')}</p></div>`).join('')}</div>`;
+      }
+      const reflections=STATE.reflections;
+      const groups=Q2_CATEGORIES.map(g=>`<div class="report-category"><strong>${g.label}：</strong>${CARD_TYPES.filter(c=>reflections.q2&&reflections.q2[c.id]===g.id).map(c=>escapeHtml(c.label)).join('、')||'（無）'}</div>`).join('');
+      document.getElementById('summary-modal-body').innerHTML=`
+        <section class="report-section"><h2>一、原始預測序列</h2><div class="report-sequence">${reportSequence(orig)}</div></section>
+        <section class="report-section"><h2>二、實驗紀錄（依角度排序，共 ${sorted.length} 筆）</h2><p class="report-subtitle" style="margin-bottom:5px;">藍色：側面交線　橘色：底面交線</p>${rows||'<p>（尚無紀錄）</p>'}</section>
+        <section class="report-section"><h2>三、修正後預測序列與核對歷程（共 ${STATE.checkAttempts.length} 次）</h2>
+          ${STATE.checkAttempts.map((a,i)=>`<div class="report-attempt"><div class="report-attempt-title">第 ${i+1} 次核對<span class="report-outcome ${a.result}">${REPORT_OUTCOME[a.result]}</span>${a.referenceViewed?' · 已查看參考答案':''}</div><div class="report-sequence">${reportSequence(a.types)}</div></div>`).join('')||'<p>（尚未核對答案）</p>'}
+          <div class="report-final"><div class="report-attempt-title">目前修正序列<span class="report-outcome">${finalCheck}</span></div><div class="report-sequence">${reportSequence(revised)}</div></div>
+          ${STATE.referenceViewed?'<p class="report-subtitle">探究過程中曾查看參考答案。</p>':''}
+        </section>
+        <section class="report-section"><h2>四、探究反思</h2>
+          <div class="report-answer"><h3>1. 實驗結果與你原本的預測有哪些不同？</h3><p>${escapeHtml(reflections.q1)}</p></div>
+          <div class="report-answer"><h3>2. 哪些形狀會持續出現在一段旋轉角度中？哪些只會在特定角度出現？</h3>${groups}</div>
+          <div class="report-answer"><h3>3. 你認為決定截痕形狀的關鍵是什麼？</h3><p>${escapeHtml(reflections.q3)}</p></div>
+        </section>`;
+      document.getElementById('report-date').textContent=new Date().toLocaleDateString('zh-TW');
+      document.getElementById('report-student-name').value=STATE.studentName;
+      updateReportName();
+      document.getElementById('report-name-error').hidden=true;
+      document.body.classList.add('report-open');
+      document.getElementById('modal-summary').hidden=false;
+      window.scrollTo(0,0);
+    }
+    function updateReportName(){
+      STATE.studentName=document.getElementById('report-student-name').value.trim();
+      document.getElementById('report-name-display').textContent=STATE.studentName||'（尚未填寫）';
+      if(STATE.studentName)document.getElementById('report-name-error').hidden=true;
+    }
+    function printInquiryReport(){
+      updateReportName();
+      if(!STATE.studentName){document.getElementById('report-name-error').hidden=false;document.getElementById('report-student-name').focus();return;}
+      document.title=`圓錐截痕探究報告 - ${STATE.studentName}`;
+      window.print();
+    }
     function closeSummaryModal() {
-      const modal = document.getElementById('modal-summary');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('modal-summary').hidden=true;
+      document.body.classList.remove('report-open');
+      document.title='翻轉水杯的秘密｜圓錐截痕探索實驗室';
+      requestAnimationFrame(()=>{onLabResize();scheduleMobileLayout();window.scrollTo(0,reportPreviousScroll);});
     }
 
     function escapeHtml(str) {
@@ -2986,6 +3125,7 @@
         STATE.lastFrameTime = now;
       }
 
+      if (document.body.classList.contains('report-open')) return;
       if (STATE.currentStage === 1 && previewRenderer && previewScene && previewCamera) {
         previewRenderer.render(previewScene, previewCamera);
       }
@@ -3150,6 +3290,7 @@
     window.addEventListener('resize', onLabResize);
     window.onload = function () {
       initCardPalettes();
+      renderQ2();
       showReflection(0);
       renderSequence('predict');
       initThreeScenes();
