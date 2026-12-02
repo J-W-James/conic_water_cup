@@ -209,6 +209,155 @@
       #toast-banner {bottom:10px!important;}
     }
 
+
+    /* V7: full-width mobile navigation and three-column sequence cards. */
+    .v7-nav-short {display:none;}
+    @media (max-width:767px), (max-width:950px) and (max-height:500px) {
+      header nav {
+        display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr));
+        width:100%; min-width:0; gap:4px!important; overflow:visible!important;
+      }
+      header nav > span {display:none!important;}
+      header nav > button[id^="nav-step-"]:not(.hidden) {
+        min-width:0; width:100%; justify-content:center; gap:4px!important;
+        padding:5px 2px!important; font-size:12px!important; min-height:36px;
+      }
+      header nav > button > span:first-child:not(:last-child) {flex:none;}
+      .v7-nav-long {display:none;}
+      .v7-nav-short {display:inline;}
+      header nav #nav-step-4 {grid-column:1 / -1;}
+      header nav #btn-open-report-desktop {display:none!important;}
+      #btn-open-report-mobile:not(.hidden) {display:block!important;flex:none;white-space:nowrap;}
+      #predict-sequence-heading {flex-wrap:wrap;gap:4px 8px;}
+      #predict-sequence-heading > div {flex:1 1 0; min-width:0;flex-wrap:wrap;gap:4px 6px;}
+      #predict-sequence-heading > button {white-space:nowrap;flex:none;min-height:34px;}
+      #seq-count-1,#seq-count-3 {white-space:nowrap;flex:none;}
+      .v7-seq-angle {display:block;font-size:11px;font-weight:400;color:#64748b;}
+      #dropzone-predict,#dropzone-revised,#readonly-original-seq,#revised-answer-cards {
+        display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
+        align-items:stretch!important;gap:7px!important;
+      }
+      #dropzone-predict,#dropzone-revised {padding:6px!important;}
+      /* Sequence arrows are separate flex children in V6; hide only the connectors. */
+      #dropzone-predict > span,#dropzone-revised > span,
+      #readonly-original-seq > span,#revised-answer-cards > span {display:none!important;}
+      #dropzone-predict > div:not(.seq-card),#dropzone-revised > div:not(.seq-card) {grid-column:1/-1;}
+      #dropzone-predict > .seq-card,#dropzone-revised > .seq-card,
+      #readonly-original-seq > div,#revised-answer-cards > div {
+        width:100%!important; min-width:0!important; max-width:none!important;
+        box-sizing:border-box; padding:5px!important;
+      }
+      .seq-card svg {width:44px;height:30px;}
+      .seq-card > div:nth-child(3) {font-size:12px!important;white-space:normal;overflow:visible;line-height:1.25;min-height:30px;display:flex;align-items:center;justify-content:center;word-break:keep-all;padding:0!important;}
+      .seq-card > div:last-child {margin-top:auto; padding-top:4px;gap:4px!important;}
+      .seq-card .btn-left,.seq-card .btn-right {flex:1;min-width:0;min-height:36px;padding:4px 0!important;font-size:16px;}
+      .seq-card .btn-del {min-width:28px;min-height:30px;}
+      #readonly-original-seq > div > span:last-child,#revised-answer-cards > div > span:last-child {white-space:normal;overflow:visible;line-height:1.3;}
+      #readonly-original-seq {padding:6px!important;}
+      #revised-answer-cards svg,#readonly-original-seq svg {width:44px;height:32px;}
+    }
+    @media (max-width:350px) {
+      header nav > button[id^="nav-step-"]:not(.hidden) {font-size:11px!important;gap:2px!important;}
+      header nav button > span:first-child:not(:last-child) {width:15px;height:15px;}
+    }
+
+
+    /* V8: normal-flow lab workspace, shared legend, compact mobile review. */
+    #lab-workspace {display:flex;flex-direction:column;gap:16px;min-width:0;}
+    .v8-shrink-icon {display:none;}
+    .v6-view-expand[aria-pressed="true"] .v8-expand-icon {display:none;}
+    .v6-view-expand[aria-pressed="true"] .v8-shrink-icon {display:block;}
+    #revised-check-feedback[data-result="half"] #btn-return-lab-feedback {border-color:#93c5fd;color:#1e40af;background:#fff;}
+    @media (max-width:767px), (max-width:950px) and (max-height:500px) {
+      header nav > button {white-space:nowrap;}
+      header > div > div:first-child {min-width:0;}
+      header h1 {overflow-wrap:anywhere;}
+      #lab-workspace {gap:8px;padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 1px 3px #0f172a0b;}
+      #lab-views,#lab-views.v6-wide {grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:1fr;height:clamp(172px,55vw,280px)!important;min-height:0;gap:6px!important;}
+      #lab-views.v6-focus-a,#lab-views.v6-focus-b {grid-template-columns:minmax(0,1fr)!important;height:clamp(220px,76vw,420px)!important;}
+      #view-a,#view-b {border:0!important;box-shadow:none!important;border-radius:9px!important;}
+      #view-a > div:first-child,#view-b > div:first-child {min-height:38px;padding:2px 3px!important;background:#fff!important;border:0!important;gap:2px!important;}
+      #view-a > div:first-child > div:first-child,#view-b > div:first-child > div:first-child {min-width:0;gap:0!important;}
+      #view-a > div:first-child > div:first-child > span,#view-b > div:first-child > div:first-child > span,#lab-controls label > span:first-child {display:none!important;}
+      #view-a h3,#view-b h3 {white-space:nowrap;font-size:13px!important;line-height:1.3;}
+      #view-a h3 .v6-mobile,#view-b h3 .v6-mobile,#lab-controls label .v6-mobile {display:inline;}
+      #view-a .v6-view-tools {display:flex;flex:none;gap:2px!important;}
+      #view-a .v6-view-tools button,.v6-view-expand,#mobile-reset-angle {display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;min-height:34px;padding:5px!important;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#475569;}
+      #view-a .v6-view-tools button > .v6-mobile {display:block;}
+      #reset-view-btn svg,.v6-view-expand svg,#mobile-reset-angle svg {width:18px;height:18px;}
+      #view-b > div:nth-child(2),#view-a > div:nth-child(2) {background:#f8fafc!important;border:1px solid #e2e8f0;border-radius:9px;overflow:hidden;}
+      #view-b .v6-legend {display:none!important;}
+      #shared-legend {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 14px;font-size:12px;color:#475569;padding:2px 0 7px;border-bottom:1px solid #e2e8f0;}
+      #shared-legend > span {display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+      #shared-legend i {width:9px;height:9px;border-radius:50%;background:#1d4ed8;}
+      #shared-legend > span:nth-child(2) i {background:#d97706;}
+      body[data-stage="2"] #lab-controls,#lab-controls {position:static!important;inset:auto!important;z-index:auto!important;box-shadow:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;}
+      #lab-controls > div:first-child {display:flex!important;flex-direction:column!important;gap:5px!important;align-items:stretch!important;}
+      #lab-controls label {font-size:14px!important;white-space:nowrap;}
+      #lab-controls > div:first-child > div:first-child > div:first-child > div {align-items:center!important;gap:8px!important;padding:2px 4px!important;border:0!important;background:transparent!important;}
+      #angle-display {font-size:25px!important;}
+      #angle-slider {height:28px!important;}
+      #lab-actions {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;}
+      #lab-actions > button {font-size:13px!important;min-height:42px;gap:5px!important;}
+      #lab-actions > #reset-angle-btn {display:none!important;}
+      #fine-controls button {min-height:34px;font-size:12px!important;}
+      #beta-entry {display:inline-flex!important;align-items:center;justify-content:center;min-height:34px;border:0;background:#f1f5f9;padding:5px 9px;color:#475569;}
+      #lab-controls .v6-sensor-row {justify-content:flex-end;gap:5px;margin-top:6px!important;}
+      #beta-quick-pause {min-height:34px;padding:4px 8px;}
+      body[data-stage="2"] #stage-lab {min-height:0;}
+      #stage-lab > :not([hidden]) ~ :not([hidden]) {margin-top:8px!important;}
+      #mobile-lab-links {display:block!important;margin-top:8px!important;}
+      #mobile-record-toggle {display:flex;width:100%;justify-content:space-between;align-items:center;min-height:44px!important;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px!important;font-size:14px!important;font-weight:600;color:#334155;}
+      #lab-records-panel.v6-record-open {position:static!important;inset:auto!important;z-index:auto;max-height:none;overflow:visible;margin-top:6px!important;box-shadow:none;padding:8px!important;border-radius:12px;}
+      #lab-records-panel > div:first-child {display:none!important;}
+      #lab-records-panel #stage-2-footer {display:none!important;}
+      #records-grid-lab {margin-top:0!important;}
+      #records-grid-lab > div {min-width:0;}
+      #mobile-finish {width:100%;background:#047857;color:white;font-weight:600;font-size:14px;border-radius:12px;min-height:44px;padding:10px;}
+      body[data-stage="4"] #mobile-finish {display:none!important;}
+      #records-backdrop {display:none!important;}
+      body[data-stage="2"] footer,body[data-stage="1"] footer {margin-bottom:0!important;}
+      #prediction-footer {position:static!important;inset:auto!important;box-shadow:none!important;padding:8px 0 0!important;}
+      #toast-banner,body[data-stage="2"] #toast-banner,body:not([data-stage="2"]) #toast-banner {bottom:calc(14px + env(safe-area-inset-bottom))!important;}
+      footer > div {padding:12px 10px!important;}
+      footer p {line-height:1.5;overflow-wrap:anywhere;}
+      #stage-3 > div {padding:10px!important;}
+      #stage-3 > div > * + * {margin-top:10px!important;}
+      #revision-intro {gap:7px!important;padding-bottom:8px!important;border:0!important;}
+      #revision-intro > div > div:first-child {display:none!important;}
+      #revision-intro h2 {font-size:20px!important;line-height:1.35;}
+      .v8-revision-desc {font-size:13px;color:#64748b;margin-top:3px;}
+      #revision-intro > button {padding:5px 9px!important;min-height:38px;font-size:12px!important;}
+      #original-panel,#review-record-panel,#revised-section,#reflection-section {border:1px solid #e2e8f0;border-radius:12px;padding:8px!important;background:#fff;}
+      #original-panel,#review-record-panel {padding:0!important;overflow:hidden;}
+      .v8-panel-toggle {display:flex!important;align-items:center;justify-content:space-between;width:100%;min-height:46px!important;padding:10px 12px;font-size:14px;font-weight:650;text-align:left;gap:6px;color:#1e293b;}
+      .v8-panel-meta {font-size:12px;color:#64748b;white-space:nowrap;font-weight:400;}
+      .v8-chevron {font-size:15px;color:#2563eb;margin-left:4px;}
+      #readonly-original-seq,#sorted-records-stage-3 {margin:0 7px 7px!important;}
+      #sorted-records-stage-3 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important;}
+      #sorted-records-stage-3 > div:not(.col-span-full) {flex-direction:column;padding:6px!important;gap:4px!important;min-width:0;}
+      #sorted-records-stage-3 img {width:70px;height:70px;max-width:100%;}
+      #sorted-records-stage-3 > div > div {width:100%;}
+      #revised-section > div:first-child {display:flex;flex-direction:column;align-items:stretch;gap:4px!important;}
+      #revised-section > div:first-child > div:first-child {justify-content:space-between;gap:3px!important;flex-wrap:wrap;}
+      #revised-section > div:first-child > div:first-child h3 {font-size:15px!important;}
+      #revised-section > div:first-child > div:nth-child(2) {justify-content:space-between;}
+      #revised-section > div:first-child > div:nth-child(2) button {padding:4px 8px!important;min-height:36px;}
+      #answer-actions {display:flex;flex-direction:column;align-items:stretch;gap:6px!important;}
+      #answer-actions button,#btn-return-lab-feedback {width:100%;min-height:42px;}
+      #revised-check-feedback {padding:10px!important;line-height:1.55;}
+      #reflection-grid > div {padding:9px!important;}
+      #reflection-section {scroll-margin-top:100px;}
+    }
+    @media (max-width:350px) {
+      #view-a h3,#view-b h3 {font-size:12px!important;}
+      #view-a .v6-view-tools button,.v6-view-expand {width:29px;min-height:32px;height:32px;padding:4px!important;}
+      #lab-workspace {padding:6px;}
+    }
+    @media (max-width:950px) and (max-height:500px) and (orientation:landscape) {
+      #lab-views,#lab-views.v6-wide {height:220px!important;}
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col" data-stage="1">
@@ -247,12 +396,12 @@
         <span class="text-slate-300 text-xs">→</span>
         <button id="nav-step-2" onclick="trySwitchStage(2)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-slate-100 text-slate-400 cursor-not-allowed">
           <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs">2</span>
-          <span>探索實驗室</span>
+          <span><span class="v7-nav-long">探索實驗室</span><span class="v7-nav-short">探索實驗</span></span>
         </button>
         <span class="text-slate-300 text-xs">→</span>
         <button id="nav-step-3" onclick="trySwitchStage(3)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-slate-100 text-slate-400 cursor-not-allowed">
           <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs">3</span>
-          <span>修正我的預測</span>
+          <span><span class="v7-nav-long">修正我的預測</span><span class="v7-nav-short">修正預測</span></span>
         </button>
         <!-- Advanced Mode Badge (Hidden until Stage 3 is completed) -->
         <span id="nav-adv-divider" class="hidden text-slate-300 text-xs">★</span>
@@ -334,9 +483,9 @@
 
         <!-- Blank Prediction Sequence Area -->
         <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
+          <div id="predict-sequence-heading" class="flex items-center justify-between">
             <div class="text-sm font-semibold text-slate-800 flex items-center gap-2">
-              <span>我的預測序列（由 0° 開始翻轉 360°）</span>
+              <span>我的預測序列<span class="v7-seq-angle">（由 0° 開始翻轉 360°）</span></span>
               <span id="seq-count-1" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-mono-num">0 張圖卡</span>
             </div>
             <button onclick="clearSequence('predict')" class="text-xs text-slate-500 hover:text-rose-600 transition px-2 py-1 rounded-lg hover:bg-rose-50">
@@ -427,21 +576,22 @@
       </div>
 
       <!-- Dual Synchronous Observation Views (A: 3D View, B: 2D Cross-Section View) -->
+      <div id="lab-workspace">
       <div id="lab-views" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <!-- A. 立體實驗視角 (3D View) -->
         <div id="view-a" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
           <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded-md bg-blue-700 text-white text-xs font-bold">A</span>
-              <h3 class="font-bold text-slate-900 text-sm sm:text-base">立體實驗視角</h3>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base"><span class="v6-desktop">立體實驗視角</span><span class="v6-mobile">立體水杯</span></h3>
             </div>
             <div class="v6-view-tools flex items-center gap-2">
               <span class="text-[11px] sm:text-xs text-slate-500 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
                 拖曳畫面：調整觀察視角（不改變杯身翻轉角）
               </span>
-              <button onclick="resetLabCamera()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 transition">
-                重設視角
-              </button><button type="button" class="v6-mobile v6-view-expand" onclick="toggleViewFocus('a')" aria-label="放大立體視角">放大</button>
+              <button id="reset-view-btn" aria-label="重設視角" title="重設視角" onclick="resetLabCamera()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 transition">
+                <span class="v6-desktop">重設視角</span><span class="v6-mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.8 8.1M3 4v6h6"/></svg></span>
+              </button><button type="button" class="v6-mobile v6-view-expand" onclick="toggleViewFocus('a')" aria-label="放大立體視角" title="放大視角" aria-pressed="false"><svg class="v8-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="v8-shrink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h5V4M15 4v5h5M20 15h-5v5M9 20v-5H4"/></svg></button>
             </div>
           </div>
 
@@ -471,8 +621,8 @@
           <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/70">
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded-md bg-sky-600 text-white text-xs font-bold">B</span>
-              <h3 class="font-bold text-slate-900 text-sm sm:text-base">截痕觀察視角<span class="v6-desktop">（垂直水面正投影）</span></h3>
-            </div><button type="button" class="v6-mobile v6-view-expand" onclick="toggleViewFocus('b')" aria-label="放大截痕視角">放大</button>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base"><span class="v6-desktop">截痕觀察視角（垂直水面正投影）</span><span class="v6-mobile">截痕觀察</span></h3>
+            </div><button type="button" class="v6-mobile v6-view-expand" onclick="toggleViewFocus('b')" aria-label="放大截痕視角" title="放大視角" aria-pressed="false"><svg class="v8-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="v8-shrink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h5V4M15 4v5h5M20 15h-5v5M9 20v-5H4"/></svg></button>
           </div>
 
           <div class="relative flex-1 min-h-[280px] sm:min-h-[380px] p-3 flex flex-col items-center justify-center bg-white">
@@ -497,6 +647,7 @@
         </div>
       </div>
 
+      <div id="shared-legend" class="v6-mobile" aria-label="交線顏色圖例"><span><i></i>藍色：側面交線</span><span><i></i>橘色：底面交線</span></div>
       <!-- C. 操作控制面板 (Controls) -->
       <div id="lab-controls" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -505,11 +656,12 @@
             <div class="flex items-center justify-between">
               <label for="angle-slider" class="text-sm font-bold text-slate-800 flex items-center gap-2">
                 <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-xs font-bold">C</span>
-                <span>水杯水平軸翻轉角度</span>
+                <span class="v6-desktop">水杯水平軸翻轉角度</span><span class="v6-mobile">翻轉角度</span>
               </label>
               <div class="flex items-baseline gap-1 bg-blue-50 border border-blue-200 px-3 py-1 rounded-xl">
                 <span id="angle-display" class="font-mono-num text-xl sm:text-2xl font-bold text-blue-700">0.0°</span>
-                <span class="text-xs text-blue-600">/ 360°</span>
+                <span class="text-xs text-blue-600 v6-desktop">/ 360°</span>
+                <button type="button" id="mobile-reset-angle" class="v6-mobile" onclick="resetAngleZero()" aria-label="重設至 0°" title="重設至 0°"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.8 8.1M3 4v6h6"/></svg></button>
               </div>
             </div>
             <input id="angle-slider" type="range" min="0" max="360" step="0.5" value="0" class="w-full lab-slider" oninput="manualSetAngle(parseFloat(this.value))" />
@@ -546,8 +698,8 @@
             </button>
 
             <!-- Reset to 0° -->
-            <button onclick="resetAngleZero()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
-              重設至 0°
+            <button id="reset-angle-btn" title="重設至 0°" aria-label="重設至 0°" onclick="resetAngleZero()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+              <span class="v6-desktop">重設至 0°</span><span class="v6-mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.8 8.1M3 4v6h6"/></svg></span>
             </button>
 
             <!-- Record Now Button -->
@@ -565,11 +717,10 @@
           <span id="beta-inline" role="status" aria-live="polite"></span>
           <button id="beta-quick-pause" hidden class="v6-btn" onclick="pauseSensor('已暫停感應，可手動微調。')">暫停感應</button>
         </div>
-        <div id="mobile-lab-links" class="v6-mobile">
-          <button class="v6-btn" onclick="openRecordsSheet()">紀錄 <span id="mobile-record-count">0</span></button>
-          <button class="v6-btn" onclick="openBetaDialog()">感應 Beta</button>
-          <button id="mobile-finish" class="v6-btn" style="color:#047857" onclick="finishExperiment()">完成實驗 →</button>
-        </div>
+      </div>
+      </div><!-- lab-workspace -->
+      <div id="mobile-lab-links" class="v6-mobile">
+        <button id="mobile-record-toggle" type="button" aria-expanded="false" aria-controls="lab-records-panel" onclick="toggleRecordsPanel()"><span>實驗紀錄（<span id="mobile-record-count">0</span>）</span><span id="mobile-record-chevron" aria-hidden="true">▾</span></button>
       </div>
 
       <!-- D. 實驗紀錄區 (Experiment Log) -->
@@ -605,6 +756,7 @@
           </button>
         </div>
       </div>
+      <button id="mobile-finish" type="button" class="v6-mobile" onclick="finishExperiment()">完成實驗 →</button>
     </section>
 
     <!-- ===================================================================== -->
@@ -612,12 +764,12 @@
     <!-- ===================================================================== -->
     <section id="stage-3" class="hidden space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div id="revision-intro" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-2">
               <span>第三階段｜證據比對與模型修正</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">比對預測與實驗結果，修正你的結論</h2>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900"><span class="v6-desktop">比對預測與實驗結果，修正你的結論</span><span class="v6-mobile">修正你的預測</span></h2><p class="v6-mobile v8-revision-desc">根據實驗紀錄，重新建立形狀變化序列。</p>
           </div>
           <button onclick="trySwitchStage(2)" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition self-start sm:self-auto">
             ← 返回實驗室補充觀察
@@ -626,20 +778,14 @@
 
         <!-- 1. 原始預測序列（唯讀） -->
         <div id="original-panel" class="v6-collapsed space-y-2.5">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">1</span>
-            <h3 class="font-bold text-slate-800 text-base">我的原始預測序列（唯讀）</h3><button class="v6-collapse-toggle" aria-expanded="false" onclick="togglePanel('original-panel',this)">展開 ▾</button>
-          </div>
+          <div class="v6-desktop flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">1</span><h3 class="font-bold text-slate-800 text-base">我的原始預測序列（唯讀）</h3></div>
+          <button type="button" class="v6-mobile v8-panel-toggle" aria-expanded="false" aria-controls="readonly-original-seq" onclick="togglePanel('original-panel',this)"><span>原始預測</span><span class="v8-panel-meta"><span id="original-count-mobile">0</span> 張圖卡 <span class="v8-chevron" aria-hidden="true">▾</span></span></button>
           <div id="readonly-original-seq" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-2.5"></div>
         </div>
         <!-- 2. 實驗紀錄（按旋轉角度排序） -->
         <div id="review-record-panel" class="v6-collapsed space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-800 text-xs font-bold flex items-center justify-center">2</span>
-              <h3 class="font-bold text-slate-800 text-base">實驗紀錄總覽<span class="v6-desktop">（已自動按旋轉角度 0° → 360° 排序）</span></h3><button class="v6-collapse-toggle" aria-expanded="false" onclick="togglePanel('review-record-panel',this)">展開 ▾</button>
-            </div>
-          </div>
+          <div class="v6-desktop flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-blue-100 text-blue-800 text-xs font-bold flex items-center justify-center">2</span><h3 class="font-bold text-slate-800 text-base">實驗紀錄總覽（已自動按旋轉角度 0° → 360° 排序）</h3></div>
+          <button type="button" class="v6-mobile v8-panel-toggle" aria-expanded="false" aria-controls="sorted-records-stage-3" onclick="togglePanel('review-record-panel',this)"><span>實驗紀錄</span><span class="v8-panel-meta"><span id="review-count-mobile">0</span> 筆 <span class="v8-chevron" aria-hidden="true">▾</span></span></button>
           <div id="sorted-records-stage-3" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             <!-- Populated by JS -->
           </div>
@@ -649,13 +795,13 @@
         <div id="revised-section" class="space-y-3 pt-2 border-t border-slate-100">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">3</span>
+              <span class="v6-desktop w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">3</span>
               <h3 class="font-bold text-slate-800 text-base">修正後的預測序列</h3>
               <span id="seq-count-3" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-mono-num">0 張圖卡</span>
             </div>
             <div class="flex items-center gap-2">
               <button onclick="copyOriginalToRevised()" class="text-xs text-blue-700 hover:bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200 transition font-medium">
-                複製原始預測進行修改
+                <span class="v6-desktop">複製原始預測進行修改</span><span class="v6-mobile">複製原始預測</span>
               </button>
               <button onclick="clearSequence('revised')" class="text-xs text-slate-500 hover:text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50 transition">
                 清空
@@ -674,7 +820,7 @@
             </div>
           </div>
           <!-- Answer check: available only after the experiment -->
-          <div class="flex flex-wrap items-center gap-2 pt-1">
+          <div id="answer-actions" class="flex flex-wrap items-center gap-2 pt-1">
             <button type="button" onclick="checkRevisedSequence()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition">核對答案</button>
             <button type="button" id="btn-reveal-answer" onclick="revealRevisedAnswer()" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition">查看參考答案</button>
           </div>
@@ -995,14 +1141,18 @@
       }
       const correct = actual.length === REVISED_ANSWER.length &&
         actual.every((type, index) => type === REVISED_ANSWER[index]);
+      const halfAnswer = REVISED_ANSWER.slice(0, 9);
+      const halfCorrect = actual.length === halfAnswer.length && actual.every((type,index) => type === halfAnswer[index]);
       const feedback = document.getElementById('revised-check-feedback');
+      feedback.dataset.result = correct ? 'correct' : halfCorrect ? 'half' : 'incorrect';
       feedback.className = 'rounded-xl border p-3 text-sm font-medium ' +
-        (correct ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-amber-50 border-amber-200 text-amber-900');
+        (correct ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : halfCorrect ? 'bg-blue-50 border-blue-200 text-blue-800' : 'bg-amber-50 border-amber-200 text-amber-900');
       document.getElementById('revised-check-message').textContent = correct
-        ? '完全正確！你的修正序列與實驗結果一致。'
+        ? '完全正確！你成功找出水杯翻轉一整圈的截痕變化序列！'
+        : halfCorrect ? '你已經正確找出翻轉半圈的截痕變化囉！不過，題目要求的是翻轉完整一圈（360°），請再試一次！'
         : '序列尚未完全正確。你可以返回實驗室補充觀察，再調整序列並重新核對。';
       document.getElementById('btn-return-lab-feedback').classList.toggle('hidden', correct);
-      document.getElementById('btn-reveal-answer').classList.remove('hidden');
+      document.getElementById('btn-reveal-answer').classList.toggle('hidden', halfCorrect);
     }
 
     function revealRevisedAnswer() {
@@ -1348,6 +1498,8 @@
     }
 
     function renderStage3Data() {
+      document.getElementById('original-count-mobile').textContent = STATE.originalPrediction.length;
+      document.getElementById('review-count-mobile').textContent = STATE.records.length;
       // 1. Read-only Original Prediction
       const origContainer = document.getElementById('readonly-original-seq');
       origContainer.innerHTML = '';
@@ -2857,29 +3009,36 @@
     function togglePanel(id,button) {
       const collapsed=document.getElementById(id).classList.toggle('v6-collapsed');
       button.setAttribute('aria-expanded',String(!collapsed));
-      button.textContent=collapsed?'展開 ▾':'收合 ▴';
+      button.querySelector('.v8-chevron').textContent=collapsed?'▾':'▴';
     }
     function openRecordsSheet() {
       if (!isMobileLayout()) {document.getElementById('lab-records-panel').scrollIntoView();return;}
       pauseSensor('已暫停感應。');
       if(STATE.autoRotate) toggleAutoRotate();
       document.getElementById('lab-records-panel').classList.add('v6-record-open');
-      document.getElementById('records-backdrop').hidden=false;
+      document.getElementById('mobile-record-toggle').setAttribute('aria-expanded','true');
+      document.getElementById('mobile-record-chevron').textContent='▴';
     }
     function closeRecordsSheet() {
       document.getElementById('lab-records-panel').classList.remove('v6-record-open');
       document.getElementById('records-backdrop').hidden=true;
+      document.getElementById('mobile-record-toggle').setAttribute('aria-expanded','false');
+      document.getElementById('mobile-record-chevron').textContent='▾';
+    }
+    function toggleRecordsPanel(){
+      if(document.getElementById('lab-records-panel').classList.contains('v6-record-open')) closeRecordsSheet();
+      else openRecordsSheet();
     }
     function clearViewFocus() {
       viewFocus='';
       const views=document.getElementById('lab-views');
       views.classList.remove('v6-focus-a','v6-focus-b');
-      views.querySelectorAll('.v6-view-expand').forEach(b=>b.textContent='放大');
+      views.querySelectorAll('.v6-view-expand').forEach(b=>{b.setAttribute('aria-pressed','false'); b.title='放大視角'; b.setAttribute('aria-label',b.closest('#view-a')?'放大立體視角':'放大截痕視角');});
     }
     function toggleViewFocus(which) {
       const next=viewFocus===which?'':which;
       clearViewFocus();viewFocus=next;
-      if(next){document.getElementById('lab-views').classList.add('v6-focus-'+next);document.querySelector('#view-'+next+' .v6-view-expand').textContent='還原雙視角';}
+      if(next){document.getElementById('lab-views').classList.add('v6-focus-'+next);const b=document.querySelector('#view-'+next+' .v6-view-expand');b.setAttribute('aria-pressed','true');b.title='還原雙視角';b.setAttribute('aria-label','還原雙視角');}
       scheduleMobileLayout();
     }
     function scheduleMobileLayout(){
@@ -2887,13 +3046,8 @@
       layoutRAF=requestAnimationFrame(()=>{
         const views=document.getElementById('lab-views');
         if(isMobileLayout() && (STATE.currentStage===2 || STATE.currentStage===4)){
-          const control=document.getElementById('lab-controls');
-          const h=control.getBoundingClientRect().height;
-          const vh=window.innerHeight;
-          const available=Math.max(220,vh-document.querySelector('header').getBoundingClientRect().height-h-20);
-          document.documentElement.style.setProperty('--v6-control-h',h+'px');
-          document.documentElement.style.setProperty('--v6-view-h',available+'px');
-          views.classList.toggle('v6-wide',available<420 || innerWidth>innerHeight);
+          // Normal-flow workspace; size the drawing by available width, not by a floating panel.
+          views.classList.add('v6-wide');
         } else {views.classList.remove('v6-wide');if(!isMobileLayout()){clearViewFocus();closeRecordsSheet();}}
         onLabResize();
       });
