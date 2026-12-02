@@ -1,0 +1,3009 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>翻轉水杯的秘密｜圓錐截痕探索實驗室</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom scrollbar for clean lab look */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Range slider styling */
+    input[type="range"].lab-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #1d4ed8;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].lab-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #1d4ed8;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35);
+      cursor: pointer;
+    }
+    /* Drag ghost styling */
+    .drag-ghost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%) scale(1.05);
+      opacity: 0.92;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+    }
+    .drop-zone-active {
+      border-color: #2563eb !important;
+      background-color: #eff6ff !important;
+    }
+  
+    /* V6 mobile-first interaction layer; desktop layout stays intact. */
+    .v6-mobile { display:none; }
+    .hidden {display:none!important;}
+    #mobile-lab-links {display:none;}
+    .v6-sheet[hidden], [hidden] { display:none !important; }
+    #beta-dialog { position:fixed; inset:0; z-index:70; background:#0f172a80; display:flex; align-items:center; justify-content:center; padding:16px; }
+    #beta-dialog > div { width:min(100%,420px); max-height:90dvh; overflow:auto; background:white; border-radius:18px; padding:20px; box-shadow:0 12px 40px #0f172a40; }
+    #beta-dialog button, .v6-btn { border:1px solid #cbd5e1; background:white; border-radius:10px; padding:8px 12px; min-height:40px; font-size:13px; font-weight:600; }
+    #beta-dialog button.v6-primary,.v6-primary { background:#1d4ed8; color:white; border-color:#1d4ed8; }
+    #beta-dialog button:disabled {opacity:.45;}
+    .v6-collapse-toggle {display:none;}
+    #lab-3d-container {touch-action:none;}
+    #preview-3d-container {touch-action:pan-y;}
+    #beta-entry {font-size:12px; padding:5px 10px; min-height:36px; color:#475569;}
+    #beta-inline {font-size:12px; color:#475569;}
+    .v6-sensor-row {display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
+    #reflection-nav {display:none;}
+    @media (max-width:767px), (max-width:950px) and (max-height:500px) {
+      :root { --v6-control-h: 210px; --v6-view-h: 360px; }
+      body { min-height:100dvh; }
+      .v6-mobile {display:block;}
+      .v6-desktop {display:none !important;}
+      header > div {padding:6px 10px !important; gap:5px !important;}
+      header h1 {font-size:13px !important; line-height:1.2 !important;}
+      header .w-9.h-9 {width:28px;height:28px;}
+      header h1 + p {display:none;}
+      header nav {gap:4px !important;}
+      header nav button {min-height:34px; padding:5px 8px !important; font-size:11px !important;}
+      header nav button > span:first-child:not(:last-child) {width:16px;height:16px;}
+      main {padding:8px !important;}
+      #stage-1 > div,#stage-3 > div {padding:12px !important;}
+      #stage-1 > div:first-child {padding:0 !important;}
+      #stage-1 > div:first-child .lg\:col-span-7 {padding:12px !important;}
+      #stage-1 > div:first-child .lg\:col-span-5 {min-height:0!important;padding:4px 8px!important;}
+      #preview-3d-container {height:132px!important;}
+      #stage-1 .lg\:col-span-5 > div:first-child {font-size:10px!important;top:4px!important;left:5px!important;padding:3px 5px!important;}
+      #palette-stage-1,#palette-stage-3 {grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;}
+      #palette-stage-1 > div,#palette-stage-3 > div {padding:6px 2px!important;min-height:72px;touch-action:pan-y;}
+      #palette-stage-1 svg,#palette-stage-3 svg {width:38px;height:30px;}
+      #palette-stage-1 > div > div:last-child,#palette-stage-3 > div > div:last-child {display:none;}
+      #dropzone-predict,#dropzone-revised {gap:4px!important;padding:6px!important;min-height:85px!important;}
+      .seq-card {width:calc((100% - 32px)/3)!important;min-width:74px;padding:4px!important;touch-action:pan-y;}
+      .seq-card svg {width:38px;height:28px;}
+      .seq-card .btn-left,.seq-card .btn-right,.seq-card .btn-del {min-height:34px;min-width:28px;padding:4px;}
+      .seq-card .btn-left + span {display:none;}
+      .seq-card [title] {white-space:normal;}
+      .seq-card > div:last-child {justify-content:space-between;}
+      #prediction-footer {position:fixed;bottom:0;left:0;right:0;z-index:42;background:white;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;box-shadow:0 -4px 16px #0f172a15;}
+      #prediction-footer p {display:none;}
+      body[data-stage="1"] footer {margin-bottom:76px;}
+      #lab-views {display:grid!important;grid-template-columns:1fr!important;grid-template-rows:1fr 1fr;gap:6px!important;height:var(--v6-view-h);min-height:220px;}
+      #lab-views.v6-wide {grid-template-columns:1fr 1fr!important;grid-template-rows:1fr;}
+      #lab-views.v6-focus-a,#lab-views.v6-focus-b {grid-template-columns:1fr!important;grid-template-rows:1fr;}
+      #lab-views.v6-focus-a #view-b,#lab-views.v6-focus-b #view-a {display:none!important;}
+      #view-a,#view-b {grid-column:auto!important;min-width:0;min-height:0;border-radius:12px!important;overflow:hidden;}
+      #view-a > div:first-child,#view-b > div:first-child {padding:3px 7px!important;gap:3px!important;min-height:32px;flex-wrap:nowrap!important;}
+      #view-a h3,#view-b h3 {font-size:12px!important;line-height:1.1;}
+      #view-a .v6-view-tools {gap:3px!important;}
+      #view-a .v6-view-tools > span {display:none;}
+      #view-a .v6-view-tools button {padding:4px!important;font-size:10px!important;}
+      #view-a > div:nth-child(2),#view-b > div:nth-child(2) {min-height:0!important;flex:1 1 0!important;}
+      #view-a > div:nth-child(2) > div:last-child {display:none;}
+      #view-b > div:nth-child(2) {padding:3px!important;}
+      #canvas-2d-wrapper {min-height:0!important; height:0!important;flex:1 1 0!important;overflow:hidden;}
+      #view-b .v6-legend {margin-top:1px!important;padding:3px!important;font-size:10px!important;justify-content:center!important;gap:2px!important;}
+      #view-b .v6-legend > div {gap:8px!important;}
+      #view-b .v6-legend > span {display:none;}
+      #view-b .v6-legend .v6-legend-long {display:none;}
+      .v6-view-expand {font-size:11px;background:white;border:1px solid #cbd5e1;border-radius:6px;padding:4px 7px;min-height:30px;white-space:nowrap;}
+      #lab-controls {padding:8px!important; border-radius:12px!important;}
+      #lab-controls > div:first-child {gap:3px!important;}
+      #lab-controls > div:first-child > div:first-child {display:flex;flex-direction:column;gap:0!important;}
+      #lab-controls label {font-size:12px!important;}
+      #angle-display {font-size:22px!important;line-height:1.1;}
+      #angle-slider {height:28px!important;margin:0!important;background:transparent!important;}
+      #angle-slider::-webkit-slider-runnable-track {height:7px;background:#dbeafe;border-radius:10px;}
+      #angle-slider::-webkit-slider-thumb {margin-top:-8px;}
+      #angle-slider::-moz-range-track {height:7px;background:#dbeafe;border-radius:10px;}
+      #angle-slider::-webkit-slider-thumb {width:24px!important;height:24px!important;}
+      #lab-actions {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px!important;}
+      #fine-controls {grid-column:1/-1;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));padding:2px!important;gap:2px;}
+      #fine-controls button {padding:5px 0!important;min-height:36px;font-size:12px!important;}
+      #lab-actions > button {justify-content:center;font-size:12px!important;min-height:40px;padding:5px 2px!important;white-space:nowrap;}
+      #lab-actions > button svg {width:13px;height:13px;}
+      #mobile-lab-links {display:flex!important;gap:5px;align-items:center;margin-top:4px;}
+      #mobile-lab-links button {flex:1;min-height:34px;padding:4px 2px;font-size:11px;}
+      body[data-stage="2"] #lab-controls {position:fixed;left:0;right:0;bottom:0;z-index:43;background:#fff;padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;border-radius:14px 14px 0 0!important;box-shadow:0 -4px 18px #0f172a20;margin:0!important;}
+      body[data-stage="2"] footer {margin-bottom:var(--v6-control-h);}
+      body[data-stage="2"] #stage-lab {min-height:var(--v6-view-h);}
+      #lab-records-panel:not(.v6-record-open) {display:none!important;}
+      #lab-records-panel.v6-record-open {position:fixed;z-index:49;bottom:0;left:0;right:0;max-height:78dvh;overflow:auto;overscroll-behavior:contain;margin:0!important;border-radius:18px 18px 0 0;box-shadow:0 -10px 55px #0f172a50;padding:12px 12px calc(14px + env(safe-area-inset-bottom))!important;}
+      #records-backdrop:not([hidden]) {display:block;position:fixed;inset:0;z-index:48;background:#0f172a66;}
+      #records-grid-lab {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;}
+      #records-grid-lab img {width:80px;height:80px;}
+      #modal-record {align-items:flex-end!important;padding:0!important;}
+      #modal-record > div {max-width:none!important;max-height:85dvh;overflow:auto;border-radius:18px 18px 0 0!important;padding-bottom:calc(14px + env(safe-area-inset-bottom))!important;}
+      input[type="text"],textarea {font-size:16px!important;}
+      .v6-collapse-toggle {display:inline-flex;align-items:center;min-height:34px;font-size:12px;color:#1d4ed8;white-space:nowrap;padding:4px 8px;}
+      .v6-collapsed #readonly-original-seq,.v6-collapsed #sorted-records-stage-3 {display:none!important;}
+      #reflection-grid {display:block!important;}
+      #reflection-grid > div:not(.v6-ref-active) {display:none!important;}
+      #reflection-nav {display:flex;justify-content:space-between;align-items:center;gap:8px;}
+      #reflection-nav button {min-height:40px;}
+      #reflection-nav button:disabled {opacity:.35;}
+      #stage-3 button {min-height:38px;}
+      #revised-section,#reflection-section {scroll-margin-top:85px;}
+      #toast-banner {bottom:calc(var(--v6-control-h) + 8px);max-width:95vw;width:max-content;z-index:75;}
+      body:not([data-stage="2"]) #toast-banner {bottom:85px;}
+      #beta-dialog {align-items:flex-end;padding:0;}
+      #beta-dialog > div {width:100%;max-height:85dvh;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom));}
+      #beta-entry {display:none;}
+      #beta-inline {font-size:11px;}
+      body[data-stage="4"] #lab-views {height:420px;}
+      body[data-stage="4"] #mobile-finish {display:none;}
+    }
+    @media (max-width:950px) and (max-height:500px) and (orientation:landscape) {
+      body[data-stage="2"] #lab-controls {position:relative;bottom:auto;left:auto;right:auto;}
+      body[data-stage="2"] footer {margin-bottom:0;}
+      #lab-views {min-height:200px;height:220px;}
+      #lab-controls > div:first-child {display:grid!important;grid-template-columns:1fr 1fr;align-items:center;}
+      #toast-banner {bottom:10px!important;}
+    }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col" data-stage="1">
+
+  <!-- Top Navigation & 3-Stage Progress Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+      <!-- Brand Title -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-700 to-sky-500 flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 4h14l-2.5 16h-9L5 4z" stroke-linejoin="round"/>
+              <ellipse cx="12" cy="11" rx="6.2" ry="2.2" fill="rgba(255,255,255,0.3)"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">
+              翻轉水杯的秘密｜圓錐截痕探索實驗室
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500">高中數學 B 互動探究單元</p>
+          </div>
+        </div>
+        <!-- Inquiry Report Button (Visible after completing inquiry) -->
+        <button id="btn-open-report-mobile" onclick="openSummaryModal()" class="hidden md:hidden px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition">
+          探究報告
+        </button>
+      </div>
+
+      <!-- 3-Stage Progress Indicator (Does not spoil future stages) -->
+      <nav aria-label="探究進度" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 md:pb-0">
+        <button id="nav-step-1" onclick="trySwitchStage(1)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-blue-700 text-white shadow-sm">
+          <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs">1</span>
+          <span>我的預測</span>
+        </button>
+        <span class="text-slate-300 text-xs">→</span>
+        <button id="nav-step-2" onclick="trySwitchStage(2)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-slate-100 text-slate-400 cursor-not-allowed">
+          <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs">2</span>
+          <span>探索實驗室</span>
+        </button>
+        <span class="text-slate-300 text-xs">→</span>
+        <button id="nav-step-3" onclick="trySwitchStage(3)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-slate-100 text-slate-400 cursor-not-allowed">
+          <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs">3</span>
+          <span>修正我的預測</span>
+        </button>
+        <!-- Advanced Mode Badge (Hidden until Stage 3 is completed) -->
+        <span id="nav-adv-divider" class="hidden text-slate-300 text-xs">★</span>
+        <button id="nav-step-4" onclick="trySwitchStage(4)" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">
+          <span>進階觀察模式</span>
+        </button>
+        <button id="btn-open-report-desktop" onclick="openSummaryModal()" class="hidden px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition whitespace-nowrap">
+          查看探究紀錄
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Inline Notification Toast -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-2">
+    <div id="toast-content" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg flex items-center gap-2">
+      <span id="toast-text">提示訊息</span>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 1: 我的預測 (PREDICT)                                            -->
+    <!-- ===================================================================== -->
+    <section id="stage-1" class="space-y-5">
+      <!-- Scenario & 3D Upright Cup Preview -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Scenario Text -->
+          <div class="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-center space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold w-fit">
+              <span>第一階段｜建立你的直覺假設</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+              觀察問題情境
+            </h2>
+            <div class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <p>
+                有一個由直圓錐截取而成的透明水杯，形狀為<strong class="text-slate-900">圓錐臺</strong>，上底與下底均為圓形，但半徑不同。杯內裝有部分的水，杯口<strong class="text-slate-900">完全密封</strong>。
+              </p>
+              <p>
+                當杯子直立於桌面時，水面與杯身側面的交線為<strong class="text-blue-700">圓形</strong>。
+              </p>
+              <div class="p-4 rounded-xl bg-blue-50/80 border border-blue-200 text-blue-950 font-medium">
+                思考任務：如果將杯子沿水平軸緩慢翻轉 <span class="font-mono-num font-bold">360°</span>，水面與杯身側面的交線會依序經歷哪些形狀的變化？
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Upright Cup Schematic Preview (Strictly upright 0°, no tilted water shapes shown) -->
+          <div class="lg:col-span-5 bg-gradient-to-b from-slate-50 to-sky-50/60 border-t lg:border-t-0 lg:border-l border-slate-200 p-4 flex flex-col items-center justify-center relative min-h-[250px] sm:min-h-[280px]">
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/90 border border-slate-200 text-xs text-slate-600 font-medium shadow-xs z-10">
+              直立密封水杯示意（可拖曳轉動視角觀察杯身）
+            </div>
+            <div id="preview-3d-container" class="w-full h-56 sm:h-64 rounded-xl cursor-grab active:cursor-grabbing"></div>
+            <p class="text-xs text-slate-500 mt-1">直立狀態（0°）：水面與側面交線為圓形</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Palette & Blank Prediction Sequence Builder -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">建立你的預測序列</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            請從下方圖卡庫中<strong class="text-slate-800">點擊</strong>或<strong class="text-slate-800">拖曳</strong>形狀圖卡至預測序列區。圖卡可重複選取，序列長度不限，亦可隨時調整順序或刪除。
+          </p>
+        </div>
+
+        <!-- 7 Available Shape Cards -->
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">可選取的形狀圖卡（點擊加入或拖曳至下方）</div>
+          <div id="palette-stage-1" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Blank Prediction Sequence Area -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="text-sm font-semibold text-slate-800 flex items-center gap-2">
+              <span>我的預測序列（由 0° 開始翻轉 360°）</span>
+              <span id="seq-count-1" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-mono-num">0 張圖卡</span>
+            </div>
+            <button onclick="clearSequence('predict')" class="text-xs text-slate-500 hover:text-rose-600 transition px-2 py-1 rounded-lg hover:bg-rose-50">
+              清空序列
+            </button>
+          </div>
+
+          <div id="dropzone-predict" class="min-h-[140px] rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-4 transition-colors flex flex-wrap items-center gap-3">
+            <!-- Empty state placeholder -->
+            <div id="empty-hint-predict" class="w-full py-6 text-center text-slate-400 text-sm select-none">
+              目前序列為空白。請點擊上方圖卡，或將圖卡拖曳至此處開始排列。
+            </div>
+          </div>
+        </div>
+
+        <!-- Confirm Prediction Button -->
+        <div id="prediction-footer" class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-100">
+          <p class="text-xs text-slate-500">
+            提交後將保存你的原始預測，並進入 3D 互動實驗室親自驗證。
+          </p>
+          <button onclick="submitPrediction()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-semibold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
+            <span>確認預測，開始實驗</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 2 & 4: 探索實驗室 & 進階觀察模式 (EXPERIMENT & ADVANCED MODE)     -->
+    <!-- ===================================================================== -->
+    <section id="stage-lab" class="hidden space-y-4">
+
+      <!-- Advanced Mode Panel (Unlocked ONLY after Stage 3 completion) -->
+      <div id="advanced-panel" class="hidden bg-gradient-to-r from-indigo-950 via-blue-950 to-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow-md border border-indigo-700/60 space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/15 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-xs font-bold">已解鎖</span>
+            <h2 class="text-base sm:text-lg font-bold">進階觀察模式｜完整雙圓錐與截平面幾何透視</h2>
+          </div>
+          <!-- Live Mathematical Curve Classification Pill -->
+          <div id="adv-curve-badge" class="hidden items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs sm:text-sm font-semibold">
+            <span>目前截痕：</span>
+            <span id="adv-curve-name" class="text-white font-bold">圓</span>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-indigo-100/90">
+          開啟下方幾何輔助線，觀察水杯（圓錐臺）如何嵌入原本完整的直圓錐中，以及水平截平面與圓錐母線的夾角如何決定截痕類型。
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs sm:text-sm">
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/10 hover:bg-white/15 cursor-pointer transition select-none">
+            <input type="checkbox" id="chk-full-cone" onchange="toggleAdvOption('fullCone', this.checked)" class="w-4 h-4 rounded accent-sky-400">
+            <span>顯示原本完整的雙圓錐</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/10 hover:bg-white/15 cursor-pointer transition select-none">
+            <input type="checkbox" id="chk-apex" onchange="toggleAdvOption('apex', this.checked)" class="w-4 h-4 rounded accent-sky-400">
+            <span>顯示圓錐頂點</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/10 hover:bg-white/15 cursor-pointer transition select-none">
+            <input type="checkbox" id="chk-axis" onchange="toggleAdvOption('axis', this.checked)" class="w-4 h-4 rounded accent-sky-400">
+            <span>顯示圓錐軸</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/10 hover:bg-white/15 cursor-pointer transition select-none">
+            <input type="checkbox" id="chk-generators" onchange="toggleAdvOption('generators', this.checked)" class="w-4 h-4 rounded accent-sky-400">
+            <span>顯示圓錐母線</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/10 hover:bg-white/15 cursor-pointer transition select-none">
+            <input type="checkbox" id="chk-ext-plane" onchange="toggleAdvOption('extPlane', this.checked)" class="w-4 h-4 rounded accent-sky-400">
+            <span>延伸水面所在的截平面</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/10 hover:bg-white/15 cursor-pointer transition select-none">
+            <input type="checkbox" id="chk-full-conic" onchange="toggleAdvOption('fullConic', this.checked)" class="w-4 h-4 rounded accent-sky-400">
+            <span>顯示完整的圓錐截痕</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/10 hover:bg-white/15 cursor-pointer transition select-none sm:col-span-2">
+            <input type="checkbox" id="chk-curve-name" onchange="toggleAdvOption('curveName', this.checked)" class="w-4 h-4 rounded accent-sky-400">
+            <span>顯示目前的曲線名稱與幾何關係</span>
+          </label>
+        </div>
+
+        <!-- Detailed Geometric Explanation Box (Only shown when curveName toggle is active) -->
+        <div id="adv-math-detail" class="hidden p-3 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm text-sky-100 leading-relaxed">
+        </div>
+      </div>
+
+      <!-- Dual Synchronous Observation Views (A: 3D View, B: 2D Cross-Section View) -->
+      <div id="lab-views" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- A. 立體實驗視角 (3D View) -->
+        <div id="view-a" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-blue-700 text-white text-xs font-bold">A</span>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">立體實驗視角</h3>
+            </div>
+            <div class="v6-view-tools flex items-center gap-2">
+              <span class="text-[11px] sm:text-xs text-slate-500 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                拖曳畫面：調整觀察視角（不改變杯身翻轉角）
+              </span>
+              <button onclick="resetLabCamera()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 transition">
+                重設視角
+              </button><button type="button" class="v6-mobile v6-view-expand" onclick="toggleViewFocus('a')" aria-label="放大立體視角">放大</button>
+            </div>
+          </div>
+
+          <div class="relative flex-1 min-h-[300px] sm:min-h-[380px] bg-gradient-to-b from-slate-50 via-white to-sky-50/50">
+            <div id="lab-3d-container" class="w-full h-full absolute inset-0 cursor-grab active:cursor-grabbing"></div>
+            <!-- Water Volume & Horizontal Reference Badge -->
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <div class="px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs border border-slate-200 text-[11px] text-slate-700 shadow-xs flex flex-wrap items-center gap-3">
+                <span class="flex items-center gap-1.5 font-medium text-blue-800">
+                  <span class="w-2.5 h-2.5 rounded-full bg-blue-700 inline-block"></span>
+                  <span>藍色：與杯身側面的交線</span>
+                </span>
+                <span class="flex items-center gap-1.5 font-medium text-amber-700">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-600 inline-block"></span>
+                  <span>橘色：與上下底面的交線</span>
+                </span>
+              </div>
+              <div class="px-2.5 py-1 rounded-lg bg-sky-50/95 border border-sky-200 text-[11px] text-sky-900 font-medium shadow-xs">
+                水量恆定（50%）｜水面保持水平
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B. 截痕觀察視角 (2D Orthogonal Projection View) -->
+        <div id="view-b" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/70">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-sky-600 text-white text-xs font-bold">B</span>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">截痕觀察視角<span class="v6-desktop">（垂直水面正投影）</span></h3>
+            </div><button type="button" class="v6-mobile v6-view-expand" onclick="toggleViewFocus('b')" aria-label="放大截痕視角">放大</button>
+          </div>
+
+          <div class="relative flex-1 min-h-[280px] sm:min-h-[380px] p-3 flex flex-col items-center justify-center bg-white">
+            <div id="canvas-2d-wrapper" class="w-full h-full flex-1 flex items-center justify-center relative">
+              <canvas id="cross-section-canvas" class="rounded-xl border border-slate-100 bg-slate-50/40"></canvas>
+            </div>
+            <!-- Boundary Legend (Strictly classified by geometric surface source) -->
+            <div class="v6-legend w-full mt-2 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700">
+              <div class="flex flex-wrap items-center gap-4">
+                <span class="flex items-center gap-1.5 font-medium text-blue-800">
+                  <span class="w-3 h-3 rounded-full bg-blue-700 inline-block"></span>
+                  <span><span class="v6-desktop">藍色：與杯身側面的交線</span><span class="v6-mobile">藍色：側面交線</span></span>
+                </span>
+                <span class="flex items-center gap-1.5 font-medium text-amber-700">
+                  <span class="w-3 h-3 rounded-full bg-amber-600 inline-block"></span>
+                  <span><span class="v6-desktop">橘色：與上下底面的交線</span><span class="v6-mobile">橘色：底面交線</span></span>
+                </span>
+              </div>
+              <span class="text-[11px] text-slate-400">真實比例正投影</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C. 操作控制面板 (Controls) -->
+      <div id="lab-controls" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <!-- Angle Readout & Slider -->
+          <div class="flex-1 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="angle-slider" class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-xs font-bold">C</span>
+                <span>水杯水平軸翻轉角度</span>
+              </label>
+              <div class="flex items-baseline gap-1 bg-blue-50 border border-blue-200 px-3 py-1 rounded-xl">
+                <span id="angle-display" class="font-mono-num text-xl sm:text-2xl font-bold text-blue-700">0.0°</span>
+                <span class="text-xs text-blue-600">/ 360°</span>
+              </div>
+            </div>
+            <input id="angle-slider" type="range" min="0" max="360" step="0.5" value="0" class="w-full lab-slider" oninput="manualSetAngle(parseFloat(this.value))" />
+            <div class="flex justify-between text-[11px] font-mono-num text-slate-400 px-0.5">
+              <span>0°</span>
+              <span>90°</span>
+              <span>180°</span>
+              <span>270°</span>
+              <span>360°</span>
+            </div>
+          </div>
+
+          <!-- Fine-Tune, Auto-Rotate, Reset & Record Buttons -->
+          <div id="lab-actions" class="flex flex-wrap items-center gap-2">
+            <!-- Fine tune -->
+            <div id="fine-controls" class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
+              <button onclick="nudgeAngle(-5)" class="px-2.5 py-1.5 rounded-lg hover:bg-white text-xs font-mono-num font-semibold text-slate-700 transition" title="減少 5°">-5°</button>
+              <button onclick="nudgeAngle(-1)" class="px-2.5 py-1.5 rounded-lg hover:bg-white text-xs font-mono-num font-semibold text-slate-700 transition" title="減少 1°">-1°</button>
+              <button onclick="nudgeAngle(-0.5)" class="px-2 py-1.5 rounded-lg hover:bg-white text-xs font-mono-num font-semibold text-slate-600 transition" title="減少 0.5°">-0.5°</button>
+              <button onclick="nudgeAngle(0.5)" class="px-2 py-1.5 rounded-lg hover:bg-white text-xs font-mono-num font-semibold text-slate-600 transition" title="增加 0.5°">+0.5°</button>
+              <button onclick="nudgeAngle(1)" class="px-2.5 py-1.5 rounded-lg hover:bg-white text-xs font-mono-num font-semibold text-slate-700 transition" title="增加 1°">+1°</button>
+              <button onclick="nudgeAngle(5)" class="px-2.5 py-1.5 rounded-lg hover:bg-white text-xs font-mono-num font-semibold text-slate-700 transition" title="增加 5°">+5°</button>
+            </div>
+
+            <!-- Auto Rotate Toggle -->
+            <button id="btn-auto-rotate" onclick="toggleAutoRotate()" class="px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <svg id="icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+              </svg>
+              <svg id="icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/>
+              </svg>
+              <span id="text-auto-rotate">自動緩慢旋轉</span>
+            </button>
+
+            <!-- Reset to 0° -->
+            <button onclick="resetAngleZero()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+              重設至 0°
+            </button>
+
+            <!-- Record Now Button -->
+            <button onclick="openRecordDialog()" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                <circle cx="12" cy="13" r="3"/>
+              </svg>
+              <span>記錄此刻</span>
+            </button>
+          </div>
+        </div>
+        <div class="v6-sensor-row" style="margin-top:4px">
+          <button id="beta-entry" class="v6-btn" onclick="openBetaDialog()">手機感應 · Beta</button>
+          <span id="beta-inline" role="status" aria-live="polite"></span>
+          <button id="beta-quick-pause" hidden class="v6-btn" onclick="pauseSensor('已暫停感應，可手動微調。')">暫停感應</button>
+        </div>
+        <div id="mobile-lab-links" class="v6-mobile">
+          <button class="v6-btn" onclick="openRecordsSheet()">紀錄 <span id="mobile-record-count">0</span></button>
+          <button class="v6-btn" onclick="openBetaDialog()">感應 Beta</button>
+          <button id="mobile-finish" class="v6-btn" style="color:#047857" onclick="finishExperiment()">完成實驗 →</button>
+        </div>
+      </div>
+
+      <!-- D. 實驗紀錄區 (Experiment Log) -->
+      <div id="records-backdrop" hidden onclick="closeRecordsSheet()"></div>
+      <div id="lab-records-panel" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-emerald-700 text-white text-xs font-bold">D</span>
+            <h3 class="font-bold text-slate-900 text-base">我的實驗紀錄</h3>
+            <span id="record-count-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-mono-num">0 筆紀錄</span><button class="v6-mobile v6-btn" onclick="closeRecordsSheet()">關閉</button>
+          </div>
+          <p class="text-xs text-slate-500">
+            觀察不同翻轉角度下的截痕變化，隨時點擊「記錄此刻」保存觀察結果。
+          </p>
+        </div>
+
+        <div id="records-grid-lab" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div id="empty-records-lab" class="col-span-full py-8 text-center rounded-xl border border-dashed border-slate-200 bg-slate-50/60 text-slate-400 text-sm">
+            尚未有任何實驗紀錄。請調整水杯角度並點擊「記錄此刻」來收集觀察證據！
+          </div>
+        </div>
+
+        <!-- Complete Experiment Button (Shown in Stage 2) -->
+        <div id="stage-2-footer" class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p class="text-xs text-slate-500">
+            完成觀察並收集足夠的實驗紀錄後，即可進入第三階段整理發現並修正預測。
+          </p>
+          <button onclick="finishExperiment()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
+            <span>完成實驗</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 3: 修正我的預測 (REVISE)                                         -->
+    <!-- ===================================================================== -->
+    <section id="stage-3" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-2">
+              <span>第三階段｜證據比對與模型修正</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">比對預測與實驗結果，修正你的結論</h2>
+          </div>
+          <button onclick="trySwitchStage(2)" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition self-start sm:self-auto">
+            ← 返回實驗室補充觀察
+          </button>
+        </div>
+
+        <!-- 1. 原始預測序列（唯讀） -->
+        <div id="original-panel" class="v6-collapsed space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">1</span>
+            <h3 class="font-bold text-slate-800 text-base">我的原始預測序列（唯讀）</h3><button class="v6-collapse-toggle" aria-expanded="false" onclick="togglePanel('original-panel',this)">展開 ▾</button>
+          </div>
+          <div id="readonly-original-seq" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-2.5"></div>
+        </div>
+        <!-- 2. 實驗紀錄（按旋轉角度排序） -->
+        <div id="review-record-panel" class="v6-collapsed space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-800 text-xs font-bold flex items-center justify-center">2</span>
+              <h3 class="font-bold text-slate-800 text-base">實驗紀錄總覽<span class="v6-desktop">（已自動按旋轉角度 0° → 360° 排序）</span></h3><button class="v6-collapse-toggle" aria-expanded="false" onclick="togglePanel('review-record-panel',this)">展開 ▾</button>
+            </div>
+          </div>
+          <div id="sorted-records-stage-3" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 3. 修正後的預測序列（可自由拖曳圖卡） -->
+        <div id="revised-section" class="space-y-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">3</span>
+              <h3 class="font-bold text-slate-800 text-base">修正後的預測序列</h3>
+              <span id="seq-count-3" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-mono-num">0 張圖卡</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="copyOriginalToRevised()" class="text-xs text-blue-700 hover:bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200 transition font-medium">
+                複製原始預測進行修改
+              </button>
+              <button onclick="clearSequence('revised')" class="text-xs text-slate-500 hover:text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50 transition">
+                清空
+              </button>
+            </div>
+          </div>
+
+          <!-- Palette for Stage 3 -->
+          <div id="palette-stage-3" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <div id="dropzone-revised" class="min-h-[130px] rounded-2xl border-2 border-dashed border-emerald-300 bg-emerald-50/30 p-4 transition-colors flex flex-wrap items-center gap-3">
+            <div id="empty-hint-revised" class="w-full py-5 text-center text-slate-400 text-sm select-none">
+              請點擊或拖曳上方圖卡，重新建立你修正後的形狀變化序列。
+            </div>
+          </div>
+          <!-- Answer check: available only after the experiment -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="checkRevisedSequence()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition">核對答案</button>
+            <button type="button" id="btn-reveal-answer" onclick="revealRevisedAnswer()" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition">查看參考答案</button>
+          </div>
+          <div id="revised-check-feedback" class="hidden rounded-xl border p-3 text-sm">
+            <p id="revised-check-message" role="status" aria-live="polite"></p>
+            <button type="button" id="btn-return-lab-feedback" onclick="trySwitchStage(2)" class="hidden mt-3 px-4 py-2 rounded-xl border border-amber-400 bg-white hover:bg-amber-100 text-amber-900 text-sm font-semibold transition">← 返回實驗室補充觀察</button>
+          </div>
+          <div id="revised-reference-answer" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <h4 class="font-bold text-slate-800 text-sm">參考答案｜0° → 360°</h4>
+            <div id="revised-answer-cards" class="flex flex-wrap items-center gap-2"></div>
+            <p class="text-xs text-slate-600 leading-relaxed">90° 與 270° 時，杯身上的兩段藍色直線延伸後會相交，因此以「兩相交直線」表示。請以藍色截痕為判斷依據，不計橘色底面邊界。</p>
+          </div>
+        </div>
+
+        <!-- Three Reflection Questions -->
+        <div id="reflection-section" class="space-y-4 pt-3 border-t border-slate-100">
+          <h3 class="font-bold text-slate-900 text-base">探究反思問題</h3>
+          <div id="reflection-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="v6-ref-active p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <label for="reflect-q1" class="block text-sm font-bold text-slate-800">
+                1. 實驗結果與你原本的預測有哪些不同？
+              </label>
+              <textarea id="reflect-q1" rows="4" placeholder="請根據你的實驗觀察，寫下你的想法。" class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <label for="reflect-q2" class="block text-sm font-bold text-slate-800">
+                2. 哪些形狀會持續出現在一段旋轉角度中？哪些只會在特定角度出現？
+              </label>
+              <textarea id="reflect-q2" rows="4" placeholder="請根據你的實驗觀察，寫下你的想法。" class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <label for="reflect-q3" class="block text-sm font-bold text-slate-800">
+                3. 你認為決定截痕形狀的關鍵是什麼？
+              </label>
+              <textarea id="reflect-q3" rows="4" placeholder="請根據你的實驗觀察，寫下你的想法。" class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+          </div>
+          <div id="reflection-nav"><button id="ref-prev" class="v6-btn" onclick="showReflection(refIndex-1)" disabled>← 上一題</button><span id="ref-position" class="text-xs text-slate-500">1 / 3</span><button id="ref-next" class="v6-btn" onclick="showReflection(refIndex+1)">下一題 →</button></div>
+        </div>
+
+        <!-- Complete Inquiry Button -->
+        <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p class="text-xs text-slate-500">
+            完成探究後，將解鎖「進階觀察模式」！
+          </p>
+          <button onclick="completeInquiry()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2">
+            <span>完成探究</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site footer -->
+  <footer class="mt-auto border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 text-center space-y-1">
+      <p class="text-xs font-medium tracking-wide text-slate-500">Designed &amp; Developed by J</p>
+      <p class="text-xs sm:text-sm font-bold text-slate-700">臺北市立第一女子高級中學｜數學科教師 賴韻婷（J）</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: RECORD SNAPSHOT DIALOG (記錄此刻)                             -->
+  <!-- ===================================================================== -->
+  <div id="modal-record" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-5 space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold text-slate-900">記錄此刻截痕</h3>
+        <button onclick="closeRecordDialog()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">✕</button>
+      </div>
+
+      <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-xl border border-slate-200">
+        <img id="record-preview-img" src="" alt="截痕預覽" class="w-24 h-24 object-contain bg-white rounded-lg border border-slate-200 p-1" />
+        <div class="space-y-1">
+          <div class="text-xs text-slate-500">目前翻轉角度</div>
+          <div id="record-preview-angle" class="font-mono-num text-2xl font-bold text-blue-700">0.0°</div>
+          <div class="text-[11px] text-slate-500">藍色：杯身側面交線｜橘色：上下底面交線</div>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="record-note-input" class="block text-sm font-semibold text-slate-800">
+          形狀名稱或觀察描述
+        </label>
+        <input id="record-note-input" type="text" placeholder="請輸入你觀察到的形狀名稱或特徵..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" onkeydown="if(event.key==='Enter') saveCurrentRecord()" />
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeRecordDialog()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-medium">
+          取消
+        </button>
+        <button onclick="saveCurrentRecord()" class="px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
+          儲存紀錄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: INQUIRY REPORT SUMMARY (探究成果總覽)                         -->
+  <!-- ===================================================================== -->
+  <div id="modal-summary" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 class="text-lg font-bold text-slate-900">我的圓錐截痕探究報告</h3>
+        <button onclick="closeSummaryModal()" class="text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg">✕</button>
+      </div>
+      <div id="summary-modal-body" class="p-5 overflow-y-auto space-y-5 text-sm">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button onclick="closeSummaryModal()" class="px-5 py-2 rounded-xl bg-slate-800 text-white font-semibold text-sm">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="beta-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="beta-title">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 id="beta-title" style="font-weight:700;font-size:17px">手機感應實驗 · Beta</h3><button onclick="closeBetaDialog()" aria-label="關閉">關閉</button></div>
+      <p style="font-size:13px;color:#475569;margin:12px 0">選用功能，感應效果因裝置與瀏覽器而異，不保證成功。建議關閉螢幕自動旋轉，將手機直立、螢幕面向自己，像轉動方向盤一樣順時針慢慢旋轉。不可用時請直接使用滑桿。</p>
+      <p id="beta-status" role="status" aria-live="polite" style="font-size:13px;background:#f1f5f9;border-radius:10px;padding:10px;margin-bottom:12px">目前使用手動控制。</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button id="beta-start" class="v6-primary" onclick="startSensor()">啟動／恢復感應</button>
+        <button id="beta-zero" onclick="calibrateSensor()" disabled>校正 0°</button>
+        <button id="beta-pause" onclick="pauseSensor('已暫停感應，可手動微調。')" disabled>暫停感應</button>
+        <button onclick="stopSensor('已返回手動模式。');closeBetaDialog()">返回手動模式</button>
+      </div>
+      <p style="font-size:12px;color:#64748b;margin-top:12px">校正後請關閉此視窗開始觀察。暫停或記錄時會保留目前角度。感測資料僅在本機處理。</p>
+    </div>
+  </div>
+  <script>
+    /**
+     * =========================================================================
+     * 1. APPLICATION STATE & PEDAGOGICAL FLOW MANAGEMENT
+     * =========================================================================
+     */
+    const STATE = {
+      currentStage: 1,         // 1: Predict, 2: Experiment, 3: Revise, 4: Advanced Mode
+      unlockedStage: 1,        // Highest unlocked stage
+      inquiryCompleted: false, // Unlocks Advanced Mode when true
+
+      // Stage 1 & 3 Card Sequences
+      predictSeq: [],          // Editable in Stage 1, locked after submission
+      originalPrediction: [],  // Immutable copy saved upon Stage 1 submission
+      revisedSeq: [],          // Editable in Stage 3
+
+      // Stage 2 Experiment State
+      tiltAngle: 0.0,          // 0° to 360°
+      autoRotate: false,
+      lastFrameTime: 0,
+      records: [],             // Array of { id, angle, imageDataUrl, note }
+
+      // Stage 3 Reflections
+      reflections: { q1: '', q2: '', q3: '' },
+
+      // Stage 4 Advanced Mode Toggles
+      adv: {
+        fullCone: false,
+        apex: false,
+        axis: false,
+        generators: false,
+        extPlane: false,
+        fullConic: false,
+        curveName: false
+      }
+    };
+
+    // Card definitions with uniform visual weight and accurate mathematical SVG icons
+    const CARD_TYPES = [
+      {
+        id: 'circle',
+        label: '圓',
+        svg: `<svg viewBox="0 0 64 48" class="w-12 h-9"><circle cx="32" cy="24" r="15" fill="rgba(56,189,248,0.18)" stroke="#1d4ed8" stroke-width="2.4"/></svg>`
+      },
+      {
+        id: 'ellipse',
+        label: '橢圓',
+        svg: `<svg viewBox="0 0 64 48" class="w-12 h-9"><ellipse cx="32" cy="24" rx="21" ry="12" fill="rgba(56,189,248,0.18)" stroke="#1d4ed8" stroke-width="2.4"/></svg>`
+      },
+      {
+        id: 'parabola',
+        label: '拋物線',
+        svg: `<svg viewBox="0 0 64 48" class="w-12 h-9"><path d="M13 39 Q32 5 51 39" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'hyperbola',
+        label: '雙曲線',
+        svg: `<svg viewBox="0 0 64 48" class="w-12 h-9"><path d="M14 9 Q28 24 14 39" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/><path d="M50 9 Q36 24 50 39" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'point',
+        label: '一點',
+        svg: `<svg viewBox="0 0 64 48" class="w-12 h-9"><circle cx="32" cy="24" r="4" fill="#1d4ed8"/></svg>`
+      },
+      {
+        id: 'intersecting_lines',
+        label: '兩相交直線',
+        svg: `<svg viewBox="0 0 64 48" class="w-12 h-9"><line x1="15" y1="10" x2="49" y2="38" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/><line x1="49" y1="10" x2="15" y2="38" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'single_line',
+        label: '一直線',
+        svg: `<svg viewBox="0 0 64 48" class="w-12 h-9"><line x1="12" y1="34" x2="52" y2="14" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/></svg>`
+      }
+    ];
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-2');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    /**
+     * =========================================================================
+     * 2. CARD PALETTE, SEQUENCE BUILDER & POINTER DRAG-AND-DROP
+     * =========================================================================
+     */
+    function initCardPalettes() {
+      renderPalette('palette-stage-1', 'predict');
+      renderPalette('palette-stage-3', 'revised');
+      setupDropzone('dropzone-predict', 'predict');
+      setupDropzone('dropzone-revised', 'revised');
+    }
+
+    function renderPalette(containerId, targetSeqKey) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      CARD_TYPES.forEach(card => {
+        const el = document.createElement('div');
+        el.className = 'group relative flex flex-col items-center justify-center p-3 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 shadow-2xs cursor-pointer select-none transition active:scale-95';
+        el.innerHTML = `
+          <div class="mb-1.5 pointer-events-none">${card.svg}</div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-800 text-center pointer-events-none">${card.label}</div>
+          <div class="mt-1 text-[10px] text-blue-600 opacity-80 group-hover:opacity-100 pointer-events-none">+ 點擊或拖曳</div>
+        `;
+
+        // Click to add
+        el.addEventListener('click', (e) => {
+          if (el._wasDragged) {
+            el._wasDragged = false;
+            return;
+          }
+          handleAddCard(card.id, targetSeqKey);
+        });
+
+        // Pointer drag from palette to sequence dropzone
+        attachPaletteDrag(el, card, targetSeqKey);
+        container.appendChild(el);
+      });
+    }
+
+    function handleAddCard(typeId, targetSeqKey) {
+      const cardDef = CARD_TYPES.find(c => c.id === typeId);
+      if (!cardDef) return;
+      const item = {
+        uid: Date.now() + Math.random(),
+        typeId: cardDef.id,
+        label: cardDef.label
+      };
+      if (targetSeqKey === 'predict') {
+        STATE.predictSeq.push(item);
+        renderSequence('predict');
+      } else {
+        STATE.revisedSeq.push(item);
+        renderSequence('revised');
+      }
+    }
+
+    function clearSequence(targetSeqKey) {
+      if (targetSeqKey === 'predict') {
+        STATE.predictSeq = [];
+        renderSequence('predict');
+      } else {
+        STATE.revisedSeq = [];
+        renderSequence('revised');
+      }
+    }
+
+    function copyOriginalToRevised() {
+      STATE.revisedSeq = STATE.originalPrediction.map(item => ({
+        ...item,
+        uid: Date.now() + Math.random()
+      }));
+      renderSequence('revised');
+      showToast('已載入原始預測序列，可自由調整順序或增減圖卡');
+    }
+
+    // Answer key for the existing 30-degree semi-vertical angle, 50% filled model.
+    // Consecutive distinct conic types, including both instantaneous degeneracies.
+    const REVISED_ANSWER = Object.freeze([
+      'circle', 'ellipse', 'parabola', 'hyperbola', 'intersecting_lines',
+      'hyperbola', 'parabola', 'ellipse', 'circle', 'ellipse', 'parabola',
+      'hyperbola', 'intersecting_lines', 'hyperbola', 'parabola', 'ellipse', 'circle'
+    ]);
+
+    function resetRevisedFeedback() {
+      document.getElementById('revised-check-feedback').classList.add('hidden');
+      document.getElementById('btn-return-lab-feedback').classList.add('hidden');
+      document.getElementById('btn-reveal-answer').classList.add('hidden');
+      document.getElementById('revised-reference-answer').classList.add('hidden');
+    }
+
+    function checkRevisedSequence() {
+      resetRevisedFeedback();
+      const actual = STATE.revisedSeq.map(card => card.typeId);
+      if (!actual.length) {
+        showToast('請先建立修正後的預測序列，再核對答案。');
+        return;
+      }
+      const correct = actual.length === REVISED_ANSWER.length &&
+        actual.every((type, index) => type === REVISED_ANSWER[index]);
+      const feedback = document.getElementById('revised-check-feedback');
+      feedback.className = 'rounded-xl border p-3 text-sm font-medium ' +
+        (correct ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-amber-50 border-amber-200 text-amber-900');
+      document.getElementById('revised-check-message').textContent = correct
+        ? '完全正確！你的修正序列與實驗結果一致。'
+        : '序列尚未完全正確。你可以返回實驗室補充觀察，再調整序列並重新核對。';
+      document.getElementById('btn-return-lab-feedback').classList.toggle('hidden', correct);
+      document.getElementById('btn-reveal-answer').classList.remove('hidden');
+    }
+
+    function revealRevisedAnswer() {
+      if (document.getElementById('btn-reveal-answer').classList.contains('hidden')) return;
+      const container = document.getElementById('revised-answer-cards');
+      container.innerHTML = '';
+      REVISED_ANSWER.forEach((type, index) => {
+        const card = CARD_TYPES.find(c => c.id === type);
+        const el = document.createElement('div');
+        el.className = 'flex flex-col items-center justify-center bg-white border border-slate-200 rounded-lg p-2 w-24';
+        el.innerHTML = `${card.svg}<span class="text-xs font-semibold text-slate-800 text-center">${card.label}</span>`;
+        container.appendChild(el);
+        if (index < REVISED_ANSWER.length - 1) {
+          const arrow = document.createElement('span');
+          arrow.className = 'text-slate-400 text-xs font-bold';
+          arrow.textContent = '→';
+          container.appendChild(arrow);
+        }
+      });
+      document.getElementById('revised-reference-answer').classList.remove('hidden');
+    }
+
+    function renderSequence(targetSeqKey) {
+      const isPredict = targetSeqKey === 'predict';
+      if (!isPredict) resetRevisedFeedback();
+      const seq = isPredict ? STATE.predictSeq : STATE.revisedSeq;
+      const dropzone = document.getElementById(isPredict ? 'dropzone-predict' : 'dropzone-revised');
+      const countBadge = document.getElementById(isPredict ? 'seq-count-1' : 'seq-count-3');
+
+      countBadge.textContent = `${seq.length} 張圖卡`;
+      dropzone.innerHTML = '';
+
+      if (seq.length === 0) {
+        const hint = document.createElement('div');
+        hint.className = 'w-full py-6 text-center text-slate-400 text-sm select-none';
+        hint.textContent = isPredict
+          ? '目前序列為空白。請點擊上方圖卡，或將圖卡拖曳至此處開始排列。'
+          : '請點擊或拖曳上方圖卡，重新建立你修正後的形狀變化序列。';
+        dropzone.appendChild(hint);
+        return;
+      }
+
+      seq.forEach((item, index) => {
+        const cardDef = CARD_TYPES.find(c => c.id === item.typeId) || CARD_TYPES[4];
+        const cardEl = document.createElement('div');
+        cardEl.className = 'seq-card relative flex flex-col items-center bg-white border border-slate-300 rounded-xl p-2.5 shadow-xs select-none w-28 sm:w-32 transition hover:border-blue-500';
+        cardEl.dataset.index = index;
+
+        cardEl.innerHTML = `
+          <div class="w-full flex items-center justify-between text-[11px] text-slate-400 mb-1">
+            <span class="font-mono-num font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">#${index + 1}</span>
+            <button type="button" class="btn-del text-slate-400 hover:text-rose-600 px-1 font-bold" title="刪除此圖卡">✕</button>
+          </div>
+          <div class="my-0.5 pointer-events-none">${cardDef.svg}</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-800 text-center truncate w-full px-1" title="${item.label}">${item.label}</div>
+          <div class="mt-2 flex items-center justify-center gap-1.5 w-full border-t border-slate-100 pt-1.5">
+            <button type="button" class="btn-left px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs disabled:opacity-30" ${index === 0 ? 'disabled' : ''} title="往前移">←</button>
+            <span class="text-[10px] text-slate-400 cursor-grab">拖曳</span>
+            <button type="button" class="btn-right px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs disabled:opacity-30" ${index === seq.length - 1 ? 'disabled' : ''} title="往後移">→</button>
+          </div>
+        `;
+
+        cardEl.querySelector('.btn-del').addEventListener('click', (e) => {
+          e.stopPropagation();
+          seq.splice(index, 1);
+          renderSequence(targetSeqKey);
+        });
+
+        cardEl.querySelector('.btn-left').addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (index > 0) {
+            [seq[index - 1], seq[index]] = [seq[index], seq[index - 1]];
+            renderSequence(targetSeqKey);
+          }
+        });
+
+        cardEl.querySelector('.btn-right').addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (index < seq.length - 1) {
+            [seq[index + 1], seq[index]] = [seq[index], seq[index + 1]];
+            renderSequence(targetSeqKey);
+          }
+        });
+
+        attachSequenceReorderDrag(cardEl, index, targetSeqKey);
+        dropzone.appendChild(cardEl);
+
+        // Arrow connector between cards
+        if (index < seq.length - 1) {
+          const arrow = document.createElement('span');
+          arrow.className = 'text-slate-400 font-bold text-sm select-none';
+          arrow.textContent = '→';
+          dropzone.appendChild(arrow);
+        }
+      });
+    }
+
+    // Unified Pointer Drag from Palette -> Dropzone
+    function attachPaletteDrag(el, card, targetSeqKey) {
+      el.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        const startX = e.clientX;
+        const startY = e.clientY;
+        let ghost = null;
+        let dragging = false;
+        const dropzone = document.getElementById(targetSeqKey === 'predict' ? 'dropzone-predict' : 'dropzone-revised');
+
+        const onMove = (ev) => {
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+          if (!dragging && Math.hypot(dx, dy) > 8) {
+            dragging = true;
+            el._wasDragged = true;
+            ghost = document.createElement('div');
+            ghost.className = 'drag-ghost bg-white border-2 border-blue-500 rounded-xl p-2.5 flex flex-col items-center w-28';
+            ghost.innerHTML = `${card.svg}<span class="text-xs font-bold text-slate-800 mt-1">${card.label}</span>`;
+            document.body.appendChild(ghost);
+          }
+          if (dragging && ghost) {
+            ghost.style.left = ev.clientX + 'px';
+            ghost.style.top = ev.clientY + 'px';
+            const rect = dropzone.getBoundingClientRect();
+            const over = ev.clientX >= rect.left && ev.clientX <= rect.right && ev.clientY >= rect.top && ev.clientY <= rect.bottom;
+            dropzone.classList.toggle('drop-zone-active', over);
+          }
+        };
+
+        const onUp = (ev) => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          dropzone.classList.remove('drop-zone-active');
+          if (ghost) {
+            ghost.remove();
+            if(ev.type === "pointercancel") el._wasDragged = false;
+            const rect = dropzone.getBoundingClientRect();
+            const over = ev.clientX >= rect.left && ev.clientX <= rect.right && ev.clientY >= rect.top && ev.clientY <= rect.bottom;
+            if (over && ev.type !== 'pointercancel') {
+              handleAddCard(card.id, targetSeqKey);
+            }
+          }
+        };
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      });
+    }
+
+    // Unified Pointer Drag to Reorder inside Sequence Dropzone
+    function attachSequenceReorderDrag(cardEl, fromIndex, targetSeqKey) {
+      cardEl.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+
+        const startX = e.clientX;
+        const startY = e.clientY;
+        let ghost = null;
+        let dragging = false;
+        const dropzone = document.getElementById(targetSeqKey === 'predict' ? 'dropzone-predict' : 'dropzone-revised');
+
+        const onMove = (ev) => {
+          if (!dragging && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 8) {
+            dragging = true;
+            cardEl.style.opacity = '0.4';
+            ghost = cardEl.cloneNode(true);
+            ghost.classList.add('drag-ghost');
+            ghost.style.opacity = '0.95';
+            document.body.appendChild(ghost);
+          }
+          if (dragging && ghost) {
+            ghost.style.left = ev.clientX + 'px';
+            ghost.style.top = ev.clientY + 'px';
+          }
+        };
+
+        const onUp = (ev) => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          cardEl.style.opacity = '1';
+          if (ghost) {
+            ghost.remove();
+            const cards = Array.from(dropzone.querySelectorAll('.seq-card'));
+            let targetIndex = fromIndex;
+            cards.forEach((c, idx) => {
+              const r = c.getBoundingClientRect();
+              const cx = r.left + r.width / 2;
+              const cy = r.top + r.height / 2;
+              if (Math.abs(ev.clientY - cy) < r.height * 0.8 && Math.abs(ev.clientX - cx) < r.width * 0.75) {
+                targetIndex = idx;
+              }
+            });
+            if (targetIndex !== fromIndex && ev.type !== 'pointercancel') {
+              const seq = targetSeqKey === 'predict' ? STATE.predictSeq : STATE.revisedSeq;
+              const [moved] = seq.splice(fromIndex, 1);
+              seq.splice(targetIndex, 0, moved);
+              renderSequence(targetSeqKey);
+            }
+          }
+        };
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      });
+    }
+
+    function setupDropzone(id, key) {
+      // Visual polish handled dynamically during pointer drag
+    }
+
+    /**
+     * =========================================================================
+     * 3. STAGE NAVIGATION & SUBMISSION HANDLERS
+     * =========================================================================
+     */
+    function submitPrediction() {
+      if (STATE.predictSeq.length === 0) {
+        showToast('請至少在預測序列中加入 1 張形狀圖卡再開始實驗！');
+        return;
+      }
+      // Save immutable copy of original prediction
+      STATE.originalPrediction = STATE.predictSeq.map(item => ({ ...item }));
+      STATE.unlockedStage = Math.max(STATE.unlockedStage, 2);
+      switchStage(2);
+      showToast('已保存你的原始預測！歡迎進入探索實驗室。');
+    }
+
+    function finishExperiment() {
+      if (STATE.records.length === 0) {
+        showToast('建議先在實驗室中至少「記錄此刻」1 筆觀察結果，再進入下一階段！');
+        return;
+      }
+      STATE.unlockedStage = Math.max(STATE.unlockedStage, 3);
+      renderStage3Data();
+      switchStage(3);
+    }
+
+    function completeInquiry() {
+      const q1 = document.getElementById('reflect-q1').value.trim();
+      const q2 = document.getElementById('reflect-q2').value.trim();
+      const q3 = document.getElementById('reflect-q3').value.trim();
+
+      if (STATE.revisedSeq.length === 0) {
+        showToast('請建立你「修正後的預測序列」再完成探究！');
+        return;
+      }
+      if (!q1 || !q2 || !q3) {
+        showReflection(!q1 ? 0 : !q2 ? 1 : 2);
+        document.getElementById('reflection-section').scrollIntoView({block:'start'});
+        showToast('請完整填寫三個探究反思問題再完成探究！');
+        return;
+      }
+
+      STATE.reflections = { q1, q2, q3 };
+      STATE.inquiryCompleted = true;
+      STATE.unlockedStage = 4;
+
+      // Unlock Advanced Observation Mode UI
+      document.getElementById('nav-adv-divider').classList.remove('hidden');
+      document.getElementById('nav-step-4').classList.remove('hidden');
+      document.getElementById('nav-step-4').classList.add('flex');
+      document.getElementById('btn-open-report-desktop').classList.remove('hidden');
+      document.getElementById('btn-open-report-mobile').classList.remove('hidden');
+
+      switchStage(4);
+      showToast('恭喜完成探究！已解鎖「進階觀察模式」！');
+    }
+
+    function trySwitchStage(target) {
+      if (target > STATE.unlockedStage) {
+        showToast('請先完成目前的探究步驟，再解鎖後續階段！');
+        return;
+      }
+      if (target === 3) {
+        renderStage3Data();
+      }
+      switchStage(target);
+    }
+
+    function switchStage(target) {
+      const prev = STATE.currentStage;
+      if (prev === 3 && target === 2) returnToRevision = true;
+      if (STATE.autoRotate) toggleAutoRotate();
+      stopSensor('目前使用手動控制。');
+      closeBetaDialog(); closeRecordsSheet();
+      STATE.currentStage = target;
+      document.body.dataset.stage = String(target);
+      clearViewFocus();
+
+      // Toggle section visibility
+      document.getElementById('stage-1').classList.toggle('hidden', target !== 1);
+      document.getElementById('stage-lab').classList.toggle('hidden', target !== 2 && target !== 4);
+      document.getElementById('stage-3').classList.toggle('hidden', target !== 3);
+
+      // Advanced panel only visible in stage 4 (and only if inquiryCompleted)
+      const showAdv = (target === 4 && STATE.inquiryCompleted);
+      document.getElementById('advanced-panel').classList.toggle('hidden', !showAdv);
+      document.getElementById('stage-2-footer').classList.toggle('hidden', target === 4);
+
+      updateNavPills();
+
+      if (target === 2 || target === 4) {
+        setTimeout(() => {
+          onLabResize();
+          updateAllGeometry();
+        }, 30);
+      }
+      if (target === 3 && returnToRevision && isMobileLayout()) {
+        returnToRevision = false;
+        requestAnimationFrame(() => document.getElementById('revised-section').scrollIntoView({block:'start'}));
+      } else {
+        if (target === 3) returnToRevision = false;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      scheduleMobileLayout();
+    }
+
+    function updateNavPills() {
+      const steps = [1, 2, 3];
+      steps.forEach(s => {
+        const btn = document.getElementById(`nav-step-${s}`);
+        const badge = btn.querySelector('span');
+        if (STATE.currentStage === s) {
+          btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-blue-700 text-white shadow-sm cursor-pointer';
+          badge.className = 'w-5 h-5 rounded-full bg-white/25 text-white flex items-center justify-center text-xs';
+        } else if (s <= STATE.unlockedStage) {
+          btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-sky-50 text-blue-800 border border-sky-200 hover:bg-sky-100 cursor-pointer';
+          badge.className = 'w-5 h-5 rounded-full bg-blue-200 text-blue-900 flex items-center justify-center text-xs';
+        } else {
+          btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-slate-100 text-slate-400 cursor-not-allowed';
+          badge.className = 'w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs';
+        }
+      });
+
+      const btn4 = document.getElementById('nav-step-4');
+      if (STATE.currentStage === 4) {
+        btn4.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap bg-indigo-700 text-white shadow-sm cursor-pointer';
+      } else if (STATE.inquiryCompleted) {
+        btn4.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 cursor-pointer';
+      }
+    }
+
+    function renderStage3Data() {
+      // 1. Read-only Original Prediction
+      const origContainer = document.getElementById('readonly-original-seq');
+      origContainer.innerHTML = '';
+      STATE.originalPrediction.forEach((item, idx) => {
+        const cardDef = CARD_TYPES.find(c => c.id === item.typeId) || CARD_TYPES[4];
+        const el = document.createElement('div');
+        el.className = 'flex flex-col items-center bg-white border border-slate-200 rounded-xl p-2.5 w-24 sm:w-28 opacity-90';
+        el.innerHTML = `
+          <span class="self-start text-[10px] font-mono-num font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded mb-1">#${idx + 1}</span>
+          ${cardDef.svg}
+          <span class="text-xs font-bold text-slate-800 mt-1 text-center truncate w-full">${item.label}</span>
+        `;
+        origContainer.appendChild(el);
+        if (idx < STATE.originalPrediction.length - 1) {
+          const arr = document.createElement('span');
+          arr.className = 'text-slate-400 font-bold text-xs';
+          arr.textContent = '→';
+          origContainer.appendChild(arr);
+        }
+      });
+
+      // 2. Experiment Records sorted ascending by rotation angle
+      const sorted = [...STATE.records].sort((a, b) => a.angle - b.angle);
+      const recContainer = document.getElementById('sorted-records-stage-3');
+      recContainer.innerHTML = '';
+      if (sorted.length === 0) {
+        recContainer.innerHTML = `<div class="col-span-full text-sm text-slate-400 p-4 text-center border border-dashed rounded-xl">尚無實驗紀錄</div>`;
+      } else {
+        sorted.forEach(rec => {
+          const card = document.createElement('div');
+          card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex items-center gap-3';
+          card.innerHTML = `
+            <img src="${rec.imageDataUrl}" alt="${rec.angle}° 截痕" class="w-20 h-20 object-contain bg-white rounded-lg border border-slate-200 p-1 shrink-0" />
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="font-mono-num text-sm font-bold text-blue-700">${rec.angle.toFixed(1)}°</div>
+              <div class="text-xs sm:text-sm text-slate-800 font-medium break-words">${escapeHtml(rec.note || '（未填寫描述）')}</div>
+            </div>
+          `;
+          recContainer.appendChild(card);
+        });
+      }
+
+      renderSequence('revised');
+    }
+
+    function openSummaryModal() {
+      const body = document.getElementById('summary-modal-body');
+      const origNames = STATE.originalPrediction.map(c => c.label).join(' → ');
+      const revNames = STATE.revisedSeq.map(c => c.label).join(' → ');
+      const sorted = [...STATE.records].sort((a, b) => a.angle - b.angle);
+
+      body.innerHTML = `
+        <div class="space-y-4">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500 mb-1">原始預測序列</div>
+            <div class="font-semibold text-slate-800">${origNames || '無'}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+            <div class="text-xs font-bold text-emerald-700 mb-1">修正後預測序列</div>
+            <div class="font-semibold text-emerald-950">${revNames || '無'}</div>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-500 mb-2">實驗紀錄（按角度排序，共 ${sorted.length} 筆）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${sorted.map(r => `
+                <div class="flex items-center gap-2.5 p-2 rounded-xl border border-slate-200 bg-white">
+                  <img src="${r.imageDataUrl}" class="w-14 h-14 object-contain border rounded-lg p-0.5 bg-slate-50" />
+                  <div>
+                    <div class="font-mono-num font-bold text-blue-700 text-xs">${r.angle.toFixed(1)}°</div>
+                    <div class="text-xs text-slate-800">${escapeHtml(r.note)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="space-y-2.5 pt-2 border-t border-slate-100">
+            <div class="text-xs font-bold text-slate-500">反思回答</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-700 text-xs mb-1">1. 實驗結果與你原本的預測有哪些不同？</div>
+              <div class="text-slate-800">${escapeHtml(STATE.reflections.q1)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-700 text-xs mb-1">2. 哪些形狀會持續出現在一段旋轉角度中？哪些只會在特定角度出現？</div>
+              <div class="text-slate-800">${escapeHtml(STATE.reflections.q2)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-700 text-xs mb-1">3. 你認為決定截痕形狀的關鍵是什麼？</div>
+              <div class="text-slate-800">${escapeHtml(STATE.reflections.q3)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+      const modal = document.getElementById('modal-summary');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSummaryModal() {
+      const modal = document.getElementById('modal-summary');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    /**
+     * =========================================================================
+     * 4. EXACT MATHEMATICAL ENGINE: CONE FRUSTUM + HORIZONTAL WATER PLANE
+     * =========================================================================
+     * Geometry setup in Cup Local Coordinates:
+     * - Cone apex is at (0, 0, 0). Symmetry axis is +Y.
+     * - Semi-vertical angle alpha = 30° => k = tan(30°) = 1 / sqrt(3).
+     * - Frustum spans y in [Y1, Y2] = [1.6, 4.6] (Height H = 3.0).
+     * - Bottom radius R1 = k * Y1 (~0.9238), Top radius R2 = k * Y2 (~2.5981).
+     * - Pivot point is (0, Y_PIVOT, 0) where Y_PIVOT = (Y1 + Y2) / 2 = 3.1.
+     * - Rotation by tiltAngle theta around world X-axis:
+     *     Y_world(x, y, z) = Y_PIVOT + (y - Y_PIVOT)*cos(theta) - z*sin(theta)
+     * - Horizontal water plane in world space is Y_world = h_water, which in local
+     *   coordinates is the exact linear plane:
+     *     A * y + B * z = C
+     *   where A = cos(theta), B = -sin(theta), and C is solved via numerical integration
+     *   + bisection so that the submerged volume equals exactly 50% of V_total.
+     */
+    const CONE = {
+      ALPHA_DEG: 30,
+      K: Math.tan(Math.PI / 6), // 1 / sqrt(3)
+      Y1: 1.6,
+      Y2: 4.6,
+      get R1() { return this.K * this.Y1; },
+      get R2() { return this.K * this.Y2; },
+      get Y_PIVOT() { return 0.5 * (this.Y1 + this.Y2); },
+      get V_TOTAL() {
+        return (Math.PI * this.K * this.K / 3) * (Math.pow(this.Y2, 3) - Math.pow(this.Y1, 3));
+      },
+      get V_WATER() {
+        return 0.5 * this.V_TOTAL; // Exactly 50% filled
+      }
+    };
+
+    /**
+     * Computes the exact submerged area S(y) of the horizontal disk at height y
+     * (radius R = k*y) satisfying A*y + B*z <= C.
+     */
+    function diskWettedArea(y, A, B, C) {
+      const R = CONE.K * y;
+      if (R <= 0) return 0;
+      if (Math.abs(B) < 1e-10) {
+        return (A * y <= C) ? (Math.PI * R * R) : 0;
+      }
+      const z0 = (C - A * y) / B;
+      // If B > 0, water is z <= z0 -> signed normalized threshold s = z0 / R
+      // If B < 0, water is z >= z0 -> signed normalized threshold s = -z0 / R
+      const s = (B > 0) ? (z0 / R) : (-z0 / R);
+      if (s >= 1) return Math.PI * R * R;
+      if (s <= -1) return 0;
+      return R * R * (Math.acos(-s) + s * Math.sqrt(Math.max(0, 1 - s * s)));
+    }
+
+    /**
+     * Integrates diskWettedArea(y) over [Y1, Y2] using composite Simpson's rule (100 intervals).
+     */
+    function computeSubmergedVolume(A, B, C) {
+      const N = 100;
+      const h = (CONE.Y2 - CONE.Y1) / N;
+      let sum = diskWettedArea(CONE.Y1, A, B, C) + diskWettedArea(CONE.Y2, A, B, C);
+      for (let i = 1; i < N; i++) {
+        const y = CONE.Y1 + i * h;
+        sum += (i % 2 === 0 ? 2 : 4) * diskWettedArea(y, A, B, C);
+      }
+      return (h / 3) * sum;
+    }
+
+    /**
+     * Solves for plane constant C in A*y + B*z = C such that computeSubmergedVolume(A,B,C) = V_WATER.
+     */
+    function solveWaterPlaneC(thetaDeg) {
+      const rad = (thetaDeg * Math.PI) / 180;
+      const A = Math.cos(rad);
+      const B = -Math.sin(rad);
+      const targetV = CONE.V_WATER;
+
+      // Safe bracket [cMin, cMax] covering all points in the frustum
+      const bound = Math.abs(A) * CONE.Y2 + Math.abs(B) * CONE.R2 + 0.5;
+      let lo = -bound;
+      let hi = bound;
+
+      for (let iter = 0; iter < 52; iter++) {
+        const mid = 0.5 * (lo + hi);
+        const vMid = computeSubmergedVolume(A, B, mid);
+        if (vMid < targetV) {
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+      return { A, B, C: 0.5 * (lo + hi) };
+    }
+
+    /**
+     * Computes exact 2D isometric coordinates (u, v) on the water plane A*y + B*z = C
+     * and corresponding 3D local coordinates (x, y, z):
+     *   x = u
+     *   y(v) = A*C + B*v
+     *   z(v) = B*C - A*v
+     *   u_max(v) = sqrt(max(0, k^2 * y(v)^2 - z(v)^2))
+     *
+     * Boundary classification strictly by geometric surface source:
+     * - lateralCurves (BLUE): points on the conical lateral wall x^2 + z^2 = k^2 y^2, Y1 <= y <= Y2
+     * - baseChords (ORANGE): straight chords on the bottom lid (y = Y1) or top lid (y = Y2)
+     */
+    function computeCrossSectionGeometry(thetaDeg) {
+      const { A, B, C } = solveWaterPlaneC(thetaDeg);
+      const k = CONE.K;
+      const Y1 = CONE.Y1;
+      const Y2 = CONE.Y2;
+
+      // Helper to evaluate y(v), z(v), discriminant D(v) = k^2 y^2 - z^2, and uMax(v)
+      const evalAtV = (v) => {
+        const y = A * C + B * v;
+        const z = B * C - A * v;
+        const disc = k * k * y * y - z * z;
+        const uMax = disc > 0 ? Math.sqrt(disc) : 0;
+        return { y, z, uMax, disc };
+      };
+
+      // Special case: |B| ~ 0 (0°, 180°, 360° -> plane perpendicular to cone axis)
+      if (Math.abs(B) < 1e-8) {
+        const y0 = C / A;
+        const r = k * y0;
+        const pts2D = [];
+        const pts3D = [];
+        const N = 128;
+        for (let i = 0; i <= N; i++) {
+          const phi = (i / N) * Math.PI * 2;
+          const u = r * Math.cos(phi);
+          const v = r * Math.sin(phi);
+          pts2D.push({ u, v });
+          pts3D.push({ x: u, y: y0, z: -A * v });
+        }
+        return {
+          A, B, C,
+          isExactCircle: true,
+          circleRadius: r,
+          polygon2D: pts2D,
+          polygon3D: pts3D,
+          lateralCurves2D: [pts2D],
+          lateralCurves3D: [pts3D],
+          baseChords2D: [],
+          baseChords3D: [],
+          fullConicBranches2D: [pts2D],
+          fullConicBranches3D: [pts3D]
+        };
+      }
+
+      // General case (|B| >= 1e-8):
+      // 1. Frustum slab Y1 <= y(v) <= Y2 maps to v in [vSlabMin, vSlabMax]
+      const vAtY1 = (Y1 - A * C) / B;
+      const vAtY2 = (Y2 - A * C) / B;
+      const vSlabMin = Math.min(vAtY1, vAtY2);
+      const vSlabMax = Math.max(vAtY1, vAtY2);
+
+      // 2. Analytical roots of D(v) = alpha * v^2 + beta * v + gamma = 0
+      //    where D(v) = k^2*(A*C + B*v)^2 - (B*C - A*v)^2
+      const alpha = k * k * B * B - A * A;
+      const beta = 2 * A * B * C * (k * k + 1);
+      const gamma = C * C * (k * k * A * A - B * B);
+
+      let coneIntervals = []; // Sub-intervals of (-inf, +inf) where D(v) >= 0
+      if (Math.abs(alpha) < 1e-11) {
+        // Parabola limit (plane parallel to a generator: 60°, 120°, 240°, 300°)
+        if (Math.abs(beta) > 1e-11) {
+          const vVertex = -gamma / beta;
+          if (beta > 0) coneIntervals.push([vVertex, Infinity]);
+          else coneIntervals.push([-Infinity, vVertex]);
+        } else if (gamma >= -1e-11) {
+          coneIntervals.push([-Infinity, Infinity]);
+        }
+      } else {
+        // Exact algebraic discriminant: beta^2 - 4*alpha*gamma = 4 * k^2 * C^2 * (A^2 + B^2)^2 = 4 * k^2 * C^2
+        const sqrtDelta = 2 * k * Math.abs(C);
+        const rA = (-beta - sqrtDelta) / (2 * alpha);
+        const rB = (-beta + sqrtDelta) / (2 * alpha);
+        const rMin = Math.min(rA, rB);
+        const rMax = Math.max(rA, rB);
+
+        if (alpha < 0) {
+          // Ellipse / Circle regime: D(v) >= 0 inside [rMin, rMax]
+          coneIntervals.push([rMin, rMax]);
+        } else {
+          // Hyperbola / Intersecting lines regime: D(v) >= 0 outside (rMin, rMax)
+          coneIntervals.push([-Infinity, rMin], [rMax, Infinity]);
+        }
+      }
+
+      // 3. Intersect coneIntervals with the frustum slab [vSlabMin, vSlabMax]
+      const validIntervals = [];
+      coneIntervals.forEach(([cStart, cEnd]) => {
+        const s = Math.max(vSlabMin, cStart);
+        const e = Math.min(vSlabMax, cEnd);
+        if (e > s + 1e-9) {
+          validIntervals.push([s, e]);
+        }
+      });
+
+      const lateralCurves2D = [];
+      const lateralCurves3D = [];
+      const baseChords2D = [];
+      const baseChords3D = [];
+      const polygon2D = [];
+      const polygon3D = [];
+
+      if (validIntervals.length > 0) {
+        const [vStart, vEnd] = validIntervals[0];
+
+        // Exact boundary endpoint info at vStart and vEnd
+        const startInfo = evalAtV(vStart);
+        const endInfo = evalAtV(vEnd);
+
+        // A straight chord exists at vStart iff vStart was clamped by a base lid (Y1 or Y2)
+        // AND the chord width 2*uMax is strictly positive
+        const clampedAtStart = (Math.abs(vStart - vSlabMin) < 1e-7);
+        const clampedAtEnd = (Math.abs(vEnd - vSlabMax) < 1e-7);
+        const hasStartChord = clampedAtStart && (startInfo.uMax > 1e-5);
+        const hasEndChord = clampedAtEnd && (endInfo.uMax > 1e-5);
+
+        const STEPS = 140;
+        const right2D = [];
+        const right3D = [];
+        const left2D = [];
+        const left3D = [];
+
+        for (let i = 0; i <= STEPS; i++) {
+          const t = i / STEPS;
+          const v = vStart + t * (vEnd - vStart);
+          // Snap exact 0 at un-clamped cone vertices so left & right meet seamlessly
+          let { y, z, uMax } = evalAtV(v);
+          if (i === 0 && !hasStartChord) uMax = 0;
+          if (i === STEPS && !hasEndChord) uMax = 0;
+
+          right2D.push({ u: uMax, v });
+          right3D.push({ x: uMax, y, z });
+          left2D.push({ u: -uMax, v });
+          left3D.push({ x: -uMax, y, z });
+        }
+
+        // Keep each lateral half independent. Never bridge a lid chord.
+        lateralCurves2D.push(right2D, left2D);
+        lateralCurves3D.push(right3D, left3D);
+
+        // Classify Base Lid Intersection Chords (ORANGE)
+        if (hasStartChord) {
+          baseChords2D.push([
+            { u: -startInfo.uMax, v: vStart },
+            { u: startInfo.uMax, v: vStart }
+          ]);
+          baseChords3D.push([
+            { x: -startInfo.uMax, y: startInfo.y, z: startInfo.z },
+            { x: startInfo.uMax, y: startInfo.y, z: startInfo.z }
+          ]);
+        }
+        if (hasEndChord) {
+          baseChords2D.push([
+            { u: endInfo.uMax, v: vEnd },
+            { u: -endInfo.uMax, v: vEnd }
+          ]);
+          baseChords3D.push([
+            { x: endInfo.uMax, y: endInfo.y, z: endInfo.z },
+            { x: -endInfo.uMax, y: endInfo.y, z: endInfo.z }
+          ]);
+        }
+
+        // Full closed polygon loop for water interior fill
+        for (let i = 0; i < right2D.length; i++) {
+          polygon2D.push(right2D[i]);
+          polygon3D.push(right3D[i]);
+        }
+        for (let i = left2D.length - 1; i >= 0; i--) {
+          polygon2D.push(left2D[i]);
+          polygon3D.push(left3D[i]);
+        }
+      }
+
+      // 4. Compute Full Uncut Conic Branches on Double Cone (for Advanced Observation Mode)
+      const Y_EXT = 9.5;
+      const vExtA = (-Y_EXT - A * C) / B;
+      const vExtB = (Y_EXT - A * C) / B;
+      const vExtMin = Math.min(vExtA, vExtB);
+      const vExtMax = Math.max(vExtA, vExtB);
+
+      const extIntervals = [];
+      coneIntervals.forEach(([cStart, cEnd]) => {
+        const s = Math.max(vExtMin, cStart);
+        const e = Math.min(vExtMax, cEnd);
+        if (e > s + 1e-7) extIntervals.push([s, e]);
+      });
+
+      const fullConicBranches2D = [];
+      const fullConicBranches3D = [];
+      extIntervals.forEach(([va, vb]) => {
+        const b2D = [];
+        const b3D = [];
+        const N = 120;
+        for (let i = N; i >= 0; i--) {
+          const v = va + (i / N) * (vb - va);
+          const { y, z, uMax } = evalAtV(v);
+          b2D.push({ u: -uMax, v });
+          b3D.push({ x: -uMax, y, z });
+        }
+        for (let i = 1; i <= N; i++) {
+          const v = va + (i / N) * (vb - va);
+          const { y, z, uMax } = evalAtV(v);
+          b2D.push({ u: uMax, v });
+          b3D.push({ x: uMax, y, z });
+        }
+        fullConicBranches2D.push(b2D);
+        fullConicBranches3D.push(b3D);
+      });
+
+      return {
+        A, B, C,
+        isExactCircle: false,
+        polygon2D,
+        polygon3D,
+        lateralCurves2D,
+        lateralCurves3D,
+        baseChords2D,
+        baseChords3D,
+        fullConicBranches2D,
+        fullConicBranches3D
+      };
+    }
+
+    /**
+     * Classifies the conic section mathematically for Advanced Observation Mode.
+     * Semi-vertical angle alpha = 30° => critical plane tilt angles are 60°, 120°, 240°, 300°.
+     */
+    function classifyConic(thetaDeg, geom) {
+      // Normalize angle into [0, 360)
+      const norm = ((thetaDeg % 360) + 360) % 360;
+      const eps = 0.25; // tolerance for slider snapping
+      const isTruncated = geom.baseChords2D && geom.baseChords2D.length > 0;
+      const truncNote = isTruncated ? '（受限於有限杯身，呈現部分截痕＋底面直線邊界）' : '（完整封閉曲線）';
+
+      // Angle between cutting plane and cone axis:
+      // At 0°, 180°, 360° -> plane is perpendicular to cone axis (90° to axis, 60° to generators)
+      const dist0 = Math.min(norm, 360 - norm, Math.abs(norm - 180));
+      if (dist0 < eps) {
+        return {
+          name: '圓（Circle）',
+          detail: `截平面垂直於圓錐軸（夾角 90°），與所有母線夾角皆為 60°，因此形成完整的「圓」。`
+        };
+      }
+
+      // Critical parabola angles: 60°, 120°, 240°, 300° (plane parallel to a generator!)
+      const distPara = Math.min(
+        Math.abs(norm - 60),
+        Math.abs(norm - 120),
+        Math.abs(norm - 240),
+        Math.abs(norm - 300)
+      );
+      if (distPara < eps) {
+        return {
+          name: `拋物線（Parabola）${isTruncated ? '— 單支部分截痕' : ''}`,
+          detail: `因為圓錐半頂角為 30°，當翻轉角度為 ${Math.round(norm)}° 時，水平截平面恰好「平行於圓錐的一條母線」，形成「拋物線」${truncNote}。`
+        };
+      }
+
+      // Degenerate hyperbola (passing through apex at 90° or 270° when water volume = 50%)
+      const dist90 = Math.min(Math.abs(norm - 90), Math.abs(norm - 270));
+      if (dist90 < eps && Math.abs(geom.C) < 0.03) {
+        return {
+          name: '退化雙曲線（兩相交直線）',
+          detail: `翻轉角度為 ${Math.round(norm)}° 且水量為 50% 時，水平截平面恰好通過「圓錐頂點」與對稱軸，與側面交出兩條母線（退化雙曲線）。`
+        };
+      }
+
+      // Hyperbola range: (60°, 120°) or (240°, 300°)
+      if ((norm > 60 && norm < 120) || (norm > 240 && norm < 300)) {
+        return {
+          name: `雙曲線（Hyperbola）${isTruncated ? '— 單支部分截痕' : ''}`,
+          detail: `目前翻轉角度位於 60°～120°（或 240°～300°）之間，截平面與圓錐軸的夾角小於半頂角 30°，同時切過上下兩對頂圓錐，形成「雙曲線」${truncNote}。`
+        };
+      }
+
+      // Otherwise: Ellipse range (0°, 60°), (120°, 180°), (180°, 240°), (300°, 360°)
+      return {
+        name: `橢圓（Ellipse）${isTruncated ? '— 部分截痕' : '— 完整橢圓'}`,
+        detail: `截平面與圓錐軸的夾角大於半頂角 30° 且不垂直於軸，僅切過單側圓錐的所有母線，因此形成「橢圓」${truncNote}。`
+      };
+    }
+
+    /**
+     * =========================================================================
+     * 5. THREE.JS 3D ENGINE (STAGE 1 PREVIEW & STAGE 2/4 INTERACTIVE LAB)
+     * =========================================================================
+     */
+    let previewScene, previewCamera, previewRenderer, previewCupGroup;
+    let labScene, labCamera, labRenderer;
+    let labCupPivotGroup;     // Rotates around horizontal X-axis by tiltAngle
+    let waterMeshGroup;       // Holds dynamically rebuilt 3D water volume & highlight lines
+    let advVisualGroup;       // Holds double cone, apex, axis, generators, extended plane, full conic
+
+    // Simple Orbit State for 3D Camera (distinguishes camera view from cup tilt!)
+    const labOrbit = {
+      theta: 0.62,   // azimuth
+      phi: 1.18,     // polar from +Y
+      radius: 9.2,
+      isDragging: false,
+      prevX: 0,
+      prevY: 0
+    };
+
+    const previewOrbit = {
+      theta: 0.55,
+      phi: 1.18,
+      radius: 7.4,
+      isDragging: false,
+      prevX: 0,
+      prevY: 0
+    };
+
+    function initThreeScenes() {
+      initStage1Preview3D();
+      initStage2Lab3D();
+    }
+
+    function buildFrustumCupMesh(isPreview = false) {
+      const group = new THREE.Group();
+      const H = CONE.Y2 - CONE.Y1;
+      const yMid = CONE.Y_PIVOT;
+
+      // Translucent frustum lateral glass body (open-ended cylinder with top/bottom radii)
+      const cylGeo = new THREE.CylinderGeometry(CONE.R2, CONE.R1, H, 64, 1, true);
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe0f2fe,
+        transparent: true,
+        opacity: 0.22,
+        roughness: 0.15,
+        metalness: 0.05,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      const cylMesh = new THREE.Mesh(cylGeo, glassMat);
+      cylMesh.position.y = yMid;
+      group.add(cylMesh);
+
+      // Sealed Top Lid & Bottom Base (subtle translucent frosted caps)
+      const capMat = new THREE.MeshBasicMaterial({
+        color: 0xbae6fd,
+        transparent: true,
+        opacity: 0.22,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      const topCap = new THREE.Mesh(new THREE.CircleGeometry(CONE.R2, 64), capMat);
+      topCap.rotation.x = -Math.PI / 2;
+      topCap.position.y = CONE.Y2;
+      group.add(topCap);
+
+      const botCap = new THREE.Mesh(new THREE.CircleGeometry(CONE.R1, 64), capMat);
+      botCap.rotation.x = Math.PI / 2;
+      botCap.position.y = CONE.Y1;
+      group.add(botCap);
+
+      // Crisp Rim Rings for Top & Bottom Sealed Lids
+      const rimMat = new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.65 });
+      const makeRing = (radius, yPos) => {
+        const pts = [];
+        for (let i = 0; i <= 72; i++) {
+          const a = (i / 72) * Math.PI * 2;
+          pts.push(new THREE.Vector3(radius * Math.cos(a), yPos, radius * Math.sin(a)));
+        }
+        return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), rimMat);
+      };
+      group.add(makeRing(CONE.R2, CONE.Y2));
+      group.add(makeRing(CONE.R1, CONE.Y1));
+
+      // Subtle side silhouette lines for clear 3D depth perception
+      const sideMat = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.35 });
+      [0, Math.PI / 2, Math.PI, 1.5 * Math.PI].forEach(ang => {
+        const pts = [
+          new THREE.Vector3(CONE.R1 * Math.cos(ang), CONE.Y1, CONE.R1 * Math.sin(ang)),
+          new THREE.Vector3(CONE.R2 * Math.cos(ang), CONE.Y2, CONE.R2 * Math.sin(ang))
+        ];
+        group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), sideMat));
+      });
+
+      if (!isPreview) {
+        // Horizontal rotation axis visual indicator (subtle dashed rod through pivot)
+        const axisPts = [
+          new THREE.Vector3(-3.4, yMid, 0),
+          new THREE.Vector3(3.4, yMid, 0)
+        ];
+        const axisMat = new THREE.LineDashedMaterial({
+          color: 0x64748b,
+          dashSize: 0.16,
+          gapSize: 0.12,
+          transparent: true,
+          opacity: 0.55
+        });
+        const axisLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(axisPts), axisMat);
+        axisLine.computeLineDistances();
+        group.add(axisLine);
+      }
+
+      return group;
+    }
+
+    function initStage1Preview3D() {
+      const container = document.getElementById('preview-3d-container');
+      previewScene = new THREE.Scene();
+      previewCamera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 0.1, 100);
+      previewRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      previewRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      previewRenderer.setSize(container.clientWidth, container.clientHeight);
+      container.appendChild(previewRenderer.domElement);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+      previewScene.add(ambient);
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+      dirLight.position.set(5, 10, 7);
+      previewScene.add(dirLight);
+
+      previewCupGroup = new THREE.Group();
+      const cup = buildFrustumCupMesh(true);
+      cup.position.y = -CONE.Y_PIVOT;
+      previewCupGroup.add(cup);
+
+      // Upright water at 0° only (Circle cross section)
+      const geom0 = computeCrossSectionGeometry(0);
+      const uprightWater = buildWaterAndCurvesGroup(geom0, false);
+      uprightWater.position.y = -CONE.Y_PIVOT;
+      previewCupGroup.add(uprightWater);
+
+      previewScene.add(previewCupGroup);
+
+      attachOrbitListeners(container, previewOrbit, updatePreviewCamera);
+      updatePreviewCamera();
+    }
+
+    function updatePreviewCamera() {
+      if (!previewCamera) return;
+      const { theta, phi, radius } = previewOrbit;
+      previewCamera.position.set(
+        radius * Math.sin(phi) * Math.sin(theta),
+        radius * Math.cos(phi),
+        radius * Math.sin(phi) * Math.cos(theta)
+      );
+      previewCamera.lookAt(0, 0, 0);
+    }
+
+    function initStage2Lab3D() {
+      const container = document.getElementById('lab-3d-container');
+      labScene = new THREE.Scene();
+      labCamera = new THREE.PerspectiveCamera(40, Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight), 0.1, 150);
+      labRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      labRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      labRenderer.setSize(container.clientWidth, container.clientHeight);
+      container.appendChild(labRenderer.domElement);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+      labScene.add(ambient);
+      const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.65);
+      dirLight1.position.set(6, 12, 8);
+      labScene.add(dirLight1);
+      const dirLight2 = new THREE.DirectionalLight(0xbae6fd, 0.35);
+      dirLight2.position.set(-6, -4, -6);
+      labScene.add(dirLight2);
+
+      // Pivot group centered at world origin (0, 0, 0) corresponding to local (0, Y_PIVOT, 0)
+      labCupPivotGroup = new THREE.Group();
+      labScene.add(labCupPivotGroup);
+
+      const cupMesh = buildFrustumCupMesh(false);
+      cupMesh.position.y = -CONE.Y_PIVOT;
+      labCupPivotGroup.add(cupMesh);
+
+      waterMeshGroup = new THREE.Group();
+      waterMeshGroup.position.y = -CONE.Y_PIVOT;
+      labCupPivotGroup.add(waterMeshGroup);
+
+      advVisualGroup = new THREE.Group();
+      advVisualGroup.position.y = -CONE.Y_PIVOT;
+      labCupPivotGroup.add(advVisualGroup);
+
+      attachOrbitListeners(container, labOrbit, updateLabCamera);
+      updateLabCamera();
+    }
+
+    function updateLabCamera() {
+      if (!labCamera) return;
+      const { theta, phi, radius } = labOrbit;
+      labCamera.position.set(
+        radius * Math.sin(phi) * Math.sin(theta),
+        radius * Math.cos(phi),
+        radius * Math.sin(phi) * Math.cos(theta)
+      );
+      labCamera.lookAt(0, 0, 0);
+    }
+
+    function resetLabCamera() {
+      labOrbit.theta = 0.62;
+      labOrbit.phi = 1.18;
+      labOrbit.radius = 9.2;
+      updateLabCamera();
+    }
+
+    function attachOrbitListeners(domEl, orbitState, updateFn) {
+      domEl.addEventListener('pointerdown', (e) => {
+        orbitState.isDragging = true;
+        orbitState.prevX = e.clientX;
+        orbitState.prevY = e.clientY;
+        domEl.setPointerCapture(e.pointerId);
+      });
+      domEl.addEventListener('pointermove', (e) => {
+        if (!orbitState.isDragging) return;
+        const dx = e.clientX - orbitState.prevX;
+        const dy = e.clientY - orbitState.prevY;
+        orbitState.prevX = e.clientX;
+        orbitState.prevY = e.clientY;
+        orbitState.theta -= dx * 0.008;
+        orbitState.phi = Math.max(0.15, Math.min(Math.PI - 0.15, orbitState.phi - dy * 0.008));
+        updateFn();
+      });
+      domEl.addEventListener('pointerup', (e) => {
+        orbitState.isDragging = false;
+        try { domEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      });
+      domEl.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        orbitState.radius = Math.max(4.5, Math.min(18, orbitState.radius + e.deltaY * 0.006));
+        updateFn();
+      }, { passive: false });
+    }
+
+    /**
+     * Builds the exact 3D watertight water volume mesh (water top surface + wetted
+     * lateral cone wall + wetted bottom/top circular segments) and prominent boundary lines.
+     */
+    function buildWaterAndCurvesGroup(geom, includeAdvConic) {
+      const group = new THREE.Group();
+      const { A, B, C, polygon3D, lateralCurves3D, baseChords3D, fullConicBranches3D } = geom;
+
+      const waterVolumeMat = new THREE.MeshPhongMaterial({
+        color: 0x38bdf8,
+        emissive: 0x0284c7,
+        emissiveIntensity: 0.12,
+        shininess: 65,
+        transparent: true,
+        opacity: 0.42,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+
+      const waterSurfaceMat = new THREE.MeshPhongMaterial({
+        color: 0x7dd3fc,
+        emissive: 0x0ea5e9,
+        emissiveIntensity: 0.18,
+        shininess: 90,
+        transparent: true,
+        opacity: 0.56,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+
+      // 1. Planar Water Surface Cap (fan triangulation from centroid)
+      if (polygon3D && polygon3D.length >= 3) {
+        let cx = 0, cy = 0, cz = 0;
+        polygon3D.forEach(p => { cx += p.x; cy += p.y; cz += p.z; });
+        cx /= polygon3D.length; cy /= polygon3D.length; cz /= polygon3D.length;
+
+        const positions = [];
+        for (let i = 0; i < polygon3D.length; i++) {
+          const p1 = polygon3D[i];
+          const p2 = polygon3D[(i + 1) % polygon3D.length];
+          positions.push(cx, cy, cz, p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
+        }
+        const surfGeo = new THREE.BufferGeometry();
+        surfGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        surfGeo.computeVertexNormals();
+        group.add(new THREE.Mesh(surfGeo, waterSurfaceMat));
+      }
+
+      // 2. Wetted Lateral Cone Wall Mesh
+      const Ny = 44;
+      const Nphi = 64;
+      const yRows = [];
+      for (let iy = 0; iy <= Ny; iy++) {
+        const y = CONE.Y1 + (iy / Ny) * (CONE.Y2 - CONE.Y1);
+        const R = CONE.K * y;
+        let phiStart = null, phiEnd = null;
+
+        if (Math.abs(B) < 1e-8) {
+          if (A * y <= C) {
+            phiStart = -Math.PI;
+            phiEnd = Math.PI;
+          }
+        } else {
+          // Condition: B * R * sin(phi) <= C - A * y
+          // Parameterize phi around +pi/2 (where sin = +1) or -pi/2 (where sin = -1)
+          const rhs = (C - A * y) / (B * R);
+          if (B > 0) {
+            // sin(phi) <= rhs
+            if (rhs >= 1) {
+              phiStart = -1.5 * Math.PI;
+              phiEnd = 0.5 * Math.PI;
+            } else if (rhs > -1) {
+              // sin(phi) <= rhs -> phi in [-pi - asin(rhs), asin(rhs)]
+              const a0 = Math.asin(rhs);
+              phiStart = -Math.PI - a0;
+              phiEnd = a0;
+            }
+          } else {
+            // B < 0 => sin(phi) >= rhs
+            if (rhs <= -1) {
+              phiStart = -0.5 * Math.PI;
+              phiEnd = 1.5 * Math.PI;
+            } else if (rhs < 1) {
+              // sin(phi) >= rhs -> phi in [asin(rhs), pi - asin(rhs)]
+              const a0 = Math.asin(rhs);
+              phiStart = a0;
+              phiEnd = Math.PI - a0;
+            }
+          }
+        }
+
+        if (phiStart !== null && phiEnd !== null && phiEnd > phiStart + 1e-6) {
+          const rowPts = [];
+          for (let ip = 0; ip <= Nphi; ip++) {
+            const phi = phiStart + (ip / Nphi) * (phiEnd - phiStart);
+            rowPts.push(new THREE.Vector3(R * Math.cos(phi), y, R * Math.sin(phi)));
+          }
+          yRows.push(rowPts);
+        } else {
+          yRows.push(null);
+        }
+      }
+
+      const wallPositions = [];
+      for (let iy = 0; iy < Ny; iy++) {
+        const rA = yRows[iy];
+        const rB = yRows[iy + 1];
+        if (rA && rB) {
+          for (let ip = 0; ip < Nphi; ip++) {
+            const p00 = rA[ip], p10 = rA[ip + 1];
+            const p01 = rB[ip], p11 = rB[ip + 1];
+            wallPositions.push(
+              p00.x, p00.y, p00.z, p10.x, p10.y, p10.z, p11.x, p11.y, p11.z,
+              p00.x, p00.y, p00.z, p11.x, p11.y, p11.z, p01.x, p01.y, p01.z
+            );
+          }
+        }
+      }
+      if (wallPositions.length > 0) {
+        const wallGeo = new THREE.BufferGeometry();
+        wallGeo.setAttribute('position', new THREE.Float32BufferAttribute(wallPositions, 3));
+        wallGeo.computeVertexNormals();
+        group.add(new THREE.Mesh(wallGeo, waterVolumeMat));
+      }
+
+      // 3. Wetted Bottom & Top Disk Caps (if submerged)
+      const addWettedLidCap = (yLid) => {
+        const R = CONE.K * yLid;
+        const pts = [];
+        if (Math.abs(B) < 1e-8) {
+          if (A * yLid <= C) {
+            for (let i = 0; i <= 64; i++) {
+              const p = (i / 64) * Math.PI * 2;
+              pts.push(new THREE.Vector3(R * Math.cos(p), yLid, R * Math.sin(p)));
+            }
+          }
+        } else {
+          const rhs = (C - A * yLid) / (B * R);
+          if (B > 0) {
+            if (rhs >= 1) {
+              for (let i = 0; i <= 64; i++) {
+                const p = (i / 64) * Math.PI * 2;
+                pts.push(new THREE.Vector3(R * Math.cos(p), yLid, R * Math.sin(p)));
+              }
+            } else if (rhs > -1) {
+              const a0 = Math.asin(rhs);
+              const p1 = -Math.PI - a0, p2 = a0;
+              for (let i = 0; i <= 48; i++) {
+                const p = p1 + (i / 48) * (p2 - p1);
+                pts.push(new THREE.Vector3(R * Math.cos(p), yLid, R * Math.sin(p)));
+              }
+            }
+          } else {
+            if (rhs <= -1) {
+              for (let i = 0; i <= 64; i++) {
+                const p = (i / 64) * Math.PI * 2;
+                pts.push(new THREE.Vector3(R * Math.cos(p), yLid, R * Math.sin(p)));
+              }
+            } else if (rhs < 1) {
+              const a0 = Math.asin(rhs);
+              const p1 = a0, p2 = Math.PI - a0;
+              for (let i = 0; i <= 48; i++) {
+                const p = p1 + (i / 48) * (p2 - p1);
+                pts.push(new THREE.Vector3(R * Math.cos(p), yLid, R * Math.sin(p)));
+              }
+            }
+          }
+        }
+        if (pts.length >= 3) {
+          let cx = 0, cz = 0;
+          pts.forEach(p => { cx += p.x; cz += p.z; });
+          cx /= pts.length; cz /= pts.length;
+          const capPos = [];
+          for (let i = 0; i < pts.length; i++) {
+            const a = pts[i], b = pts[(i + 1) % pts.length];
+            capPos.push(cx, yLid, cz, a.x, yLid, a.z, b.x, yLid, b.z);
+          }
+          const g = new THREE.BufferGeometry();
+          g.setAttribute('position', new THREE.Float32BufferAttribute(capPos, 3));
+          g.computeVertexNormals();
+          group.add(new THREE.Mesh(g, waterVolumeMat));
+        }
+      };
+      addWettedLidCap(CONE.Y1);
+      addWettedLidCap(CONE.Y2);
+
+      // 4. Prominent Dark Blue Tube along Cone Lateral Surface Intersection (BLUE)
+      const lateralTubeMat = new THREE.MeshBasicMaterial({ color: 0x1d4ed8 });
+      lateralCurves3D.forEach(curvePts => {
+        if (curvePts.length >= 2) {
+          const vecs = curvePts.map(p => new THREE.Vector3(p.x, p.y, p.z));
+          const curvePath = new THREE.CatmullRomCurve3(vecs);
+          const tubeGeo = new THREE.TubeGeometry(curvePath, Math.min(110, vecs.length), 0.038, 8, false);
+          group.add(new THREE.Mesh(tubeGeo, lateralTubeMat));
+        }
+      });
+
+      // 5. Prominent Orange Tube along Top/Bottom Lid Intersection Chords (ORANGE)
+      const baseTubeMat = new THREE.MeshBasicMaterial({ color: 0xd97706 });
+      baseChords3D.forEach(chord => {
+        const vecs = chord.map(p => new THREE.Vector3(p.x, p.y, p.z));
+        const chordPath = new THREE.LineCurve3(vecs[0], vecs[1]);
+        const tubeGeo = new THREE.TubeGeometry(chordPath, 8, 0.038, 8, false);
+        group.add(new THREE.Mesh(tubeGeo, baseTubeMat));
+      });
+
+      // 6. Advanced Mode: Full Uncut Conic Curve on Double Cone
+      if (includeAdvConic && STATE.inquiryCompleted && STATE.adv.fullConic) {
+        const fullConicMat = new THREE.LineDashedMaterial({
+          color: 0x9333ea,
+          dashSize: 0.18,
+          gapSize: 0.10
+        });
+        fullConicBranches3D.forEach(branch => {
+          if (branch.length >= 2) {
+            const vecs = branch.map(p => new THREE.Vector3(p.x, p.y, p.z));
+            const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(vecs), fullConicMat);
+            line.computeLineDistances();
+            group.add(line);
+          }
+        });
+      }
+
+      return group;
+    }
+
+    /**
+     * Rebuilds Advanced Observation Mode 3D helpers (full double cone, apex, axis,
+     * generators, extended cutting plane).
+     */
+    function rebuildAdvancedHelpers(geom) {
+      disposeDynamicChildren(advVisualGroup);
+      if (!STATE.inquiryCompleted || STATE.currentStage !== 4) return;
+
+      const Y_MAX = 8.2;
+      const R_MAX = CONE.K * Y_MAX;
+
+      // 1. Complete Double Cone (Lower nappe y in [0, Y_MAX] + Upper inverted nappe y in [-Y_MAX, 0])
+      if (STATE.adv.fullCone) {
+        const coneMat = new THREE.MeshBasicMaterial({
+          color: 0x6366f1,
+          transparent: true,
+          opacity: 0.10,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        });
+        const wireMat = new THREE.LineBasicMaterial({
+          color: 0x6366f1,
+          transparent: true,
+          opacity: 0.25
+        });
+
+        // Lower nappe (apex at 0, base at +Y_MAX)
+        const geoLower = new THREE.CylinderGeometry(R_MAX, 0, Y_MAX, 48, 1, true);
+        const meshLower = new THREE.Mesh(geoLower, coneMat);
+        meshLower.position.y = Y_MAX / 2;
+        advVisualGroup.add(meshLower);
+
+        // Upper nappe (apex at 0, base at -Y_MAX)
+        const geoUpper = new THREE.CylinderGeometry(0, R_MAX, Y_MAX, 48, 1, true);
+        const meshUpper = new THREE.Mesh(geoUpper, coneMat);
+        meshUpper.position.y = -Y_MAX / 2;
+        advVisualGroup.add(meshUpper);
+
+        // End rings of full double cone
+        [Y_MAX, -Y_MAX].forEach(yPos => {
+          const pts = [];
+          for (let i = 0; i <= 64; i++) {
+            const a = (i / 64) * Math.PI * 2;
+            pts.push(new THREE.Vector3(R_MAX * Math.cos(a), yPos, R_MAX * Math.sin(a)));
+          }
+          advVisualGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), wireMat));
+        });
+      }
+
+      // 2. Cone Apex (0, 0, 0)
+      if (STATE.adv.apex) {
+        const apexGeo = new THREE.SphereGeometry(0.14, 20, 20);
+        const apexMat = new THREE.MeshBasicMaterial({ color: 0xe11d48 });
+        const apexMesh = new THREE.Mesh(apexGeo, apexMat);
+        advVisualGroup.add(apexMesh);
+      }
+
+      // 3. Cone Symmetry Axis (along Y)
+      if (STATE.adv.axis) {
+        const axisGeo = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(0, -Y_MAX - 0.8, 0),
+          new THREE.Vector3(0, Y_MAX + 0.8, 0)
+        ]);
+        const axisMat = new THREE.LineDashedMaterial({
+          color: 0x0f172a,
+          dashSize: 0.22,
+          gapSize: 0.12
+        });
+        const line = new THREE.Line(axisGeo, axisMat);
+        line.computeLineDistances();
+        advVisualGroup.add(line);
+      }
+
+      // 4. Cone Generators (including the key generators in the y-z plane at z = +/- k*y!)
+      if (STATE.adv.generators) {
+        const genMat = new THREE.LineBasicMaterial({
+          color: 0x059669,
+          transparent: true,
+          opacity: 0.65
+        });
+        const keyGenMat = new THREE.LineBasicMaterial({
+          color: 0xd97706,
+          transparent: true,
+          opacity: 0.95
+        });
+
+        // 8 evenly spaced generators passing through apex (0,0,0)
+        for (let i = 0; i < 8; i++) {
+          const phi = (i / 8) * Math.PI * 2;
+          const isYZPlane = (i === 2 || i === 6); // phi = pi/2, 3pi/2 (parallel to parabola cutting plane!)
+          const pts = [
+            new THREE.Vector3(-R_MAX * Math.cos(phi), -Y_MAX, -R_MAX * Math.sin(phi)),
+            new THREE.Vector3(R_MAX * Math.cos(phi), Y_MAX, R_MAX * Math.sin(phi))
+          ];
+          advVisualGroup.add(new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints(pts),
+            isYZPlane ? keyGenMat : genMat
+          ));
+        }
+      }
+
+      // 5. Extended Cutting Plane A*y + B*z = C
+      if (STATE.adv.extPlane) {
+        const { A, B, C } = geom;
+        const size = 8.5;
+        // Orthonormal basis on plane: e1 = (1, 0, 0), e2 = (0, B, -A), origin p0 = (0, A*C, B*C)
+        const corners = [
+          new THREE.Vector3(-size, A * C - B * size, B * C + A * size),
+          new THREE.Vector3(size, A * C - B * size, B * C + A * size),
+          new THREE.Vector3(size, A * C + B * size, B * C - A * size),
+          new THREE.Vector3(-size, A * C + B * size, B * C - A * size)
+        ];
+        const planeGeo = new THREE.BufferGeometry().setFromPoints([
+          corners[0], corners[1], corners[2],
+          corners[0], corners[2], corners[3]
+        ]);
+        planeGeo.computeVertexNormals();
+        const planeMat = new THREE.MeshBasicMaterial({
+          color: 0x0ea5e9,
+          transparent: true,
+          opacity: 0.14,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        });
+        advVisualGroup.add(new THREE.Mesh(planeGeo, planeMat));
+
+        const borderGeo = new THREE.BufferGeometry().setFromPoints([...corners, corners[0]]);
+        const borderMat = new THREE.LineBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0.45 });
+        advVisualGroup.add(new THREE.Line(borderGeo, borderMat));
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. 2D ORTHOGONAL PROJECTION RENDERER (CROSS-SECTION VIEW)
+     * =========================================================================
+     */
+    function render2DCrossSection(canvas, geom, sizePx = null) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = sizePx || canvas.clientWidth || 320;
+      const h = sizePx || canvas.clientHeight || 320;
+
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle mathematical grid background
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      const step = 24;
+      for (let gx = (w / 2) % step; gx < w; gx += step) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = (h / 2) % step; gy < h; gy += step) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // Crosshair axes
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.beginPath();
+      ctx.moveTo(w / 2, 10); ctx.lineTo(w / 2, h - 10);
+      ctx.moveTo(10, h / 2); ctx.lineTo(w - 10, h / 2);
+      ctx.stroke();
+
+      // Fixed metric scale so students see true size changes as the cup tilts!
+      // Max dimension of frustum cross-section is ~6.4 units -> fit inside 82% of min(w,h)
+      const scale = (Math.min(w, h) * 0.78) / 6.5;
+
+      // Center vertically on the bounding box of polygon2D so the cross-section stays well-framed
+      let minV = Infinity, maxV = -Infinity;
+      geom.polygon2D.forEach(p => {
+        if (p.v < minV) minV = p.v;
+        if (p.v > maxV) maxV = p.v;
+      });
+      const midV = (isFinite(minV) && isFinite(maxV)) ? 0.5 * (minV + maxV) : 0;
+
+      const toPx = (u, v) => ({
+        px: w / 2 + u * scale,
+        py: h / 2 - (v - midV) * scale
+      });
+
+      // Advanced Mode: Full Uncut Conic Curve (drawn behind water polygon)
+      if (STATE.inquiryCompleted && STATE.currentStage === 4 && STATE.adv.fullConic && geom.fullConicBranches2D) {
+        ctx.save();
+        ctx.strokeStyle = '#9333ea';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        geom.fullConicBranches2D.forEach(branch => {
+          if (branch.length < 2) return;
+          ctx.beginPath();
+          branch.forEach((pt, idx) => {
+            const { px, py } = toPx(pt.u, pt.v);
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // 1. Fill Water Surface Polygon
+      if (geom.polygon2D && geom.polygon2D.length >= 3) {
+        ctx.save();
+        ctx.beginPath();
+        geom.polygon2D.forEach((pt, idx) => {
+          const { px, py } = toPx(pt.u, pt.v);
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 2. Draw Straight Base Boundaries (ORANGE: intersection with top/bottom lids)
+      if (geom.baseChords2D && geom.baseChords2D.length > 0) {
+        ctx.save();
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 3.5;
+        ctx.setLineDash([]);
+        ctx.lineCap = 'round';
+        geom.baseChords2D.forEach(chord => {
+          const p1 = toPx(chord[0].u, chord[0].v);
+          const p2 = toPx(chord[1].u, chord[1].v);
+          ctx.beginPath();
+          ctx.moveTo(p1.px, p1.py);
+          ctx.lineTo(p2.px, p2.py);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // 3. Draw Cone Lateral Surface Intersection Curves (BLUE: intersection with cone lateral wall)
+      if (geom.lateralCurves2D && geom.lateralCurves2D.length > 0) {
+        ctx.save();
+        ctx.strokeStyle = '#1d4ed8';
+        ctx.lineWidth = 3.5;
+        ctx.setLineDash([]);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        geom.lateralCurves2D.forEach(curve => {
+          if (curve.length < 2) return;
+          ctx.beginPath();
+          curve.forEach((pt, idx) => {
+            const { px, py } = toPx(pt.u, pt.v);
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    /**
+     * =========================================================================
+     * 7. REAL-TIME SYNCHRONIZATION & CONTROLS
+     * =========================================================================
+     */
+    function setTiltAngle(deg) {
+      // Clamp/wrap into [0, 360]
+      let clamped = Math.max(0, Math.min(360, deg));
+      // Snap cleanly near integer degrees if within 0.05
+      if (Math.abs(clamped - Math.round(clamped)) < 0.05) {
+        clamped = Math.round(clamped);
+      }
+      STATE.tiltAngle = clamped;
+
+      document.getElementById('angle-slider').value = clamped;
+      document.getElementById('angle-display').textContent = `${clamped.toFixed(1)}°`;
+
+      updateAllGeometry();
+    }
+
+    function nudgeAngle(delta) {
+      pauseSensor('已切換為手動微調。');
+      if (STATE.autoRotate) toggleAutoRotate();
+      let next = STATE.tiltAngle + delta;
+      if (next > 360) next = 360;
+      if (next < 0) next = 0;
+      setTiltAngle(next);
+    }
+
+    function resetAngleZero() {
+      pauseSensor('已切換為手動控制。');
+      if (STATE.autoRotate) toggleAutoRotate();
+      setTiltAngle(0);
+    }
+
+    function toggleAutoRotate() {
+      pauseSensor('已切換為手動／自動旋轉控制。');
+      STATE.autoRotate = !STATE.autoRotate;
+      const playIcon = document.getElementById('icon-play');
+      const pauseIcon = document.getElementById('icon-pause');
+      const label = document.getElementById('text-auto-rotate');
+      const btn = document.getElementById('btn-auto-rotate');
+
+      if (STATE.autoRotate) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        label.textContent = '暫停旋轉';
+        btn.classList.remove('bg-sky-50', 'text-sky-800');
+        btn.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-300');
+        STATE.lastFrameTime = performance.now();
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        label.textContent = '自動緩慢旋轉';
+        btn.classList.add('bg-sky-50', 'text-sky-800');
+        btn.classList.remove('bg-amber-50', 'text-amber-800', 'border-amber-300');
+      }
+    }
+
+    function toggleAdvOption(key, checked) {
+      STATE.adv[key] = checked;
+      updateAllGeometry();
+    }
+
+    function updateAllGeometry() {
+      const geom = computeCrossSectionGeometry(STATE.tiltAngle);
+
+      // Rotate 3D Cup around fixed horizontal X-axis
+      if (labCupPivotGroup) {
+        labCupPivotGroup.rotation.x = (STATE.tiltAngle * Math.PI) / 180;
+      }
+
+      // Rebuild 3D water & highlight lines
+      if (waterMeshGroup) {
+        disposeDynamicChildren(waterMeshGroup);
+        const waterVisuals = buildWaterAndCurvesGroup(geom, true);
+        waterMeshGroup.add(waterVisuals);
+      }
+
+      // Rebuild Advanced Mode 3D helpers
+      if (advVisualGroup) {
+        rebuildAdvancedHelpers(geom);
+      }
+
+      // Update 2D Orthogonal Projection Canvas
+      const canvas = document.getElementById('cross-section-canvas');
+      if (canvas) {
+        render2DCrossSection(canvas, geom);
+      }
+
+      // Update Advanced Mode Curve Classification Readout (only if unlocked & toggled on)
+      const advBadge = document.getElementById('adv-curve-badge');
+      const advDetail = document.getElementById('adv-math-detail');
+      if (STATE.inquiryCompleted && STATE.currentStage === 4 && STATE.adv.curveName) {
+        const cls = classifyConic(STATE.tiltAngle, geom);
+        advBadge.classList.remove('hidden');
+        advBadge.classList.add('flex');
+        document.getElementById('adv-curve-name').textContent = cls.name;
+        advDetail.classList.remove('hidden');
+        advDetail.textContent = cls.detail;
+      } else {
+        advBadge.classList.add('hidden');
+        advBadge.classList.remove('flex');
+        advDetail.classList.add('hidden');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. EXPERIMENT RECORDING (記錄此刻)
+     * =========================================================================
+     */
+    let pendingRecordDataUrl = '';
+
+    function openRecordDialog() {
+      pauseSensor('已暫停感應，保留記錄角度。');
+      if (STATE.autoRotate) toggleAutoRotate();
+
+      const geom = computeCrossSectionGeometry(STATE.tiltAngle);
+      const offscreen = document.createElement('canvas');
+      render2DCrossSection(offscreen, geom, 240);
+      pendingRecordDataUrl = offscreen.toDataURL('image/png');
+
+      document.getElementById('record-preview-img').src = pendingRecordDataUrl;
+      document.getElementById('record-preview-angle').textContent = `${STATE.tiltAngle.toFixed(1)}°`;
+      const input = document.getElementById('record-note-input');
+      input.value = '';
+
+      const modal = document.getElementById('modal-record');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (!isMobileLayout()) setTimeout(() => input.focus(), 50);
+    }
+
+    function closeRecordDialog() {
+      const modal = document.getElementById('modal-record');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveCurrentRecord() {
+      const note = document.getElementById('record-note-input').value.trim();
+      STATE.records.push({
+        id: Date.now() + Math.random(),
+        angle: STATE.tiltAngle,
+        imageDataUrl: pendingRecordDataUrl,
+        note: note || '未填寫描述'
+      });
+      closeRecordDialog();
+      renderLabRecords();
+      showToast(`已記錄 ${STATE.tiltAngle.toFixed(1)}° 的截痕！`);
+    }
+
+    function deleteRecord(id) {
+      STATE.records = STATE.records.filter(r => r.id !== id);
+      renderLabRecords();
+      if (STATE.currentStage === 3) {
+        renderStage3Data();
+      }
+    }
+
+    function renderLabRecords() {
+      const grid = document.getElementById('records-grid-lab');
+      const badge = document.getElementById('record-count-badge');
+      badge.textContent = `${STATE.records.length} 筆紀錄`;
+      document.getElementById("mobile-record-count").textContent = STATE.records.length;
+      grid.innerHTML = '';
+
+      if (STATE.records.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-8 text-center rounded-xl border border-dashed border-slate-200 bg-slate-50/60 text-slate-400 text-sm">
+            尚未有任何實驗紀錄。請調整水杯角度並點擊「記錄此刻」來收集觀察證據！
+          </div>
+        `;
+        return;
+      }
+
+      STATE.records.forEach((rec) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-slate-200 bg-slate-50/60 p-3 flex flex-col gap-2.5 shadow-2xs';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <button type="button" class="btn-jump font-mono-num text-sm font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 px-2.5 py-0.5 rounded-lg border border-blue-200 transition" title="點擊跳轉至此角度">
+              ${rec.angle.toFixed(1)}°
+            </button>
+            <button type="button" class="btn-del-rec text-xs text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded hover:bg-rose-50 transition" title="刪除此紀錄">
+              刪除
+            </button>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 p-1.5 flex items-center justify-center">
+            <img src="${rec.imageDataUrl}" alt="${rec.angle}° 截痕" class="w-28 h-28 object-contain" />
+          </div>
+          <input type="text" value="${escapeHtml(rec.note)}" placeholder="形狀名稱或觀察描述..." class="note-edit w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        `;
+
+        card.querySelector('.btn-jump').addEventListener('click', () => {
+          manualSetAngle(rec.angle);
+          closeRecordsSheet();
+        });
+        card.querySelector('.btn-del-rec').addEventListener('click', () => {
+          deleteRecord(rec.id);
+        });
+        card.querySelector('.note-edit').addEventListener('input', (e) => {
+          rec.note = e.target.value;
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 9. RESPONSIVE RESIZING & MAIN ANIMATION LOOP
+     * =========================================================================
+     */
+    function onLabResize() {
+      const pContainer = document.getElementById('preview-3d-container');
+      if (pContainer && previewRenderer && previewCamera && pContainer.clientWidth > 0) {
+        previewCamera.aspect = pContainer.clientWidth / pContainer.clientHeight;
+        previewCamera.updateProjectionMatrix();
+        previewRenderer.setSize(pContainer.clientWidth, pContainer.clientHeight);
+      }
+
+      const lContainer = document.getElementById('lab-3d-container');
+      if (lContainer && labRenderer && labCamera && lContainer.clientWidth > 0) {
+        labCamera.aspect = lContainer.clientWidth / lContainer.clientHeight;
+        labCamera.updateProjectionMatrix();
+        labRenderer.setSize(lContainer.clientWidth, lContainer.clientHeight);
+      }
+
+      const wrapper2D = document.getElementById('canvas-2d-wrapper');
+      const canvas2D = document.getElementById('cross-section-canvas');
+      if (wrapper2D && canvas2D && wrapper2D.clientWidth > 0 && wrapper2D.clientHeight > 0) {
+        const size = isMobileLayout() ? Math.max(32, Math.min(wrapper2D.clientWidth - 6, wrapper2D.clientHeight - 4, 420)) : Math.max(220, Math.min(wrapper2D.clientWidth - 8, 340));
+        canvas2D.style.width = size + 'px';
+        canvas2D.style.height = size + 'px';
+        const geom = computeCrossSectionGeometry(STATE.tiltAngle);
+        render2DCrossSection(canvas2D, geom, size);
+      }
+    }
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      // Handle smooth auto-rotation (18 degrees per second)
+      if (STATE.autoRotate && (STATE.currentStage === 2 || STATE.currentStage === 4)) {
+        const dt = Math.min(0.1, (now - STATE.lastFrameTime) / 1000);
+        STATE.lastFrameTime = now;
+        let nextAngle = STATE.tiltAngle + dt * 18;
+        if (nextAngle >= 360) {
+          nextAngle = 360;
+          setTiltAngle(360);
+          toggleAutoRotate(); // Stop cleanly at 360°
+        } else {
+          setTiltAngle(nextAngle);
+        }
+      } else {
+        STATE.lastFrameTime = now;
+      }
+
+      if (STATE.currentStage === 1 && previewRenderer && previewScene && previewCamera) {
+        previewRenderer.render(previewScene, previewCamera);
+      }
+      if ((STATE.currentStage === 2 || STATE.currentStage === 4) && labRenderer && labScene && labCamera) {
+        labRenderer.render(labScene, labCamera);
+      }
+    }
+
+
+    // V6 responsive and optional orientation controls. No sensors requested at page load.
+    const mobileQuery = matchMedia('(max-width:767px), (max-width:950px) and (max-height:500px)');
+    const isMobileLayout = () => mobileQuery.matches;
+    let refIndex=0, returnToRevision=false, viewFocus='', layoutRAF=0;
+    function showReflection(index) {
+      refIndex=Math.max(0,Math.min(2,index));
+      Array.from(document.querySelector('#reflection-grid').children).forEach((node,i)=>node.classList.toggle('v6-ref-active', i===refIndex));
+      document.getElementById('ref-position').textContent=`${refIndex+1} / 3`;
+      document.getElementById('ref-prev').disabled=refIndex===0;
+      document.getElementById('ref-next').disabled=refIndex===2;
+    }
+    function togglePanel(id,button) {
+      const collapsed=document.getElementById(id).classList.toggle('v6-collapsed');
+      button.setAttribute('aria-expanded',String(!collapsed));
+      button.textContent=collapsed?'展開 ▾':'收合 ▴';
+    }
+    function openRecordsSheet() {
+      if (!isMobileLayout()) {document.getElementById('lab-records-panel').scrollIntoView();return;}
+      pauseSensor('已暫停感應。');
+      if(STATE.autoRotate) toggleAutoRotate();
+      document.getElementById('lab-records-panel').classList.add('v6-record-open');
+      document.getElementById('records-backdrop').hidden=false;
+    }
+    function closeRecordsSheet() {
+      document.getElementById('lab-records-panel').classList.remove('v6-record-open');
+      document.getElementById('records-backdrop').hidden=true;
+    }
+    function clearViewFocus() {
+      viewFocus='';
+      const views=document.getElementById('lab-views');
+      views.classList.remove('v6-focus-a','v6-focus-b');
+      views.querySelectorAll('.v6-view-expand').forEach(b=>b.textContent='放大');
+    }
+    function toggleViewFocus(which) {
+      const next=viewFocus===which?'':which;
+      clearViewFocus();viewFocus=next;
+      if(next){document.getElementById('lab-views').classList.add('v6-focus-'+next);document.querySelector('#view-'+next+' .v6-view-expand').textContent='還原雙視角';}
+      scheduleMobileLayout();
+    }
+    function scheduleMobileLayout(){
+      cancelAnimationFrame(layoutRAF);
+      layoutRAF=requestAnimationFrame(()=>{
+        const views=document.getElementById('lab-views');
+        if(isMobileLayout() && (STATE.currentStage===2 || STATE.currentStage===4)){
+          const control=document.getElementById('lab-controls');
+          const h=control.getBoundingClientRect().height;
+          const vh=window.innerHeight;
+          const available=Math.max(220,vh-document.querySelector('header').getBoundingClientRect().height-h-20);
+          document.documentElement.style.setProperty('--v6-control-h',h+'px');
+          document.documentElement.style.setProperty('--v6-view-h',available+'px');
+          views.classList.toggle('v6-wide',available<420 || innerWidth>innerHeight);
+        } else {views.classList.remove('v6-wide');if(!isMobileLayout()){clearViewFocus();closeRecordsSheet();}}
+        onLabResize();
+      });
+    }
+    function disposeDynamicChildren(group){
+      const materials=new Set();
+      const geometries=new Set();
+      group.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>materials.add(m));});
+      while(group.children.length) group.remove(group.children[0]);
+      geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());
+    }
+    function manualSetAngle(angle){
+      pauseSensor('已切換為手動控制。');
+      if(STATE.autoRotate) toggleAutoRotate();
+      setTiltAngle(angle);
+    }
+    const SENSOR={active:false, pending:false, lastRaw:null, angle:0, smooth:0, lastEvent:0,lastDraw:0,timer:null,token:0,valid:false,screenAngle:0};
+    function setSensorStatus(message){
+      document.getElementById('beta-status').textContent=message;
+      document.getElementById('beta-inline').textContent=SENSOR.active?'感應中 · Beta':(SENSOR.pending?'正在啟動感應…':'');
+      document.getElementById('beta-quick-pause').hidden=!SENSOR.active;
+      document.getElementById('beta-zero').disabled=!(SENSOR.active&&SENSOR.valid);
+      document.getElementById('beta-pause').disabled=!(SENSOR.active||SENSOR.pending);
+      document.getElementById('beta-start').disabled=SENSOR.active||SENSOR.pending;
+      scheduleMobileLayout();
+    }
+    function openBetaDialog(){document.getElementById('beta-dialog').hidden=false;}
+    function closeBetaDialog(){document.getElementById('beta-dialog').hidden=true;}
+    function currentScreenAngle(){return Number(screen.orientation?.angle ?? window.orientation ?? 0);}
+    function stopSensor(message='目前使用手動控制。'){
+      SENSOR.token++;SENSOR.pending=false;SENSOR.active=false;SENSOR.valid=false;SENSOR.lastRaw=null;
+      window.removeEventListener('deviceorientation',onOrientation);
+      clearInterval(SENSOR.timer);SENSOR.timer=null;
+      setSensorStatus(message);
+    }
+    function pauseSensor(message){if(SENSOR.active||SENSOR.pending)stopSensor(message);}
+    async function startSensor(){
+      if(SENSOR.active||SENSOR.pending) return;
+      if(!window.isSecureContext || typeof DeviceOrientationEvent==='undefined'){
+        setSensorStatus('此環境不支援方向感測，請使用手動控制。');return;
+      }
+      if(STATE.autoRotate)toggleAutoRotate();
+      const token=++SENSOR.token;SENSOR.pending=true;
+      setSensorStatus('正在啟動感應，請允許感測器權限。');
+      try{
+        if(typeof DeviceOrientationEvent.requestPermission==='function'){
+          const result=await DeviceOrientationEvent.requestPermission();
+          if(token!==SENSOR.token)return;
+          if(result!=='granted'){stopSensor('未授權感測器，仍可正常使用手動控制。');return;}
+        }
+        if(token!==SENSOR.token)return;
+        SENSOR.pending=false;SENSOR.active=true;SENSOR.valid=false;SENSOR.lastRaw=null;
+        SENSOR.angle=STATE.tiltAngle;SENSOR.smooth=STATE.tiltAngle;SENSOR.lastEvent=performance.now();SENSOR.lastDraw=0;SENSOR.screenAngle=currentScreenAngle();
+        window.addEventListener('deviceorientation',onOrientation);
+        SENSOR.timer=setInterval(()=>{if(SENSOR.active&&performance.now()-SENSOR.lastEvent>2500)stopSensor('沒有收到有效感測資料，已返回手動控制。');},500);
+        setSensorStatus('請將手機直立、螢幕面向自己，等待感應資料。');
+      }catch(err){if(token===SENSOR.token)stopSensor('感測器無法啟用，請使用手動控制。');}
+    }
+    // Gravity projected onto the device screen: clockwise screen-plane rotation.
+    // Using both beta and gamma avoids the +/-180 Euler seam. Yaw is irrelevant.
+    function rawRoll(beta,gamma){
+      if(!Number.isFinite(beta)||!Number.isFinite(gamma))return null;
+      const b=beta*Math.PI/180,g=gamma*Math.PI/180;
+      const x=-Math.cos(b)*Math.sin(g), y=Math.sin(b);
+      if(Math.hypot(x,y)<0.65)return null;
+      return -Math.atan2(x,y)*180/Math.PI;
+    }
+    function wrapDelta(x){return ((x+180)%360+360)%360-180;}
+    function onOrientation(event){
+      if(!SENSOR.active)return;
+      if(currentScreenAngle()!==SENSOR.screenAngle){stopSensor('螢幕方向已改變。請鎖定螢幕旋轉後再啟動感應。');return;}
+      const raw=rawRoll(event.beta,event.gamma);
+      if(raw===null){SENSOR.lastRaw=null;if(SENSOR.valid){SENSOR.valid=false;setSensorStatus('請將手機保持接近直立，暫停追蹤角度。');}return;}
+      const now=performance.now();SENSOR.lastEvent=now;
+      if(SENSOR.lastRaw===null){SENSOR.lastRaw=raw;SENSOR.valid=true;setSensorStatus('感應已啟動。可校正 0°，或關閉此視窗開始旋轉。');return;}
+      const d=wrapDelta(raw-SENSOR.lastRaw);SENSOR.lastRaw=raw;
+      SENSOR.angle=Math.max(0,Math.min(360,SENSOR.angle+d));SENSOR.smooth+=.3*(SENSOR.angle-SENSOR.smooth);
+      if(now-SENSOR.lastDraw<80)return;
+      SENSOR.lastDraw=now;
+      const normalized=Math.max(0,Math.min(360,SENSOR.smooth));
+      const next=Math.round(normalized*2)/2;
+      if(next!==STATE.tiltAngle)setTiltAngle(next);
+    }
+    function calibrateSensor(){
+      if(!SENSOR.active||!SENSOR.valid)return;
+      SENSOR.angle=0;SENSOR.smooth=0;setTiltAngle(0);
+      setSensorStatus('已校正 0°。關閉此視窗，緩慢旋轉手機。');
+    }
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseSensor('頁面已離開，感應暫停。');if(STATE.autoRotate)toggleAutoRotate();}});
+    window.addEventListener('orientationchange',()=>{pauseSensor('螢幕方向已改變，感應暫停。');scheduleMobileLayout();});
+    mobileQuery.addEventListener('change',scheduleMobileLayout);
+    window.addEventListener('resize',scheduleMobileLayout);
+    if(window.visualViewport)visualViewport.addEventListener('resize',scheduleMobileLayout);
+    if(typeof ResizeObserver!=='undefined'){
+      const observer=new ResizeObserver(()=>{if(STATE.currentStage===2||STATE.currentStage===4)scheduleMobileLayout();});
+      observer.observe(document.getElementById('lab-controls'));observer.observe(document.querySelector('header'));
+    }
+
+    // Initialize everything on window load
+    window.addEventListener('resize', onLabResize);
+    window.onload = function () {
+      initCardPalettes();
+      showReflection(0);
+      renderSequence('predict');
+      initThreeScenes();
+      onLabResize();
+      updateAllGeometry();
+      requestAnimationFrame(animate);
+      scheduleMobileLayout();
+    };
+  </script>
+</body>
+</html>
